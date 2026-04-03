@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -e
+
+echo "🏗️ Records AI Agent Workspace — Setup"
+echo ""
+
+# Node.js 확인
+if ! command -v node &>/dev/null; then
+  echo "❌ Node.js가 필요합니다. https://nodejs.org 에서 설치하세요."
+  exit 1
+fi
+
+echo "✅ Node.js $(node -v)"
+
+# npm install
+if [ ! -d "node_modules" ]; then
+  echo "📦 의존성 설치 중..."
+  npm install --production 2>/dev/null || npm install
+fi
+
+echo "✅ 의존성 설치 완료"
+
+# Claude Code 스킬 등록
+CLAUDE_SKILLS="$HOME/.claude/skills/records-ai"
+if [ ! -d "$CLAUDE_SKILLS" ] && [ -d ".claude/skills/records-ai" ]; then
+  echo "📋 Claude Code 스킬 등록 중..."
+  mkdir -p "$HOME/.claude/skills"
+  cp -Rf .claude/skills/records-ai "$CLAUDE_SKILLS"
+  echo "✅ Claude Code 스킬 등록 완료"
+else
+  echo "✅ Claude Code 스킬 이미 등록됨"
+fi
+
+# MCP 서버 확인
+echo ""
+echo "🔌 MCP 서버 설정 (선택사항):"
+echo "   Claude Code settings.json에 추가:"
+echo '   {'
+echo '     "mcpServers": {'
+echo '       "records-ai": {'
+echo '         "command": "node",'
+echo "         \"args\": [\"$PWD/src/mcp/server.js\", \"--stdio\"]"
+echo '       }'
+echo '     }'
+echo '   }'
+echo ""
+
+# Codex 지원
+if [ "$1" = "--host" ] && [ "$2" = "codex" ]; then
+  echo "📦 Codex 스킬 등록 중..."
+  mkdir -p .agents/skills/records-ai
+  cp -Rf .claude/skills/records-ai/* .agents/skills/records-ai/
+  echo "✅ Codex 스킬 등록 완료"
+fi
+
+echo ""
+echo "🚀 설치 완료! 사용 방법:"
+echo "   Claude Code: /records-ai, /classify, /isadg, /retention"
+echo "   웹 UI: https://records-ai-workspace-changgis-projects-22902153.vercel.app"
+echo "   MCP: node src/mcp/server.js --stdio"

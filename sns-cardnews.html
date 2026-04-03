@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records AI Agent Workspace — SNS Card News</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 40px;
+}
+
+.slide {
+  width: 1080px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px;
+}
+
+/* Slide 1: Cover */
+.slide-1 {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 40%, #2d1b69 100%);
+}
+.slide-1::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(99,102,241,0.3), transparent 70%);
+  border-radius: 50%;
+}
+.slide-1::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(16,185,129,0.2), transparent 70%);
+  border-radius: 50%;
+}
+.slide-1 .badge {
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.3);
+  padding: 8px 24px;
+  border-radius: 100px;
+  font-size: 18px;
+  color: #818cf8;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  z-index: 1;
+}
+.slide-1 h1 {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  z-index: 1;
+  background: linear-gradient(135deg, #fff 0%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.slide-1 .subtitle {
+  font-size: 24px;
+  color: #a5b4fc;
+  margin-top: 24px;
+  text-align: center;
+  z-index: 1;
+}
+.slide-1 .handle {
+  position: absolute;
+  bottom: 60px;
+  font-size: 16px;
+  color: #6366f1;
+  letter-spacing: 1px;
+}
+
+/* Slide 2: Numbers */
+.slide-2 {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+.slide-2 h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 48px;
+  color: #f1f5f9;
+}
+.numbers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+}
+.number-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+}
+.number-card .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 48px;
+  font-weight: 700;
+  color: #60a5fa;
+}
+.number-card .label {
+  font-size: 18px;
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+/* Slide 3: Multi-Model Harness */
+.slide-3 {
+  background: linear-gradient(135deg, #0c1220 0%, #162032 50%, #1a2744 100%);
+  align-items: flex-start;
+}
+.slide-3 h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.slide-3 .desc {
+  font-size: 20px;
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+.role-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.role-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 16px 24px;
+  border-left: 4px solid;
+}
+.role-item:nth-child(1) { border-color: #818cf8; }
+.role-item:nth-child(2) { border-color: #34d399; }
+.role-item:nth-child(3) { border-color: #f472b6; }
+.role-item:nth-child(4) { border-color: #fbbf24; }
+.role-item:nth-child(5) { border-color: #60a5fa; }
+.role-item:nth-child(6) { border-color: #a78bfa; }
+.role-item .role-name {
+  font-weight: 700;
+  font-size: 20px;
+  min-width: 140px;
+}
+.role-item .role-model {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: #64748b;
+}
+
+/* Slide 4: Harness 6 Patterns */
+.slide-4 {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 100%);
+  align-items: flex-start;
+}
+.slide-4 h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: #e879f9;
+}
+.pattern-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+.pattern-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(232,121,249,0.2);
+  border-radius: 16px;
+  padding: 28px;
+}
+.pattern-card .emoji { font-size: 32px; margin-bottom: 8px; }
+.pattern-card .name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.pattern-card .use { font-size: 15px; color: #a78bfa; }
+
+/* Slide 5: Self-Improvement */
+.slide-5 {
+  background: linear-gradient(180deg, #0b1a0b 0%, #14291a 100%);
+}
+.slide-5 h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 48px;
+  color: #4ade80;
+}
+.loop-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.loop-step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  background: rgba(74,222,128,0.06);
+  border-radius: 12px;
+  border-left: 3px solid #4ade80;
+}
+.loop-step .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: #4ade80;
+  min-width: 32px;
+}
+.loop-step .text { font-size: 20px; }
+.loop-step .sub { font-size: 14px; color: #6ee7b7; margin-left: auto; }
+
+/* Slide 6: 5-Axis Quality */
+.slide-6 {
+  background: linear-gradient(135deg, #1c0a0a 0%, #2d1414 100%);
+  align-items: flex-start;
+}
+.slide-6 h2 {
+  font-size: 38px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: #fb923c;
+}
+.axis-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.axis-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.axis-bar {
+  flex: 1;
+  height: 48px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.axis-fill {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.axis-label {
+  min-width: 120px;
+  font-size: 17px;
+  text-align: right;
+  color: #d4d4d8;
+}
+
+/* Slide 7: Obsidian + Ontology */
+.slide-7 {
+  background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+  align-items: flex-start;
+}
+.slide-7 h2 {
+  font-size: 38px;
+  font-weight: 900;
+  margin-bottom: 32px;
+  color: #38bdf8;
+}
+.onto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+.onto-card {
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: 16px;
+  padding: 28px;
+}
+.onto-card .title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.onto-card .detail { font-size: 15px; color: #7dd3fc; line-height: 1.6; }
+
+/* Slide 8: CTA */
+.slide-8 {
+  background: linear-gradient(135deg, #0f0f23 0%, #1e1b4b 40%, #312e81 100%);
+}
+.slide-8::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 70%);
+  border-radius: 50%;
+}
+.slide-8 h2 {
+  font-size: 44px;
+  font-weight: 900;
+  text-align: center;
+  z-index: 1;
+  line-height: 1.4;
+}
+.slide-8 .install-code {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(99,102,241,0.3);
+  border-radius: 12px;
+  padding: 24px 40px;
+  margin-top: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: #a5b4fc;
+  z-index: 1;
+  text-align: left;
+  line-height: 1.8;
+}
+.slide-8 .handle {
+  position: absolute;
+  bottom: 60px;
+  font-size: 18px;
+  color: #6366f1;
+  z-index: 1;
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide slide-1">
+  <div class="badge">OPEN SOURCE</div>
+  <h1>Records AI<br>Agent Workspace</h1>
+  <div class="subtitle">85개 기술 · 20 AI 스킬 · 멀티모델 하네스<br>국가기록원 기록관리교육센터</div>
+  <div class="handle">@kyle_ai_records</div>
+</div>
+
+<!-- Slide 2: Numbers -->
+<div class="slide slide-2">
+  <h2>핵심 수치</h2>
+  <div class="numbers-grid">
+    <div class="number-card"><div class="value">56,716</div><div class="label">Lines of Code</div></div>
+    <div class="number-card"><div class="value">85</div><div class="label">External Technologies</div></div>
+    <div class="number-card"><div class="value">180</div><div class="label">API Endpoints</div></div>
+    <div class="number-card"><div class="value">18</div><div class="label">Auto Schedulers</div></div>
+    <div class="number-card"><div class="value">+60%</div><div class="label">Harness Quality Boost</div></div>
+    <div class="number-card"><div class="value">0</div><div class="label">TypeScript Errors</div></div>
+  </div>
+</div>
+
+<!-- Slide 3: Multi-Model Harness -->
+<div class="slide slide-3">
+  <h2>멀티모델 하네스</h2>
+  <div class="desc">역할별 최적 모델 배정 · 리밋 시 자동 전환</div>
+  <div class="role-list">
+    <div class="role-item"><span class="role-name">Orchestrator</span><span class="role-model">Opus 4.6 — 전체 지휘</span></div>
+    <div class="role-item"><span class="role-name">Main Actor</span><span class="role-model">Sonnet 4.6 — 메인 구현</span></div>
+    <div class="role-item"><span class="role-name">Backend</span><span class="role-model">GPT-5.3 Codex — 코드 리뷰</span></div>
+    <div class="role-item"><span class="role-name">Researcher</span><span class="role-model">Kimi K2.5 — 웹 리서치</span></div>
+    <div class="role-item"><span class="role-name">Designer</span><span class="role-model">Gemini 3.1 Pro — UI 검증</span></div>
+    <div class="role-item"><span class="role-name">Auto Fallback</span><span class="role-model">Claude → Gemini → Codex (리밋 0초)</span></div>
+  </div>
+</div>
+
+<!-- Slide 4: Harness 6 Patterns -->
+<div class="slide slide-4">
+  <h2>하네스 6 아키텍처 패턴</h2>
+  <div class="pattern-grid">
+    <div class="pattern-card"><div class="emoji">➡️</div><div class="name">Pipeline</div><div class="use">접수 → 분류 → 검증 → 등록</div></div>
+    <div class="pattern-card"><div class="emoji">🔀</div><div class="name">Fan-out/Fan-in</div><div class="use">법률·정책·기술 병렬 조사</div></div>
+    <div class="pattern-card"><div class="emoji">🎯</div><div class="name">Expert Pool</div><div class="use">전문가 선택적 호출</div></div>
+    <div class="pattern-card"><div class="emoji">✅</div><div class="name">Producer-Reviewer</div><div class="use">작성 → 검토 → 수정</div></div>
+    <div class="pattern-card"><div class="emoji">👔</div><div class="name">Supervisor</div><div class="use">중앙 에이전트 동적 분배</div></div>
+    <div class="pattern-card"><div class="emoji">🏗️</div><div class="name">Hierarchical</div><div class="use">PM → 팀장 → 팀원 위임</div></div>
+  </div>
+</div>
+
+<!-- Slide 5: Self-Improvement Loop -->
+<div class="slide slide-5">
+  <h2>7단계 자기 개선 루프</h2>
+  <div class="loop-steps">
+    <div class="loop-step"><span class="num">1</span><span class="text">관찰 (Observe)</span><span class="sub">전 엔진 상태 수집</span></div>
+    <div class="loop-step"><span class="num">2</span><span class="text">계획 (Plan Mode)</span><span class="sub">성공률 2~3배</span></div>
+    <div class="loop-step"><span class="num">3</span><span class="text">합의 (RLCF Taste)</span><span class="sub">영향력 필터</span></div>
+    <div class="loop-step"><span class="num">4</span><span class="text">실행 (ralph-loop)</span><span class="sub">스토리 단위</span></div>
+    <div class="loop-step"><span class="num">5</span><span class="text">검증 (QA Agent)</span><span class="sub">gstack 패턴</span></div>
+    <div class="loop-step"><span class="num">6</span><span class="text">학습 (Compound)</span><span class="sub">복리 축적</span></div>
+    <div class="loop-step"><span class="num">7</span><span class="text">반복 (Repeat)</span><span class="sub">매일 자동</span></div>
+  </div>
+</div>
+
+<!-- Slide 6: 5-Axis Quality -->
+<div class="slide slide-6">
+  <h2>5대 품질 축 자동 개선</h2>
+  <div class="axis-list">
+    <div class="axis-item">
+      <span class="axis-label">데이터 품질</span>
+      <div class="axis-bar"><div class="axis-fill" style="width:79%;background:linear-gradient(90deg,#f97316,#fb923c);">79%</div></div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-label">구조 건강도</span>
+      <div class="axis-bar"><div class="axis-fill" style="width:85%;background:linear-gradient(90deg,#8b5cf6,#a78bfa);">85%</div></div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-label">정확도</span>
+      <div class="axis-bar"><div class="axis-fill" style="width:75%;background:linear-gradient(90deg,#06b6d4,#22d3ee);">75%</div></div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-label">알고리즘</span>
+      <div class="axis-bar"><div class="axis-fill" style="width:65%;background:linear-gradient(90deg,#10b981,#34d399);">65%</div></div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-label">인프라</span>
+      <div class="axis-bar"><div class="axis-fill" style="width:98%;background:linear-gradient(90deg,#3b82f6,#60a5fa);">98%</div></div>
+    </div>
+  </div>
+  <div style="margin-top:32px;font-size:18px;color:#94a3b8;">매 6시간 자동 측정 · 임계값 미달 시 자동 개선</div>
+</div>
+
+<!-- Slide 7: Obsidian + Ontology -->
+<div class="slide slide-7">
+  <h2>Obsidian + 온톨로지 + 시놀로지</h2>
+  <div class="onto-grid">
+    <div class="onto-card"><div class="title">추상화 4단계</div><div class="detail">Concrete → Category<br>→ Concept → Principle</div></div>
+    <div class="onto-card"><div class="title">이산화 4규칙</div><div class="detail">보존기간 · 신뢰도<br>우선순위 · taste</div></div>
+    <div class="onto-card"><div class="title">시소러스 3도메인</div><div class="detail">기록관리 · 교육 · 연구<br>동의어/상위어/하위어</div></div>
+    <div class="onto-card"><div class="title">시놀로지 맵</div><div class="detail">20 노드 × 19 엣지<br>지식 그래프</div></div>
+    <div class="onto-card"><div class="title">Obsidian Vault</div><div class="detail">10 폴더 자동 생성<br>6 엔진 자동 기록</div></div>
+    <div class="onto-card"><div class="title">매일 동기화</div><div class="detail">시놀로지→그래프 뷰<br>추상화 트리 정제</div></div>
+  </div>
+</div>
+
+<!-- Slide 8: CTA -->
+<div class="slide slide-8">
+  <h2>지금 바로 시작하세요</h2>
+  <div class="install-code">
+    # Claude Code Plugin<br>
+    /plugin marketplace add kyle-nara/records-ai-workspace<br>
+    /plugin install records-ai-workspace@records-ai<br><br>
+    # Full Install<br>
+    git clone https://github.com/kyle-nara/records-ai-workspace<br>
+    scripts/install-all.sh  # or .bat for Windows
+  </div>
+  <div class="handle">@kyle_ai_records · MIT License · GitHub</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules
+dist
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/logs
+data/vectors
+.env
+.env.local
+.claude/settings.local.json
+coverage
+.git
+.vite
+*.log
+.DS_Store

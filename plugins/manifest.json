@@ -1,0 +1,50 @@
+{
+  "name": "records-ai-core-plugins",
+  "version": "1.0.0",
+  "description": "기록관리 AI 워크스페이스 코어 플러그인 번들",
+  "plugins": [
+    {
+      "name": "notification-hook",
+      "description": "Slack/이메일 알림 플러그인",
+      "entry": "./notification/index.ts",
+      "hooks": ["PostToolUse", "Notification"],
+      "config": {
+        "slackWebhookUrl": "${SLACK_WEBHOOK_URL}",
+        "emailSmtpHost": "${SMTP_HOST}",
+        "notifyOn": ["retention-scan", "auto-classify", "legal-advisory"]
+      }
+    },
+    {
+      "name": "audit-export",
+      "description": "감사 로그 내보내기 플러그인 (Excel/PDF)",
+      "entry": "./audit-export/index.ts",
+      "commands": ["/audit-export"],
+      "config": {
+        "exportFormat": "xlsx",
+        "outputDir": "./data/exports"
+      }
+    },
+    {
+      "name": "batch-processor",
+      "description": "대량 기록물 일괄 처리 플러그인",
+      "entry": "./batch-processor/index.ts",
+      "commands": ["/batch-classify", "/batch-retention"],
+      "config": {
+        "maxBatchSize": 500,
+        "concurrency": 5,
+        "retryOnFailure": true
+      }
+    },
+    {
+      "name": "stats-dashboard",
+      "description": "통계 리포트 자동 생성 플러그인 (HTML/JSON)",
+      "entry": "./stats-dashboard/index.ts",
+      "commands": ["/stats-report"],
+      "config": {
+        "defaultPeriodDays": 30,
+        "outputDir": "./data/exports",
+        "autoGenerate": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+# AI Agent Workspace v3.3
+
+기록관리 전문 AI 에이전트 워크스페이스 — 누구나 사용 가능한 웹 플랫폼
+
+## 🚀 라이브 데모
+
+```
+https://records-ai-workspace-changgis-projects-22902153.vercel.app
+```
+
+웹사이트에서 💬 채팅 버튼을 눌러 자연어로 사용하세요.
+오타도, 맞춤법이 틀려도, 다른 표현을 써도 전부 인식합니다.
+
+## 📊 시스템 규모
+
+- **872 파일 · 64,571 줄 · 210 API**
+- **tsc 0 에러 · 110 테스트 100%**
+- **Supabase 11 테이블 (서울 리전)**
+- **Vercel 자동 배포 (GitHub push → 즉시 반영)**
+
+## 🏗️ 아키텍처
+
+### 코어 엔진 (오리지널 + Claude Code + OpenClaude 패턴)
+
+| 엔진 | 파일 | 설명 |
+|------|------|------|
+| Agent Loop | `tools/agent-loop.ts` | while(true) 에이전트 루프 (Claude Code 패턴) |
+| Context Engineering | `config/context-engineering.ts` | 컨텍스트 레이어 빌더 + TurboQuant 압축 |
+| Provider Shim | `tools/provider-shim.ts` | Anthropic↔OpenAI 변환 (OpenClaude 패턴) |
+| Plugin System | `tools/plugin-system.ts` | 마켓플레이스 기반 확장 (7개 내장) |
+| Agent Memory | `tools/agent-memory.ts` | 3계층 영속 메모리 (user/project/session) |
+| Auto Collector | `tools/auto-collector.ts` | 외부 데이터 자동 수집 (OpenGridWorks 패턴) |
+| Smart Agent | `tools/smart-agent.ts` | 컨텍스트 인식 + 보안 레벨별 도구 추천 |
+| AI Whatchelin | `tools/ai-whatchelin.ts` | AI 도구 인기도 추적 |
+| Prompt Engineering | `config/prompt-engineering.ts` | 21가지 프롬프트 기법 |
+
+### 데이터 (Supabase, 실시간)
+
+| 테이블 | 건수 | 내용 |
+|--------|:---:|------|
+| records | 37 | 기록물 (기록관리/교육/법률/연구/기술) |
+| ontology_facts | 122 | AI 지식 그래프 (관계·개념·뉴스) |
+| learning_routes | 36 | 학습 경로 |
+| domain_config | 8 | 도메인 모드 (기록/의료/법률/금융/교육/IT/마케팅/범용) |
+| whatchelin_popularity | 12 | AI 도구 인기도 (12일분) |
+| open_data_sources | 11 | 공개 데이터 소스 |
+| contributions | - | 크라우드소싱 기여 이력 |
+
+### 웹 UI (설치 0 · 회원가입 0 · 코딩 0)
+
+- 💬 **AI 채팅** — 퍼지 매칭 (오타/유사어 인식)
+- 📋 기록물 조회/추가/검색
+- 🧠 지식 조회/태그 필터
+- 🌐 분야 1클릭 전환 (8개 도메인)
+- 📈 AI 트렌드 (뭐슐랭 데이터)
+- 📖 사용법 가이드
+
+## 💬 채팅 명령어
+
+```
+"기록물 보여줘"           → 기록물 조회
+"교육 기록물 검색"        → 키워드 검색
+"'보고서' 기록물 추가"    → DB에 직접 저장
+"온톨로지 보여줘"         → 지식 122건 조회
+"의료 모드로 바꿔줘"      → 도메인 즉시 전환
+"트렌드" / "트랜드"       → AI 도구 순위 (오타 OK)
+"데이터 소스 보여줘"      → 11개 소스 목록
+"현황"                    → 전체 통계
+"도움말"                  → 기능 안내
+```
+
+## 🔧 설치 (개발자용)
+
+```bash
+git clone https://github.com/changgi/records-ai-workspace.git
+cd records-ai-workspace
+npm install
+cp .env.example .env  # SUPABASE_URL, SUPABASE_ANON_KEY 설정
+npm run dev
+```
+
+## 📐 반영된 아키텍처 패턴
+
+- **Claude Code** (1354 TS files 분석): while(true) 루프, 40 도구, 스트리밍, 컴팩션, 퍼미션, 서브에이전트
+- **OpenClaude** (1942 files 분석): Provider Shim, Plugin System, Agent Memory, Fallback Chain
+- **OpenGridWorks**: 크라우드소싱 → 수집 → 시각화 파이프라인
+- **TurboQuant** (ICLR 2026): 우선순위 기반 토큰 할당 압축 (2~5x)
+- **컨텍스트 엔지니어링**: 프롬프트 엔지니어링의 상위 개념, 4단계 AI 코딩 진화

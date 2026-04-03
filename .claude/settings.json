@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Write", "Edit",
+      "Bash(npm *)", "Bash(npx *)", "Bash(node *)",
+      "Bash(git *)", "Bash(curl *)", "WebFetch"
+    ],
+    "deny": [
+      "Bash(rm -rf /)", "Bash(sudo *)", "Bash(chmod 777 *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "node scripts/hooks/pre-tool-security-check.js" }],
+        "description": "위험한 Bash 명령어 차단"
+      },
+      {
+        "matcher": "Write",
+        "hooks": [{ "type": "command", "command": "node scripts/hooks/validate-file-write.js" }],
+        "description": "보호된 경로 쓰기 차단"
+      },
+      {
+        "matcher": "*",
+        "hooks": [{ "type": "command", "command": "node skills/continuous-learning/hooks/observe.js --hook pre" }],
+        "description": "Continuous Learning: 도구 사용 관찰 (pre)"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [{ "type": "command", "command": "npm run lint" }],
+        "description": "파일 쓰기 후 린트 자동 실행"
+      },
+      {
+        "matcher": "*",
+        "hooks": [{ "type": "command", "command": "node skills/continuous-learning/hooks/observe.js --hook post" }],
+        "description": "Continuous Learning: 도구 사용 관찰 (post)"
+      }
+    ],
+    "PreCommit": [
+      {
+        "hooks": [{ "type": "command", "command": "node scripts/hooks/secret-detection.js" }],
+        "description": "민감정보(API키, 패스워드) 탐지"
+      }
+    ]
+  },
+  "env": {
+    "MAX_THINKING_TOKENS": "10000",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
+    "NODE_ENV": "development",
+    "RECORDS_HOOK_PROFILE": "standard"
+  }
+}

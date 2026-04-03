@@ -1,0 +1,2035 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Records AI Agent Workspace API",
+    "version": "3.2.1",
+    "description": "85 tech, 20 skills, multi-model harness, 5-axis quality, 18 schedulers"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3200"
+    }
+  ],
+  "paths": {
+    "/api/records": {
+      "get": {
+        "summary": "records",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "records",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/records/:id": {
+      "get": {
+        "summary": ":id",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "delete": {
+        "summary": ":id",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "summary": "skills",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/skills/validate": {
+      "get": {
+        "summary": "validate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/skills/:name/execute": {
+      "post": {
+        "summary": "execute",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/skills/auto": {
+      "post": {
+        "summary": "auto",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "summary": "chat",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/classify": {
+      "post": {
+        "summary": "classify",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/legal": {
+      "post": {
+        "summary": "legal",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/research": {
+      "post": {
+        "summary": "research",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/dashboard/stats": {
+      "get": {
+        "summary": "stats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/activity": {
+      "get": {
+        "summary": "activity",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/search/semantic": {
+      "post": {
+        "summary": "semantic",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/records/:id/similar": {
+      "get": {
+        "summary": "similar",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/import/csv": {
+      "post": {
+        "summary": "csv",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/import/json": {
+      "post": {
+        "summary": "json",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/export/csv": {
+      "post": {
+        "summary": "csv",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/export/json": {
+      "post": {
+        "summary": "json",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/webhooks": {
+      "get": {
+        "summary": "webhooks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "summary": "webhooks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/webhooks/:id": {
+      "delete": {
+        "summary": ":id",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/webhooks/events": {
+      "get": {
+        "summary": "events",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/monitor": {
+      "get": {
+        "summary": "monitor",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/convert": {
+      "post": {
+        "summary": "convert",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/convert-and-classify": {
+      "post": {
+        "summary": "convert-and-classify",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/convert/formats": {
+      "get": {
+        "summary": "formats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/containers": {
+      "post": {
+        "summary": "containers",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "get": {
+        "summary": "containers",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/shell/execute": {
+      "post": {
+        "summary": "execute",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/containers/:id": {
+      "delete": {
+        "summary": ":id",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/run": {
+      "post": {
+        "summary": "run",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/discover": {
+      "get": {
+        "summary": "discover",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows": {
+      "get": {
+        "summary": "workflows",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/:name/run": {
+      "post": {
+        "summary": "run",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/interop": {
+      "get": {
+        "summary": "interop",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/growth": {
+      "get": {
+        "summary": "growth",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution": {
+      "get": {
+        "summary": "evolution",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/evaluate": {
+      "get": {
+        "summary": "evaluate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/evolve": {
+      "post": {
+        "summary": "evolve",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/register": {
+      "post": {
+        "summary": "register",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/compare": {
+      "post": {
+        "summary": "compare",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/adopt": {
+      "post": {
+        "summary": "adopt",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/registry": {
+      "get": {
+        "summary": "registry",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/knowledge/query": {
+      "get": {
+        "summary": "query",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/knowledge/learn": {
+      "post": {
+        "summary": "learn",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/knowledge/infer": {
+      "post": {
+        "summary": "infer",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/knowledge/report": {
+      "get": {
+        "summary": "report",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/learning/report": {
+      "get": {
+        "summary": "report",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/learning/cycle": {
+      "post": {
+        "summary": "cycle",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/learning/enrich": {
+      "get": {
+        "summary": "enrich",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge": {
+      "get": {
+        "summary": "tech-knowledge",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge/register": {
+      "post": {
+        "summary": "register",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge/compare": {
+      "post": {
+        "summary": "compare",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge/adopt": {
+      "post": {
+        "summary": "adopt",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge/recommend": {
+      "get": {
+        "summary": "recommend",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech-knowledge/seed": {
+      "post": {
+        "summary": "seed",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/search": {
+      "get": {
+        "summary": "search",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/stats": {
+      "get": {
+        "summary": "stats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/ingest": {
+      "post": {
+        "summary": "ingest",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extract": {
+      "post": {
+        "summary": "extract",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extract/schemas": {
+      "get": {
+        "summary": "schemas",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extract/re-extract": {
+      "post": {
+        "summary": "re-extract",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/visualize/ontology": {
+      "get": {
+        "summary": "ontology",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/visualize/skills": {
+      "get": {
+        "summary": "skills",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/visualize/learning": {
+      "get": {
+        "summary": "learning",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/facts": {
+      "get": {
+        "summary": "facts",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/explore": {
+      "get": {
+        "summary": "explore",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/trace": {
+      "get": {
+        "summary": "trace",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/consolidate": {
+      "post": {
+        "summary": "consolidate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/relation": {
+      "post": {
+        "summary": "relation",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/insights": {
+      "get": {
+        "summary": "insights",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/graph/stats": {
+      "get": {
+        "summary": "stats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/swarm/spawn": {
+      "post": {
+        "summary": "spawn",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/swarm/status": {
+      "get": {
+        "summary": "status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/swarm/complete": {
+      "post": {
+        "summary": "complete",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/route": {
+      "post": {
+        "summary": "route",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/route/stats": {
+      "get": {
+        "summary": "stats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/auto-accumulate": {
+      "post": {
+        "summary": "auto-accumulate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/post-learn": {
+      "post": {
+        "summary": "post-learn",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/ingest-webpage": {
+      "post": {
+        "summary": "ingest-webpage",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/ingest-adaptive": {
+      "post": {
+        "summary": "ingest-adaptive",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/register-adapter": {
+      "post": {
+        "summary": "register-adapter",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/adapters": {
+      "get": {
+        "summary": "adapters",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/track": {
+      "post": {
+        "summary": "track",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/shell/upload": {
+      "post": {
+        "summary": "upload",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/shell/download": {
+      "post": {
+        "summary": "download",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/shell/create-container": {
+      "post": {
+        "summary": "create-container",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/skills/event": {
+      "post": {
+        "summary": "event",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/relation": {
+      "post": {
+        "summary": "relation",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/learning/consolidate": {
+      "post": {
+        "summary": "consolidate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools": {
+      "get": {
+        "summary": "tools",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools/:name": {
+      "get": {
+        "summary": ":name",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools/summary": {
+      "get": {
+        "summary": "summary",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools/permission/:perm": {
+      "get": {
+        "summary": ":perm",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox": {
+      "post": {
+        "summary": "sandbox",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/channels/send": {
+      "post": {
+        "summary": "send",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/channels/telegram": {
+      "post": {
+        "summary": "telegram",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/triggers/status": {
+      "get": {
+        "summary": "status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/convert/directory": {
+      "post": {
+        "summary": "directory",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/export/csv": {
+      "get": {
+        "summary": "csv",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/export/json": {
+      "get": {
+        "summary": "json",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/cycle": {
+      "post": {
+        "summary": "cycle",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/interop/status": {
+      "get": {
+        "summary": "status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/re-extract": {
+      "post": {
+        "summary": "re-extract",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/taste/evaluate": {
+      "post": {
+        "summary": "evaluate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/feed-compound": {
+      "post": {
+        "summary": "feed-compound",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extraction/feed-compound": {
+      "post": {
+        "summary": "feed-compound",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/loaded": {
+      "get": {
+        "summary": "loaded",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/:name": {
+      "get": {
+        "summary": ":name",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/channels/discord": {
+      "post": {
+        "summary": "discord",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/channels/kakao": {
+      "post": {
+        "summary": "kakao",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/channels/sms": {
+      "post": {
+        "summary": "sms",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/monitor/track": {
+      "get": {
+        "summary": "track",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/convert/save-markdown": {
+      "post": {
+        "summary": "save-markdown",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/plugins": {
+      "get": {
+        "summary": "plugins",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/guardrail/input": {
+      "post": {
+        "summary": "input",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/guardrail/output": {
+      "post": {
+        "summary": "output",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/spawn": {
+      "post": {
+        "summary": "spawn",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/claim": {
+      "post": {
+        "summary": "claim",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/communicate": {
+      "post": {
+        "summary": "communicate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/status": {
+      "get": {
+        "summary": "status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/build": {
+      "post": {
+        "summary": "build",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/select-pattern": {
+      "post": {
+        "summary": "select-pattern",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/report": {
+      "get": {
+        "summary": "report",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/synology/map": {
+      "get": {
+        "summary": "map",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/register-harness": {
+      "post": {
+        "summary": "register-harness",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/harness-cycle": {
+      "post": {
+        "summary": "harness-cycle",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/compound/learn-harness": {
+      "post": {
+        "summary": "learn-harness",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/scheduler/harness-task": {
+      "post": {
+        "summary": "harness-task",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/database/driver": {
+      "get": {
+        "summary": "driver",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/ingest-harness": {
+      "post": {
+        "summary": "ingest-harness",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/feed-results": {
+      "post": {
+        "summary": "feed-results",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/abstraction-tree": {
+      "get": {
+        "summary": "abstraction-tree",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/classify-fact": {
+      "post": {
+        "summary": "classify-fact",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/discretize": {
+      "post": {
+        "summary": "discretize",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/discretization-rules": {
+      "get": {
+        "summary": "discretization-rules",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extraction/classify-fact": {
+      "post": {
+        "summary": "classify-fact",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/refine-abstraction": {
+      "post": {
+        "summary": "refine-abstraction",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/self-improve": {
+      "post": {
+        "summary": "self-improve",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/improvement-history": {
+      "get": {
+        "summary": "improvement-history",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/multi-model-team": {
+      "post": {
+        "summary": "multi-model-team",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/model-assignments": {
+      "get": {
+        "summary": "model-assignments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/harness/litellm-config": {
+      "get": {
+        "summary": "litellm-config",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/providers/status": {
+      "get": {
+        "summary": "status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/providers/select": {
+      "post": {
+        "summary": "select",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/providers/rate-limit": {
+      "post": {
+        "summary": "rate-limit",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/providers/success": {
+      "post": {
+        "summary": "success",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/execute-harness": {
+      "post": {
+        "summary": "execute-harness",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/provider-performance": {
+      "post": {
+        "summary": "provider-performance",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/skills/select-model-fallback": {
+      "post": {
+        "summary": "select-model-fallback",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/obsidian/init": {
+      "post": {
+        "summary": "init",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/obsidian/stats": {
+      "get": {
+        "summary": "stats",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/obsidian/fact-to-note": {
+      "post": {
+        "summary": "fact-to-note",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/obsidian/synology-export": {
+      "post": {
+        "summary": "synology-export",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/obsidian/harness-export": {
+      "post": {
+        "summary": "harness-export",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/ingest-update": {
+      "post": {
+        "summary": "ingest-update",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/record-obsidian": {
+      "post": {
+        "summary": "record-obsidian",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/mutual-improvement": {
+      "post": {
+        "summary": "mutual-improvement",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/compound/evolution-triggers": {
+      "get": {
+        "summary": "evolution-triggers",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/ontology/mutual-improve": {
+      "post": {
+        "summary": "mutual-improve",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/synergies": {
+      "get": {
+        "summary": "synergies",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/process-pending": {
+      "post": {
+        "summary": "process-pending",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extraction/quality-feedback": {
+      "post": {
+        "summary": "quality-feedback",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/quality/metrics": {
+      "get": {
+        "summary": "metrics",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/quality/improve": {
+      "post": {
+        "summary": "improve",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/evolution/full-orchestrator": {
+      "post": {
+        "summary": "full-orchestrator",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/execute-with-ingestion": {
+      "post": {
+        "summary": "execute-with-ingestion",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/performance-quality": {
+      "get": {
+        "summary": "performance-quality",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/skills/select-by-quality": {
+      "post": {
+        "summary": "select-by-quality",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/content/validate": {
+      "post": {
+        "summary": "validate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extraction/validate-correct": {
+      "post": {
+        "summary": "validate-correct",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/extraction/with-team": {
+      "post": {
+        "summary": "with-team",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/for-workflow/:name": {
+      "get": {
+        "summary": ":name",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/extract-results": {
+      "post": {
+        "summary": "extract-results",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/ingest-output": {
+      "post": {
+        "summary": "ingest-output",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/team/optimize-with-tech": {
+      "get": {
+        "summary": "optimize-with-tech",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/enrich-tech/:name": {
+      "get": {
+        "summary": ":name",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/records/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "delete": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/skills/{}/execute": {
+      "post": {
+        "summary": "execute",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/records/{}/similar": {
+      "get": {
+        "summary": "similar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/webhooks/{}": {
+      "delete": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/containers/{}": {
+      "delete": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/{}/run": {
+      "post": {
+        "summary": "run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tools/permission/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/tech/for-workflow/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/hub/workflows/enrich-tech/{}": {
+      "get": {
+        "summary": "{}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  }
+}

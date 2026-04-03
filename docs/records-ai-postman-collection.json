@@ -1,0 +1,230 @@
+{
+  "info": {
+    "name": "Records AI Agent Workspace API",
+    "_postman_id": "records-ai-workspace-v1",
+    "description": "기록관리 AI 에이전트 워크스페이스 — 전체 API 컬렉션\n\n국가기록원 기록관리교육센터",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3200" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "System Monitor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/monitor" }
+        },
+        {
+          "name": "Scheduler Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/scheduler/status" }
+        }
+      ]
+    },
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const data = pm.response.json();", "if (data.token) pm.collectionVariables.set('token', data.token);"] } }]
+        }
+      ]
+    },
+    {
+      "name": "📁 Records",
+      "item": [
+        {
+          "name": "Search Records (All)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/records" }
+        },
+        {
+          "name": "Search Records (Filter: 일반문서)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/records?classification=일반문서" }
+        },
+        {
+          "name": "Search Records (FTS: 교육)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/records?q=교육" }
+        },
+        {
+          "name": "Get Record Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/records/REC-001" }
+        },
+        {
+          "name": "Create Record",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/records",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"테스트 기록물\",\n  \"classification\": \"일반문서\",\n  \"retentionPeriod\": \"5년\",\n  \"status\": \"active\",\n  \"creator\": \"postman-test\",\n  \"department\": \"테스트부서\",\n  \"description\": \"Postman 테스트용 기록물\",\n  \"keywords\": [\"테스트\", \"postman\"],\n  \"fileCount\": 0\n}" }
+          }
+        },
+        {
+          "name": "Similar Records",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/records/REC-001/similar?topK=3" }
+        }
+      ]
+    },
+    {
+      "name": "🧩 Skills",
+      "item": [
+        {
+          "name": "List Skills",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/skills" }
+        },
+        {
+          "name": "Validate Skills",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/skills/validate" }
+        },
+        {
+          "name": "Auto Match + Execute",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/skills/auto",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"input\": \"이 기록물을 분류해주세요\",\n  \"params\": {\n    \"title\": \"교육과정 운영 보고서\",\n    \"description\": \"2026년 교육과정 운영 실적\"\n  }\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏷️ Classify",
+      "item": [
+        {
+          "name": "Classify Record",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/classify",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"2026년 AI 기록관리 역량강화 과정 결과보고서\",\n  \"description\": \"AI 기록관리 역량강화 과정의 운영 실적, 수강생 평가, 성과 분석\",\n  \"department\": \"기록관리교육센터\",\n  \"autoSave\": false\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚖️ Legal Advisor",
+      "item": [
+        {
+          "name": "Legal Advisory",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/legal",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"비밀기록물의 보존기간 만료 시 처리 절차는?\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Research",
+      "item": [
+        {
+          "name": "Archive Research",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/research",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"Korean War armistice\",\n  \"sources\": [\"NARA\", \"TNA\"],\n  \"limit\": 10\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔎 Semantic Search",
+      "item": [
+        {
+          "name": "Semantic Search",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/search/semantic",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"AI 교육과정 역량강화\",\n  \"topK\": 5\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💬 Chat",
+      "item": [
+        {
+          "name": "AI Chat",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/chat",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"기록관리 전문요원의 역할에 대해 알려주세요\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/stats" }
+        },
+        {
+          "name": "Activity Log",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/activity?limit=10" }
+        }
+      ]
+    },
+    {
+      "name": "📦 Import/Export",
+      "item": [
+        {
+          "name": "Export to CSV",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/export/csv",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"filters\": {} }" }
+          }
+        },
+        {
+          "name": "Export to JSON",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/export/json",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"filters\": {} }" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔔 Webhooks",
+      "item": [
+        {
+          "name": "List Webhooks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/webhooks" }
+        },
+        {
+          "name": "Supported Events",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/webhooks/events" }
+        },
+        {
+          "name": "Register Webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/webhooks",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"test-hook\",\n  \"url\": \"https://example.com/webhook\",\n  \"events\": [\"record.created\", \"skill.executed\"],\n  \"enabled\": true\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

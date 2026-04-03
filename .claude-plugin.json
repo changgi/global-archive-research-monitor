@@ -1,0 +1,13 @@
+{
+  "name": "records-ai",
+  "version": "3.4.0",
+  "description": "한국 기록관리 AI 에이전트 — BRM 분류, ISAD(G), 보존기간, 교육과정, AI 트렌드",
+  "author": "kyle-archives",
+  "license": "MIT",
+  "repository": "https://github.com/changgi/records-ai-workspace",
+  "skills": ["records-ai","classify","isadg","retention","curriculum","trends"],
+  "mcpServer": { "command": "node", "args": ["src/mcp/server.js","--stdio"] },
+  "categories": ["records-management","ai-tools","education","korean"],
+  "locale": "ko-KR",
+  "install": "./setup"
+}

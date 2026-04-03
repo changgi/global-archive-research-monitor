@@ -1,0 +1,99 @@
+{
+  "name": "records-ai-workspace",
+  "version": "3.2.1",
+  "description": "AI-powered Records Management Agent Workspace - 85 tech, 20 skills, multi-model harness",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && node scripts/build.cjs",
+    "start": "node dist/index.js",
+    "lint": "eslint src/ --ext .ts,.tsx --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "install:tech": "node -e \"console.log(\"Use install:tech:win on Windows\")\"",
+    "install:tech:npm": "bash scripts/install-external-tech.sh npm",
+    "install:tech:skills": "bash scripts/install-external-tech.sh skills",
+    "install:tech:docker": "bash scripts/install-external-tech.sh docker",
+    "install:tech:report": "bash scripts/install-external-tech.sh report",
+    "install:tech:win": "scripts\\install-external-tech.bat all",
+    "install:tech:ps1": "powershell -ExecutionPolicy Bypass -File scripts/install-external-tech.ps1 -Mode all",
+    "install:all": "node -e \"console.log(\"Use install:all:win on Windows or run setup.bat\")\"",
+    "install:all:win": "scripts\\install-all.bat",
+    "install:all:ps1": "powershell -ExecutionPolicy Bypass -File scripts/install-all.ps1",
+    "db:init": "tsx scripts/db-init.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "hooks:install": "node scripts/install-hooks.js",
+    "skills:validate": "tsx scripts/validate-skills.ts",
+    "mcp:test": "tsx scripts/test-mcp-servers.ts",
+    "cli": "tsx src/cli.ts",
+    "cli:classify": "tsx src/cli.ts classify",
+    "cli:legal": "tsx src/cli.ts legal",
+    "cli:research": "tsx src/cli.ts research",
+    "cli:retention": "tsx src/cli.ts retention",
+    "cli:status": "tsx src/cli.ts status",
+    "cli:chat": "tsx src/cli.ts chat",
+    "dashboard": "vite --config src/components/vite.config.ts",
+    "postinstall": "node scripts/check-sqlite.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "@supabase/supabase-js": "^2.100.1",
+    "@trpc/server": "^11.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "glob": "^11.0.0",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "marked": "^14.0.0",
+    "nanoid": "^5.0.7",
+    "sql.js": "^1.11.0",
+    "vectra": "^0.9.0",
+    "winston": "^3.14.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "playwright": "^1.48.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.6.0"
+  },
+  "bin": {
+    "records-ai": "./src/cli.ts"
+  },
+  "keywords": [
+    "records-management",
+    "korean",
+    "ai-agent",
+    "brm",
+    "isadg",
+    "mcp",
+    "claude-code",
+    "skill"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/changgi/records-ai-workspace.git"
+  },
+  "homepage": "https://records-ai-workspace-changgis-projects-22902153.vercel.app",
+  "license": "MIT"
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records AI — 전체 아키텍처</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:#0a0a12;color:#e2e8f0;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+
+/* Header */
+.hero{text-align:center;padding:60px 20px 40px;position:relative}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;background:linear-gradient(135deg,#818cf8,#06b6d4,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.hero .sub{font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto}
+.badge{display:inline-block;background:#1e1e2e;border:1px solid #334155;padding:6px 16px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#818cf8;margin:8px 4px}
+
+/* Sections */
+.section{margin:40px 0}
+.section-title{font-size:22px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.section-title .icon{font-size:28px}
+
+/* Flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:30px 0}
+.flow-step{background:linear-gradient(135deg,#1e1e2e,#1a1a2e);border:1px solid #334155;border-radius:16px;padding:16px 20px;min-width:140px;text-align:center;transition:all 0.3s;position:relative}
+.flow-step:hover{transform:translateY(-4px);border-color:#818cf8;box-shadow:0 8px 30px rgba(129,140,248,0.15)}
+.flow-step .step-icon{font-size:28px;margin-bottom:6px}
+.flow-step .step-name{font-weight:700;font-size:14px}
+.flow-step .step-desc{font-size:11px;color:#94a3b8;margin-top:4px}
+.flow-arrow{font-size:24px;color:#818cf8;font-weight:900}
+
+/* Layer cards */
+.layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.layer-card{background:#12121e;border:1px solid #1e293b;border-radius:16px;padding:24px;transition:all 0.3s}
+.layer-card:hover{border-color:#06b6d4;transform:translateY(-2px)}
+.layer-card .lc-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.layer-card .lc-icon{font-size:32px}
+.layer-card .lc-title{font-weight:800;font-size:16px}
+.layer-card .lc-tag{background:#1e293b;color:#818cf8;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600}
+.layer-card .lc-body{font-size:13px;color:#94a3b8;line-height:1.7}
+.layer-card .lc-items{list-style:none;margin-top:10px}
+.layer-card .lc-items li{padding:4px 0;font-size:13px;color:#cbd5e1}
+.layer-card .lc-items li::before{content:'→ ';color:#06b6d4;font-weight:700}
+
+/* Data flow */
+.data-flow{background:#12121e;border:1px solid #1e293b;border-radius:20px;padding:30px;margin:20px 0}
+.df-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1e293b;flex-wrap:wrap}
+.df-row:last-child{border-bottom:none}
+.df-num{background:linear-gradient(135deg,#818cf8,#06b6d4);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
+.df-label{font-weight:700;font-size:14px;min-width:120px}
+.df-desc{font-size:13px;color:#94a3b8;flex:1}
+.df-badge{background:#1e293b;color:#ec4899;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace}
+
+/* Code blocks */
+.code-block{background:#0d0d1a;border:1px solid #1e293b;border-radius:12px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#06b6d4;overflow-x:auto;margin:12px 0;line-height:1.6}
+
+/* Stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}
+.stat-item{background:#12121e;border:1px solid #1e293b;border-radius:12px;padding:16px;text-align:center}
+.stat-item .stat-num{font-size:28px;font-weight:900;background:linear-gradient(135deg,#818cf8,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .stat-label{font-size:11px;color:#94a3b8;margin-top:4px}
+
+/* Recursion diagram */
+.recursion{background:linear-gradient(135deg,#12121e,#0d0d1a);border:2px solid #818cf8;border-radius:20px;padding:30px;margin:20px 0;position:relative;overflow:hidden}
+.recursion::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(129,140,248,0.03) 0%,transparent 60%);pointer-events:none}
+.rec-cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:16px 0}
+.rec-node{background:#1e1e2e;border:1px solid #334155;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;transition:all 0.3s}
+.rec-node:hover{border-color:#ec4899;transform:scale(1.05)}
+.rec-node.active{border-color:#10b981;background:#0d2818}
+.rec-arrow{color:#818cf8;font-size:18px;font-weight:900}
+.gen-label{display:inline-block;background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:10px;font-size:12px;margin:4px;font-weight:600}
+.gen-label.g0{border-color:#94a3b8;color:#94a3b8}
+.gen-label.g1{border-color:#06b6d4;color:#06b6d4}
+.gen-label.g2{border-color:#818cf8;color:#818cf8}
+.gen-label.g3{border-color:#ec4899;color:#ec4899}
+.gen-label.g4{border-color:#f59e0b;color:#f59e0b}
+
+@media(max-width:768px){
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+  .df-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Records AI Agent Workspace</h1>
+  <p class="sub">자기진화하는 한국 기록관리 AI 플랫폼 — 모든 행위가 지식이 되고, 지식이 스킬이 되고, 스킬이 서비스가 된다</p>
+  <div style="margin-top:16px">
+    <span class="badge">964 files</span>
+    <span class="badge">69,244 lines</span>
+    <span class="badge">237 API</span>
+    <span class="badge">17 chat commands</span>
+    <span class="badge">8 MCP tools</span>
+    <span class="badge">tsc 0 errors</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">138</div><div class="stat-label">온톨로지 지식</div></div>
+  <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">시소러스 용어</div></div>
+  <div class="stat-item"><div class="stat-num">47</div><div class="stat-label">기록물</div></div>
+  <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">데이터 소스</div></div>
+  <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">k-skill 스킬</div></div>
+  <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">도메인</div></div>
+</div>
+
+<!-- Section 1: gstack Pipeline -->
+<div class="section">
+  <div class="section-title"><span class="icon">🔄</span> gstack 파이프라인 (Garry Tan 패턴)</div>
+  <div class="flow">
+    <div class="flow-step"><div class="step-icon">💡</div><div class="step-name">Think</div><div class="step-desc">6 forcing questions<br>아이디어 검증</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">📋</div><div class="step-name">Plan</div><div class="step-desc">센터장 + 아키텍트<br>+ 기록관리 전문가</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">🔨</div><div class="step-name">Build</div><div class="step-desc">코드 구현<br>테스트 35%+</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">🔍</div><div class="step-name">Review</div><div class="step-desc">시니어 리뷰어<br>+ 디자인 리뷰</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">✅</div><div class="step-name">QA</div><div class="step-desc">3티어 브라우저<br>테스트</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">🚀</div><div class="step-name">Deploy</div><div class="step-desc">CSO 보안 감사<br>+ 릴리스</div></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><div class="step-icon">🔄</div><div class="step-name">Retro</div><div class="step-desc">주간 회고<br>+ 학습 영속</div></div>
+  </div>
+</div>
+
+<!-- Section 2: 자기진화 재귀 구조 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🧬</span> 자기진화 재귀 구조</div>
+  
+  <div class="recursion">
+    <div style="text-align:center;margin-bottom:20px;font-weight:800;font-size:18px">
+      Action → Sense → Ontology → Spawn → Deploy → Evolve → ↑
+    </div>
+    
+    <div class="rec-cycle">
+      <div class="rec-node active">🎯 사용자 행위</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node">🔍 L1: Sense</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node">🧠 온톨로지 축적</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node">⚡ L2: Spawn</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node">📦 스킬/MCP 배포</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node">🧬 L3: Evolve</div>
+      <span class="rec-arrow">→</span>
+      <div class="rec-node active">🔄 피드백 → 다시 Sense</div>
+    </div>
+    
+    <div style="text-align:center;margin-top:20px">
+      <span class="gen-label g0">G0: 원본 데이터</span>
+      <span class="gen-label g1">G1: 추론 (행위→지식)</span>
+      <span class="gen-label g2">G2: 추상화 (패턴→스킬)</span>
+      <span class="gen-label g3">G3: 메타 (스킬→스킬 생성)</span>
+      <span class="gen-label g4">G4+: 자기참조</span>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3: 데이터 흐름 -->
+<div class="section">
+  <div class="section-title"><span class="icon">📊</span> 데이터 수집 → 축적 → 가공 → 배포 흐름</div>
+  
+  <div class="data-flow">
+    <div class="df-row">
+      <div class="df-num">1</div>
+      <div class="df-label">🌐 수집</div>
+      <div class="df-desc">HN AI 뉴스, AI 뭐슐랭, 공공데이터포털에서 자동 크롤링</div>
+      <span class="df-badge">auto-collector.ts</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">2</div>
+      <div class="df-label">💾 축적</div>
+      <div class="df-desc">Supabase 13개 테이블에 구조화 저장 (records, ontology_facts, thesaurus, whatchelin...)</div>
+      <span class="df-badge">Supabase Seoul</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">3</div>
+      <div class="df-label">🔍 감지 (L1)</div>
+      <div class="df-desc">모든 사용자 행위(분류, 검색, 전환)를 온톨로지 트리플(주어→술어→목적어)로 변환</div>
+      <span class="df-badge">self-evolving-core.ts</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">4</div>
+      <div class="df-label">📖 시소러스</div>
+      <div class="df-desc">동의어/상위어/하위어/관련어 자동 확장 → 상호운용성 확보 (기록물=레코드=record=문서)</div>
+      <span class="df-badge">thesaurus 10 terms</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">5</div>
+      <div class="df-label">⚡ 생성 (L2)</div>
+      <div class="df-desc">패턴 3회 이상 반복 감지 → 새 스킬 + MCP 도구 + SKILL.md + /feed 엔드포인트 자동 생성</div>
+      <span class="df-badge">spawnSkill()</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">6</div>
+      <div class="df-label">🚀 배포</div>
+      <div class="df-desc">Vercel 자동 배포 + /feed/* 공개 API + Claude Code 스킬 + MCP 서버</div>
+      <span class="df-badge">Vercel + MCP</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">7</div>
+      <div class="df-label">🧬 진화 (L3)</div>
+      <div class="df-desc">기존 스킬 추상화(공통 패턴 추출) · 일반화(특정→범용) · 조합(파이프라인) → 고도화</div>
+      <span class="df-badge">evolveSkill()</span>
+    </div>
+    <div class="df-row">
+      <div class="df-num">↑</div>
+      <div class="df-label">🔄 재귀</div>
+      <div class="df-desc">진화된 스킬이 새로운 행위를 발생 → 다시 L1 Sense → 무한 재귀 진화 사이클</div>
+      <span class="df-badge">∞ cycle</span>
+    </div>
+  </div>
+</div>
+
+<!-- Section 4: 시스템 구조 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🏗️</span> 시스템 구조</div>
+  <div class="layer-grid">
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">🌐</span><span class="lc-title">웹 UI</span><span class="lc-tag">public/index.html</span></div>
+      <div class="lc-body">React SPA — 7탭 + 채팅</div>
+      <ul class="lc-items">
+        <li>🏠홈 📋기록물 🧠지식 🌐분야 📈트렌드 📡소스 📖사용법</li>
+        <li>💬 채팅 FAB (17개 명령 인식)</li>
+        <li>빈 데이터 처리 + 로딩 상태</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">⚡</span><span class="lc-title">Vercel API</span><span class="lc-tag">api/*.ts (3파일)</span></div>
+      <div class="lc-body">서버리스 함수 — Supabase 연동</div>
+      <ul class="lc-items">
+        <li>api/index.ts — 15 엔드포인트 (CRUD + 통계)</li>
+        <li>api/chat.ts — 17 명령 (퍼지 매칭, 인라인)</li>
+        <li>api/feed.ts — 9 공개 피드</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">🔌</span><span class="lc-title">MCP 서버</span><span class="lc-tag">src/mcp/server.ts</span></div>
+      <div class="lc-body">8개 도구 — stdio + HTTP</div>
+      <ul class="lc-items">
+        <li>classify_record — BRM 자동분류</li>
+        <li>generate_isadg — ISAD(G) 생성</li>
+        <li>check_retention — 보존기간 계산</li>
+        <li>design_curriculum / get_ai_trends / switch_domain</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">📋</span><span class="lc-title">Claude Code 스킬</span><span class="lc-tag">.claude/skills/</span></div>
+      <div class="lc-body">6개 SKILL.md — slash 명령</div>
+      <ul class="lc-items">
+        <li>/records-ai — 메인 스킬</li>
+        <li>/classify /isadg /retention</li>
+        <li>/curriculum /trends</li>
+        <li>Codex 호환: .agents/skills/</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">🧬</span><span class="lc-title">자기진화 엔진</span><span class="lc-tag">tools/self-evolving-core.ts</span></div>
+      <div class="lc-body">390줄 — L0~L3 재귀 진화</div>
+      <ul class="lc-items">
+        <li>L0: 시소러스 (10용어, 동의어/상위/하위/관련)</li>
+        <li>L1: Sense — 행위→온톨로지 트리플</li>
+        <li>L2: Spawn — 패턴→스킬/MCP 자동 생성</li>
+        <li>L3: Evolve — 추상화·일반화·조합</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">🏭</span><span class="lc-title">gstack 가상 팀</span><span class="lc-tag">config/virtual-team.ts</span></div>
+      <div class="lc-body">12 역할 · 7 단계 파이프라인</div>
+      <ul class="lc-items">
+        <li>Think: office-hours (6 forcing questions)</li>
+        <li>Plan: 센터장 + 아키텍트 + 기록관리 전문가</li>
+        <li>Build→Review→QA→Deploy→Retro</li>
+        <li>autoplan: 전체 자동 실행</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">📦</span><span class="lc-title">도메인 스킬</span><span class="lc-tag">skills/records-ai/</span></div>
+      <div class="lc-body">기록관리 전문 엔진</div>
+      <ul class="lc-items">
+        <li>classifier-engine — BRM 16대분류 + 보존기간 14규칙</li>
+        <li>isadg-engine — 7영역 26요소 자동 생성</li>
+        <li>retention-scheduler — 만료 추적</li>
+        <li>curriculum-designer — 교육과정 6모듈</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">🇰🇷</span><span class="lc-title">k-skill 한국 스킬</span><span class="lc-tag">skills/k-skill/</span></div>
+      <div class="lc-body">15개 한국 실생활 스킬</div>
+      <ul class="lc-items">
+        <li>🚄 SRT/KTX 예매 | 🚇 지하철</li>
+        <li>📦 택배 | 🌤️ 미세먼지 | 🎰 로또</li>
+        <li>⚾ KBO | ⚽ K리그 | 💰 토스증권</li>
+        <li>📄 HWP | 🍜 맛집 | 🏪 다이소</li>
+      </ul>
+    </div>
+    
+    <div class="layer-card">
+      <div class="lc-header"><span class="lc-icon">💾</span><span class="lc-title">Supabase (Seoul)</span><span class="lc-tag">13 tables · RLS</span></div>
+      <div class="lc-body">PostgreSQL — 실시간 데이터</div>
+      <ul class="lc-items">
+        <li>records(47) · ontology_facts(138)</li>
+        <li>thesaurus(10) · whatchelin(14)</li>
+        <li>domain_config(8) · open_data_sources(12)</li>
+        <li>evolution_cycles · contributions · ...</li>
+      </ul>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Section 5: 배포 방식 -->
+<div class="section">
+  <div class="section-title"><span class="icon">🚀</span> 5가지 배포/서비스 방식</div>
+  <div class="layer-grid">
+    <div class="layer-card" style="border-color:#10b981">
+      <div class="lc-header"><span class="lc-icon">🌐</span><span class="lc-title">웹 UI</span><span class="lc-tag" style="color:#10b981">설치 0</span></div>
+      <div class="code-block">https://records-ai-workspace-*.vercel.app</div>
+    </div>
+    <div class="layer-card" style="border-color:#818cf8">
+      <div class="lc-header"><span class="lc-icon">📋</span><span class="lc-title">Claude Code 스킬</span><span class="lc-tag" style="color:#818cf8">30초</span></div>
+      <div class="code-block">git clone --depth 1 https://github.com/changgi/records-ai-workspace.git ~/.claude/skills/records-ai</div>
+    </div>
+    <div class="layer-card" style="border-color:#ec4899">
+      <div class="lc-header"><span class="lc-icon">🔌</span><span class="lc-title">MCP 서버</span><span class="lc-tag" style="color:#ec4899">8 tools</span></div>
+      <div class="code-block">"records-ai": { "command": "node", "args": ["src/mcp/server.js", "--stdio"] }</div>
+    </div>
+    <div class="layer-card" style="border-color:#f59e0b">
+      <div class="lc-header"><span class="lc-icon">📡</span><span class="lc-title">Open Data Feed</span><span class="lc-tag" style="color:#f59e0b">9 endpoints</span></div>
+      <div class="code-block">GET /feed/records | /feed/knowledge | /feed/ai-trends | /feed/brm | /feed/isadg | ...</div>
+    </div>
+    <div class="layer-card" style="border-color:#06b6d4">
+      <div class="lc-header"><span class="lc-icon">📦</span><span class="lc-title">Codex / OpenCode</span><span class="lc-tag" style="color:#06b6d4">auto</span></div>
+      <div class="code-block">git clone ... .agents/skills/records-ai  # 자동 스킬 디스커버리</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding:40px 0;color:#475569;font-size:13px">
+  <div style="font-weight:700;margin-bottom:8px;color:#94a3b8">Records AI Agent Workspace v3.4</div>
+  <div>964 files · 69,244 lines · 237 API · MIT License</div>
+  <div style="margin-top:6px">Built by 카일 @ 국가기록원 기록관리교육센터</div>
+</div>
+
+</div>
+</body>
+</html>

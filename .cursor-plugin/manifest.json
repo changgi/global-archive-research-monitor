@@ -1,0 +1,11 @@
+{
+  "name": "records-ai-workspace",
+  "displayName": "기록관리 AI 에이전트 워크스페이스",
+  "description": "기록물 분류, RAG 법률 자문, 보존기간 산정, 아카이브 연구, 교육 평가를 위한 AI 스킬 모음",
+  "version": "1.0.0",
+  "author": "국가기록원 기록관리교육센터",
+  "skills_path": "../skills/",
+  "install_instructions": "README.md 참조",
+  "platforms": ["cursor"],
+  "note": "Cursor에서는 AGENTS.md가 루트에서 자동 로딩됩니다. skills/ 폴더를 .cursor/skills/로 심볼릭 링크하세요."
+}

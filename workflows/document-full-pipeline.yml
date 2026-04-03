@@ -1,0 +1,12 @@
+name: document-full-pipeline
+description: 문서 업로드 → 파싱 → 추출 → 분류 → 축적 전체 파이프라인
+trigger: on-upload
+steps:
+  - skill: hwpx-parser
+    action: parse
+  - skill: records-classifier
+    action: classify
+  - skill: legal-advisor
+    action: suggest-retention
+  - skill: ontology-map
+    action: accumulate

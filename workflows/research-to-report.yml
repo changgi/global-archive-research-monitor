@@ -1,0 +1,10 @@
+name: research-to-report
+description: 연구 → 보고서 자동 생성
+trigger: manual
+steps:
+  - skill: archive-researcher
+    action: search
+  - skill: auto-research
+    action: deep-analysis
+  - skill: edu-copywriting
+    action: generate-report

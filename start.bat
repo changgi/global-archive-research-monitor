@@ -1,0 +1,3 @@
+@echo off
+echo Starting Records AI on port 3200...
+npm run dev

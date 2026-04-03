@@ -1,0 +1,58 @@
+{
+  "nara-catalog": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "nara-catalog-mcp"
+    ],
+    "env": {
+      "NARA_API_KEY": "${NARA_API_KEY}"
+    }
+  },
+  "tna-discovery": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "tna-discovery-mcp"
+    ]
+  },
+  "legal-korean": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "korean-law-mcp"
+    ]
+  },
+  "rag-vector": {
+    "command": "node",
+    "args": [
+      "src/services/vector-mcp.js"
+    ]
+  },
+  "browser-agent": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "browser-use-mcp"
+    ]
+  },
+  "hf-skills": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "hf-skills-mcp"
+    ],
+    "env": {
+      "HF_TOKEN": "${HF_TOKEN}"
+    }
+  },
+  "gws": {
+    "command": "gws",
+    "args": [
+      "mcp",
+      "-s",
+      "drive,gmail,calendar,sheets"
+    ],
+    "description": "Google Workspace MCP"
+  }
+}

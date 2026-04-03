@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>기록관리 AI 에이전트 워크스페이스 — 프로젝트 보고서 v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans KR',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.7}
+.w{max-width:900px;margin:0 auto;padding:40px 24px}
+h1{font-size:28px;font-weight:900;color:#fff;border-bottom:2px solid #3b82f6;padding-bottom:12px;margin:40px 0 20px}
+h2{font-size:20px;font-weight:700;color:#93c5fd;margin:28px 0 12px}
+p{margin-bottom:14px;font-size:15px;color:#94a3b8}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:#1e293b;color:#93c5fd;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #334155}
+td{padding:8px 14px;border:1px solid #334155;color:#cbd5e1}
+tr:nth-child(even) td{background:#1e293b}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;margin:0 2px}
+.b-blue{background:#1d4ed8;color:#fff}.b-green{background:#059669;color:#fff}.b-purple{background:#7c3aed;color:#fff}.b-orange{background:#d97706;color:#fff}
+code{font-family:'JetBrains Mono',monospace;background:#1e293b;padding:2px 6px;border-radius:4px;font-size:13px;color:#a5f3fc}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:36px;border:none;margin-bottom:8px}
+.hero .sub{font-size:16px;color:#64748b}
+.stat{display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+</style></head><body><div class="w">
+
+<div class="hero">
+  <h1 style="border:none">기록관리 AI 에이전트 워크스페이스</h1>
+  <p style="color:#93c5fd;font-size:18px;font-weight:700">Records AI Agent Workspace v1.0.0</p>
+  <p class="sub">172파일 · 21,199줄 · 15 AI 스킬 · 8개 오픈소스 통합</p>
+  <p class="sub">국가기록원 기록관리교육센터 | 2026년 3월</p>
+  <div class="stat">
+    <span class="badge b-blue">Claude Code</span><span class="badge b-green">ECC Pattern</span>
+    <span class="badge b-purple">Open SWE</span><span class="badge b-orange">MarkItDown</span>
+  </div>
+</div>
+
+<h1>1. 프로젝트 개요</h1>
+<p>국가기록원 기록관리교육센터를 위한 AI 기반 기록관리 에이전트 시스템. Claude Code의 Skills, Hooks, MCP, Subagents, Plugins 아키텍처를 활용하며, 8개 오픈소스 기술을 통합한 풀스택 워크스페이스입니다.</p>
+<table><tr><th>구성</th><th>수량</th></tr>
+<tr><td>파일 / 코드</td><td>172개 / 21,199줄</td></tr>
+<tr><td>AI 스킬</td><td>15종 (기록관리 6 + ECC 3 + 마케팅 5 + 브라우저 1)</td></tr>
+<tr><td>커맨드</td><td>16종</td></tr><tr><td>서비스</td><td>13종</td></tr>
+<tr><td>하네스 팀</td><td>3팀 (14명 에이전트)</td></tr>
+<tr><td>도구 레지스트리</td><td>18종 (5 카테고리)</td></tr>
+<tr><td>미들웨어</td><td>6종 (4 phase)</td></tr>
+<tr><td>채널</td><td>5종 (Telegram·Discord·Slack·GitHub·Linear)</td></tr>
+<tr><td>규칙 / 컨텍스트</td><td>5종 / 4종</td></tr>
+<tr><td>유스케이스</td><td>6종</td></tr>
+<tr><td>Windows BAT</td><td>7종 (한글 지원)</td></tr></table>
+
+<h1>2. 통합 오픈소스 기술 (8종)</h1>
+<table><tr><th>기술</th><th>Stars</th><th>핵심 기여</th></tr>
+<tr><td>ECC</td><td>96K</td><td>Continuous Learning · Rules · Contexts · Plugin · Hook Profiles</td></tr>
+<tr><td>MarkItDown</td><td>87K</td><td>PDF/DOCX/HWPX 등 25개 형식 → Markdown 변환</td></tr>
+<tr><td>Harness-100</td><td>—</td><td>에이전트 팀 하네스 (의존성 DAG · 에러 핸들링 · 스케일 모드)</td></tr>
+<tr><td>Cheliped Browser</td><td>—</td><td>Agent DOM 기반 아카이브 웹 브라우징</td></tr>
+<tr><td>Claude Code Channels</td><td>공식</td><td>Telegram/Discord 원격 기록관리 지시</td></tr>
+<tr><td>Open SWE</td><td>—</td><td>Tool Registry · Middleware Engine · Sandbox · Integration Triggers</td></tr>
+<tr><td>Marketing Skills</td><td>4.5K</td><td>교육센터 마케팅 5종 (Context · Copy · SNS · Email · CRO)</td></tr>
+<tr><td>OpenClaw Usecases</td><td>—</td><td>6개 실전 활용 시나리오</td></tr></table>
+
+<h1>3. AI 스킬 (15종)</h1>
+<h2>기록관리 (6종)</h2>
+<table><tr><th>스킬</th><th>용도</th></tr>
+<tr><td>records-classifier</td><td>공공기록물법 8종 분류 + ISAD(G) 메타데이터</td></tr>
+<tr><td>legal-advisor</td><td>12조항 RAG 벡터 검색 기반 법률 자문</td></tr>
+<tr><td>retention-scheduler</td><td>시행령 별표1 보존기간 산정 + 이관/폐기</td></tr>
+<tr><td>archive-researcher</td><td>NARA/TNA/NAK 멀티소스 아카이브 연구</td></tr>
+<tr><td>hwpx-parser</td><td>HWPX 한글 파일 텍스트 추출 + 분류 연동</td></tr>
+<tr><td>training-evaluator</td><td>교육 만족도 통계 + AI 개선안 도출</td></tr></table>
+<h2>ECC 패턴 (3종)</h2>
+<p><code>continuous-learning</code> (관찰→인스턴트→스킬 진화), <code>verification-loop</code> (Build→Test→Lint→Security→A~F), <code>strategic-compact</code> (논리적 /compact 제안)</p>
+<h2>마케팅 (5종)</h2>
+<p><code>marketing-context</code> (기반) → <code>edu-copywriting</code> (AIDA/PAS) → <code>sns-content</code> (캐러셀/카드뉴스) → <code>email-sequence</code> (5단계) → <code>edu-landing-page</code> (CRO)</p>
+<h2>브라우저 + 문서 변환</h2>
+<p><code>browser-agent</code> (Agent DOM 아카이브 브라우징), <code>document-converter</code> (MarkItDown 25형식)</p>
+
+<h1>4. 하네스 팀 (3팀 14명)</h1>
+<table><tr><th>팀</th><th>에이전트</th><th>워크플로우</th></tr>
+<tr><td>분류 (5명)</td><td>classifier, metadata, retention, keyword, qa</td><td>Phase1(병렬3)→Phase2→Phase3(QA)</td></tr>
+<tr><td>법률 (4명)</td><td>rag-searcher, analyst, precedent, reviewer</td><td>Phase1(병렬2)→Phase2(IRAC)→Phase3</td></tr>
+<tr><td>연구 (5명)</td><td>nara, tna, nak, synthesizer, bibliography</td><td>Phase1(병렬3)→Phase2(통합)→Phase3</td></tr></table>
+
+<h1>5. 채널 · 미들웨어 · 도구</h1>
+<h2>Channels</h2><p>Telegram/Discord/Slack/GitHub/Linear. <code>claude --channels</code>로 시작. message-router.ts가 키워드 기반 스킬 자동 라우팅.</p>
+<h2>Middleware (6종)</h2><p>channel_messages(메시지 주입) · classification_confidence(80%미만 재분류) · auto_legal_check(법률 확인) · retention_safety_net(폐기 차단) · verify_before_commit(검증) · auto_activity_log(로그)</p>
+<h2>Tool Registry (18종)</h2><p>core(6) + records(5) + research(3) + integration(2) + system(2)</p>
+
+<h1>6. 유스케이스 (6종)</h1>
+<table><tr><th>#</th><th>유스케이스</th><th>설명</th></tr>
+<tr><td>1</td><td>모닝 브리핑</td><td>매일 아침 보존만료·활동로그·법률뉴스 Telegram 자동 발송</td></tr>
+<tr><td>2</td><td>세컨드 브레인</td><td>Telegram 메모 → AI 분류 + 벡터 검색</td></tr>
+<tr><td>3</td><td>야간 자동 분류</td><td>inbox/ 파일을 밤사이 MarkItDown+AI 분류</td></tr>
+<tr><td>4</td><td>동적 대시보드</td><td>15분마다 현황 수집 → Discord 업데이트</td></tr>
+<tr><td>5</td><td>주간 아카이브</td><td>NARA/TNA 자동 검색 + 주간 보고서</td></tr>
+<tr><td>6</td><td>교육 자동 운영</td><td>메일→Q&A→평가→SNS 전 사이클</td></tr></table>
+
+<h1>7. 실행 검증 결과</h1>
+<table><tr><th>테스트</th><th>결과</th></tr>
+<tr><td>서버 기동 (13 서비스)</td><td>✅ PASS (~1초)</td></tr>
+<tr><td>스킬 로딩 15종</td><td>✅ 15/15 통과</td></tr>
+<tr><td>스킬 매칭 정확도</td><td>✅ 5/5 정확</td></tr>
+<tr><td>RAG 법률 자문</td><td>✅ 12조항 정확 매칭</td></tr>
+<tr><td>MarkItDown 변환</td><td>✅ JSON/HTML/DOCX/MD</td></tr>
+<tr><td>브라우저 에이전트</td><td>✅ 허용 OK, 차단 OK</td></tr>
+<tr><td>교육 평가</td><td>✅ 4.18점 (25명), 개선안 2건</td></tr>
+<tr><td>Graceful Shutdown</td><td>✅ PASS</td></tr></table>
+
+</div></body></html>

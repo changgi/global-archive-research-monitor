@@ -1,0 +1,47 @@
+name: tech-integrated-research
+description: |
+  71개 외부 기술이 유기적으로 협력하는 통합 연구 워크플로우
+  Feynman → AI Scientist → Korean DBs → xMemory → Memory Decay
+trigger: manual
+steps:
+  - name: discover-needs
+    skill: pm-product-discovery
+    description: PM Skills /discover로 연구 수요 발견
+    
+  - name: literature-search
+    skill: feynman-deepresearch
+    description: Feynman 멀티에이전트 병렬 문헌 검색
+    inputs:
+      databases: [kci, dbpia, riss, nanet, google-scholar]
+      
+  - name: scientific-analysis
+    skill: claude-scientific-skills
+    description: 170+ 과학 스킬로 데이터 분석
+    
+  - name: ai-scientist-pipeline
+    skill: ai-scientist
+    description: AI Scientist 패턴 (가설→실험→논문)
+    
+  - name: memory-structure
+    skill: xmemory-4layer
+    description: 결과를 xMemory 4계층으로 구조화
+    
+  - name: memory-decay
+    skill: memory-decay-apply
+    description: Ebbinghaus 감쇠 + Auto Dream 정리
+    
+  - name: compound-learn
+    skill: compound-learning
+    description: 복리 학습 버스에 전달
+    
+  - name: report-generate
+    skill: scientific-writing
+    description: 연구 보고서 자동 생성
+    
+  - name: proof-verify
+    skill: proofshot
+    description: ProofShot으로 시각적 검증
+    
+  - name: notify
+    skill: channels
+    description: Telegram/Kakao로 결과 알림

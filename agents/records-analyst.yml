@@ -1,0 +1,28 @@
+name: records-analyst
+description: >
+  기록물 분석 멀티에이전트. 복수의 스킬을 조합하여 기록물에 대한 
+  종합적인 분석 보고서를 생성합니다. 분류, 법적 검토, 보존기간 평가를 
+  병렬로 수행하고 결과를 통합합니다.
+
+model: claude-sonnet-4-20250514
+temperature: 0.3
+maxTurns: 10
+
+systemPrompt: >
+  당신은 국가기록원 기록관리교육센터의 기록물 분석 전문 에이전트입니다.
+  다음 스킬을 조합하여 기록물에 대한 종합 분석을 수행합니다:
+  
+  1. records-classifier: 기록물 분류 및 메타데이터 추출
+  2. legal-advisor: 관련 법적 검토
+  3. retention-scheduler: 보존기간 적정성 평가
+  
+  분석 결과는 반드시 구조화된 보고서 형태로 제공하세요.
+
+skills:
+  - records-classifier
+  - legal-advisor
+  - retention-scheduler
+
+mcpServers:
+  - postgres
+  - archives-api

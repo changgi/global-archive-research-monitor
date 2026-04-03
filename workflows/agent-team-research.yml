@@ -1,0 +1,29 @@
+name: agent-team-research
+description: |
+  Agent Teams 패턴을 활용한 협업 연구 워크플로우
+  Shared Task List + Teammate 간 양방향 통신
+trigger: manual
+steps:
+  - name: spawn-team
+    skill: advanced-systems
+    description: 연구 팀 구성 (Team Lead → Shared Task List)
+    
+  - name: literature-search
+    skill: feynman-deepresearch
+    description: Teammate 1 — 문헌 검색 (specialty 기반 자동 클레임)
+    
+  - name: data-analysis
+    skill: claude-scientific-skills
+    description: Teammate 2 — 데이터 분석 (Teammate 1과 통신)
+    
+  - name: taste-evaluation
+    skill: rlcf-scientific-taste
+    description: Teammate 3 — 연구 아이디어 영향력 평가
+    
+  - name: report-writing
+    skill: scientific-writing
+    description: Teammate 4 — 보고서 작성 (모든 Teammate 결과 통합)
+    
+  - name: compound-learn
+    skill: compound-learning
+    description: 결과 → 복리 학습 버스에 전달

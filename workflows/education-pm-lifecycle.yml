@@ -1,0 +1,36 @@
+name: education-pm-lifecycle
+description: |
+  PM Skills로 교육과정을 제품으로 관리하는 전체 라이프사이클
+trigger: quarterly
+steps:
+  - name: discover
+    skill: pm-product-discovery
+    description: 수강생 니즈 발견 (기회 솔루션 트리)
+    
+  - name: strategy
+    skill: pm-product-strategy
+    description: 교육과정 전략 수립 (Ansoff/Playing to Win)
+    
+  - name: write-prd
+    skill: pm-execution
+    description: 교육과정 PRD 자동 작성
+    
+  - name: market-research
+    skill: pm-market-research
+    description: 수강생 페르소나 + 여정 매핑
+    
+  - name: prioritize
+    skill: pm-execution
+    description: RICE/MoSCoW/Kano 우선순위
+    
+  - name: launch
+    skill: pm-go-to-market
+    description: 교육과정 론칭 계획
+    
+  - name: analytics
+    skill: pm-data-analytics
+    description: 수강 만족도 A/B 테스트 분석
+    
+  - name: retro
+    skill: pm-execution
+    description: 교육 후 회고 + 복리 학습

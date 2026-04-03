@@ -1,0 +1,10 @@
+name: education-feedback
+description: 교육 피드백 수집 → 분석 → 보고
+trigger: on-course-end
+steps:
+  - skill: training-evaluator
+    action: collect-feedback
+  - skill: training-evaluator
+    action: sentiment-analysis
+  - skill: media-generator
+    action: generate-report-chart

@@ -1,0 +1,22 @@
+name: obsidian-knowledge-sync
+description: |
+  Obsidian Vault 지식 그래프 동기화 워크플로우
+  시놀로지 맵 + 추상화 트리 + 시소러스 일괄 동기화
+trigger: daily 03:00
+harness_pattern: pipeline
+steps:
+  - name: synology-export
+    skill: ontology-learning
+    description: synologyToObsidian - 20 node graph to 60-Synology/
+    
+  - name: abstraction-refine
+    skill: self-evolution
+    description: refineAbstractionTree - promote/demote nodes
+    
+  - name: thesaurus-update
+    skill: ontology-learning
+    description: registerThesaurusRelations - 3 domain thesaurus update
+    
+  - name: vault-stats
+    skill: ontology-learning
+    description: getObsidianVaultStats - log total notes and wikilinks

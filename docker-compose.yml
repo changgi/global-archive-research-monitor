@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  records-ai:
+    build: .
+    ports:
+      - "3200:3200"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./workflows:/app/workflows
+    depends_on:
+      - redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3200/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./external/litellm-config.yaml:/app/config.yaml
+    command: ["--config", "/app/config.yaml"]
+    env_file: .env
+    restart: unless-stopped
+
+volumes:
+  redis-data:

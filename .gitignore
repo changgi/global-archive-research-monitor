@@ -1,0 +1,34 @@
+node_modules/
+dist/
+data/
+.env
+.env.local
+*.db
+*.db-journal
+.claude/settings.local.json
+coverage/
+.vite/
+*.log
+.DS_Store
+.win-env-checked
+
+# Data (runtime generated)
+data/logs/
+data/exports/
+data/homunculus/
+data/converted/
+data/*.db
+data/*.db-journal
+
+# External tech (git clone)
+external/
+
+# Build output
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*.local

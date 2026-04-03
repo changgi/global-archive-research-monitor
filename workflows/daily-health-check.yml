@@ -1,0 +1,10 @@
+name: daily-health-check
+description: 시스템 일일 건강 점검
+trigger: cron 07:00
+steps:
+  - skill: ontology-map
+    action: health-score
+  - skill: retention-scheduler
+    action: scan-expiring
+  - skill: verification-loop
+    action: verify-recent

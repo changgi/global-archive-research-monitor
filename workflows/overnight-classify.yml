@@ -1,0 +1,12 @@
+name: overnight-classify
+description: 야간 자동 분류 — 미분류 기록물을 자동으로 분류
+trigger: cron 22:00
+steps:
+  - skill: records-classifier
+    action: classify-unprocessed
+    params: { limit: 100 }
+  - skill: legal-advisor
+    action: suggest-retention
+    condition: classification.confidence > 0.8
+  - skill: ontology-map
+    action: accumulate

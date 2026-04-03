@@ -1,0 +1,29 @@
+name: harness-records-management
+description: |
+  Harness 패턴으로 기록관리 전문 에이전트 팀 자동 구성
+  Pipeline: 접수→분류→검증→등록
+  Producer-Reviewer: 보고서 작성→검토
+trigger: manual
+harness_pattern: pipeline
+steps:
+  - name: domain-analysis
+    skill: harness
+    description: 기록관리 도메인 분석 (Phase 1)
+    
+  - name: team-design
+    skill: harness
+    description: Pipeline 패턴으로 팀 설계 (Phase 2)
+    agents:
+      - classifier (Record Classifier)
+      - legal-advisor (Legal Compliance)
+      - researcher (Archive Researcher)
+      - evaluator (Quality Evaluator)
+      - reporter (Report Generator)
+    
+  - name: execute-pipeline
+    skill: skill-hub
+    description: Pipeline 실행 - 접수→분류→법률검증→품질평가→보고서
+    
+  - name: validation
+    skill: harness
+    description: 하네스 검증 (Phase 6) - with/without 비교 테스트

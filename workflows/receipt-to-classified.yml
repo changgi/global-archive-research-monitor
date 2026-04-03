@@ -1,0 +1,9 @@
+name: receipt-to-classified
+description: 영수증 → 추출 → 분류 2단계 파이프라인
+trigger: on-upload
+steps:
+  - skill: receipt-extractor
+    action: extract
+  - skill: records-classifier
+    action: classify
+    input: receipt-extractor.output
