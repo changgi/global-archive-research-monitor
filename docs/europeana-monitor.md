@@ -20,6 +20,7 @@ Europeana는 3,000개 이상 기관의 레코드를 모은 연합 카탈로그�
 | `scripts/europeana_collect.py` | API 집계 수집 → `docs/data/europeana.json` (표준 라이브러리만) |
 | `scripts/europeana_report.py` | 수집 JSON → Markdown 보고서 + 대시보드 데이터(`europeana-latest.js`) |
 | `docs/index.html` | 대시보드 (차트는 인라인 SVG, 외부 라이브러리 없음) |
+| `scripts/europeana_live_presets.py` | 실시간 검색용 프리셋 스냅샷 → `docs/data/europeana-live-presets.{json,js}` |
 | `docs/data/` | 수집 스냅샷·보고서·최신본 |
 
 ## 실행
@@ -71,6 +72,25 @@ python -m http.server 8000 --directory docs   # → http://localhost:8000
 }
 ```
 
+## 실시간 키워드 검색 (브라우저에서 직접 호출)
+
+대시보드 첫 섹션은 정적 집계가 아니라 **방문자의 브라우저가 Europeana Search API v2를 직접 호출**해
+그 자리에서 결과를 그립니다. 서버도, 우리 쪽 프록시도 없습니다.
+
+| 단계 | 요청 | 쓰는 값 |
+|---|---|---|
+| 1 | `query=<키워드>&rows=0&profile=facets&facet=COUNTRY&facet=TYPE&facet=YEAR` | `totalResults`, 세 facet |
+| 2 | `query=<키워드>&rows=9&profile=standard&media=true` | 대표 유물 9건(제목·연도·소장국·썸네일·원문 링크) |
+
+- 시대 분포는 `YEAR` facet 상위 50개 연도를 5구간(~1799 / 1800–1899 / 1900–1949 / 1950–1999 / 2000~)으로 묶어 그립니다.
+  상위 50개 연도만 반영되므로 **전체의 시대 구성비가 아니라 대표 연도의 분포**로 읽어야 합니다.
+- API가 429(한도)·오프라인·차단으로 응답하지 않으면 같은 질의의 **실측 스냅샷**으로 자동 폴백합니다.
+  스냅샷은 프리셋 8종(Korea·Joseon·Seoul·printing·map·manuscript·photograph·newspaper)이며,
+  `python scripts/europeana_live_presets.py`(요청 16회, 약 20초)로 다시 만들 수 있습니다.
+- 호출 키는 기본이 데모 키(`api2demo`)이고, 화면의 `＋ API 키`에서 발급 키를 넣으면
+  **그 브라우저의 localStorage에만** 저장되어 한도가 늘어납니다.
+- 재현: `python scripts/europeana_live_presets.py --out docs/data/europeana-live-presets.json`
+
 ## 읽는 법 — 이 데이터가 말하는 것
 
 1. **연도가 비어 있는 기록이 4분의 3** — 6,336만 건 중 연도가 확인되는 것은 1,489만 건(23.5%).
@@ -91,6 +111,7 @@ python -m http.server 8000 --directory docs   # → http://localhost:8000
 - 연도가 여러 개인 레코드는 여러 구간에 중복 집계됩니다(시대 합계 ≠ 전체).
 - `COUNTRY`·`YEAR` facet은 상위 50개까지만 반환됩니다.
 - 데모 키(`api2demo`)는 호출 제한이 있습니다. 정기 수집은 발급 키로 실행하세요.
+  실시간 검색 화면도 데모 키를 쓰므로, 방문이 많으면 429가 나고 그때는 스냅샷으로 표시됩니다.
 - Europeana 메타데이터는 대체로 CC0이지만 **미디어는 레코드별 라이선스**입니다.
 
 ## 확장 아이디어

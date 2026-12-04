@@ -60,6 +60,11 @@ h1 .g{color:var(--gold)}
 .provenance{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-family:var(--mono);font-size:11px}
 .provenance span{border:1px solid var(--line);color:var(--sub);padding:4px 9px;white-space:nowrap}
 .provenance span b{color:var(--cream);font-weight:700}
+.hero-live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:1px solid rgba(224,181,103,.45);
+  background:rgba(224,181,103,.08);color:var(--gold2);font-size:12.5px;font-weight:800;padding:9px 14px;
+  transition:.16s;white-space:nowrap;max-width:100%}
+.hero-live:hover{background:rgba(224,181,103,.16);border-color:var(--gold);color:var(--gold)}
+@media(max-width:420px){.hero-live{font-size:11.5px;padding:8px 11px}}
 
 /* hero viz */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);
@@ -91,7 +96,7 @@ h1 .g{color:var(--gold)}
 @media(max-width:520px){.kpis{grid-template-columns:1fr}}
 
 /* section */
-section{padding:clamp(46px,6vw,80px) 0;border-bottom:1px solid var(--line2)}
+section{padding:clamp(46px,6vw,80px) 0;border-bottom:1px solid var(--line2);scroll-margin-top:70px}
 .head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
 .num{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--crimson);font-weight:700;
   padding-bottom:6px}
@@ -156,6 +161,112 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .cpp:hover{color:var(--gold);border-color:var(--gold)}
 code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(224,181,103,.08);padding:1px 5px}
 
+/* ── live search ─────────────────────────────────────────── */
+.live-card{position:relative;overflow:hidden;padding:clamp(16px,2.4vw,26px)}
+.live-card::after{content:'';position:absolute;left:0;top:0;height:2px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--teal),var(--gold),transparent);
+  transform:translateX(-100%);opacity:0;pointer-events:none}
+.live-card.busy::after{opacity:1;animation:lbar 1.1s linear infinite}
+@keyframes lbar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.lv-label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--sub2);
+  text-transform:uppercase;margin-bottom:8px}
+.live-input{display:flex;gap:8px}
+.live-input input{flex:1 1 auto;min-width:0;background:#04060a;border:1px solid var(--line);color:var(--cream);
+  font-family:inherit;font-size:15px;padding:13px 15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.live-input input::placeholder{color:#5a6270}
+.live-input input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,181,103,.12)}
+.live-input button{flex:0 0 auto;background:var(--gold);border:1px solid var(--gold);color:#0b0c10;
+  font-family:inherit;font-weight:900;font-size:13.5px;padding:0 24px;cursor:pointer;transition:.15s}
+.live-input button:hover{background:var(--gold2);border-color:var(--gold2)}
+.live-input button:disabled{opacity:.55;cursor:progress}
+#livePresets{margin:12px 0 0}
+.lv-hint{font-size:11.5px;color:var(--sub2);margin-top:10px;line-height:1.65;word-break:keep-all}
+.live-status-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--line2)}
+#liveStatus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:12px;color:var(--sub);min-width:0}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:5px 10px;
+  font-weight:800;font-size:11.5px;letter-spacing:.03em;white-space:nowrap}
+.badge i{width:6px;height:6px;border-radius:50%;display:block;background:currentColor}
+.badge.live{border-color:rgba(79,184,168,.5);color:var(--teal)}
+.badge.live i{animation:lpulse 1.6s ease-in-out infinite}
+.badge.snap{border-color:rgba(224,181,103,.45);color:var(--gold)}
+.badge.snap i{opacity:.55}
+.badge.err{border-color:rgba(224,85,95,.5);color:var(--crimson)}
+@keyframes lpulse{0%,100%{opacity:1}50%{opacity:.4}}
+.live-delta{font-family:var(--mono);font-size:11px;color:var(--sub2)}
+.live-delta b{color:var(--teal);font-weight:800}
+.live-delta.up b{color:var(--gold)}
+.live-key{margin-left:auto;font-size:11.5px;min-width:0}
+.live-key summary{cursor:pointer;color:var(--sub2);list-style:none;white-space:nowrap}
+.live-key summary::-webkit-details-marker{display:none}
+.live-key summary::before{content:'＋ ';color:var(--gold)}
+.live-key[open] summary::before{content:'－ '}
+.live-key summary:hover{color:var(--gold)}
+.live-key em{font-style:normal;color:var(--gold2);font-weight:800}
+.live-key p{max-width:430px;color:var(--sub2);line-height:1.65;margin-top:8px;word-break:keep-all}
+.live-key-in{display:flex;gap:6px;margin-top:8px;max-width:430px}
+.live-key-in input{flex:1;min-width:0;background:#04060a;border:1px solid var(--line);color:var(--cream);
+  font-family:var(--mono);font-size:11.5px;padding:7px 9px;outline:none}
+.live-key-in input:focus{border-color:var(--gold)}
+.live-key-in button{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--sub);
+  font-family:inherit;font-size:11.5px;font-weight:800;padding:7px 12px;cursor:pointer}
+.live-key-in button:hover{border-color:var(--gold);color:var(--gold)}
+.live-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:1px;
+  background:var(--line2);border:1px solid var(--line2);margin-top:18px}
+.lk{background:#0a0c11;padding:14px 14px 15px;min-width:0}
+.lk .k{font-size:10px;letter-spacing:.1em;color:var(--sub2);font-weight:800;text-transform:uppercase}
+.lk .n{font-size:clamp(18px,2vw,25px);font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+.lk .n small{font-size:.52em;font-weight:800;color:var(--sub);margin-left:3px;letter-spacing:0}
+.lk .n.txt{font-size:clamp(14px,1.55vw,18px);letter-spacing:-.01em}
+.lk .s{font-size:11px;color:var(--sub2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk:nth-child(1) .n{color:var(--gold)}
+.lk:nth-child(2) .n{color:var(--teal)}
+.lk:nth-child(4) .n{color:var(--violet)}
+.live-card.busy .lk .n,.live-card.busy .bars,.live-card.busy .art{opacity:.45}
+.live-dist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:24px}
+@media(max-width:900px){.live-dist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:620px){.live-dist{grid-template-columns:minmax(0,1fr)}}
+.live-dist h4{font-size:11px;letter-spacing:.1em;color:var(--sub2);font-weight:800;text-transform:uppercase;
+  padding-bottom:9px;border-bottom:1px solid var(--line2)}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:12px;min-height:40px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:4px;font-size:12px}
+.bar .lb{color:#c6c1b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .vl{font-family:var(--mono);font-size:10.5px;color:var(--sub2);text-align:right;white-space:nowrap}
+.bar .tr{grid-column:1/-1;height:5px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;background:var(--gold);
+  transition:width .55s cubic-bezier(.2,.7,.3,1)}
+.bar.t .tr i{background:var(--teal)}
+.bar.e .tr i{background:var(--violet)}
+.empty{font-size:11.5px;color:var(--sub2);line-height:1.65;word-break:keep-all}
+.live-art-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px;
+  padding-top:18px;border-top:1px solid var(--line2)}
+.live-art-head h4{font-size:11px;letter-spacing:.1em;color:var(--sub2);font-weight:800;text-transform:uppercase}
+.live-art-head em{font-style:normal;color:var(--gold);font-weight:900;letter-spacing:0;text-transform:none;font-size:11.5px}
+.live-art-head a{margin-left:auto;font-size:11.5px;color:var(--sub);border-bottom:1px solid var(--line);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-art-head a:hover{color:var(--gold);border-color:var(--gold)}
+.art{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:12px;margin-top:14px}
+@media(max-width:470px){.art{grid-template-columns:minmax(0,1fr)}}
+.art>div{border:1px solid var(--line2);background:#0a0c11;min-width:0;animation:artIn .5s both;
+  display:flex;flex-direction:column}
+.art a{display:flex;flex-direction:column;min-width:0;flex:1}
+.art>div:hover{border-color:rgba(224,181,103,.45);transform:translateY(-2px);transition:border-color .18s,transform .18s}
+@keyframes artIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.art .ph{position:relative;aspect-ratio:4/3;background:#04060a;overflow:hidden;display:block}
+.art .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.art .ph img.ok{opacity:1}
+.art .ph .tp{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
+  background:rgba(4,6,10,.8);border:1px solid var(--line);color:#c6c1b5;padding:2px 6px}
+.art .bd{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.art .t{font-size:12.5px;font-weight:700;line-height:1.45;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art .m{font-family:var(--mono);font-size:10px;color:var(--sub2);display:flex;gap:7px;flex-wrap:wrap}
+.art .p{font-size:10.5px;color:var(--sub);margin-top:auto;padding-top:4px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.live-foot{margin-top:14px}
+.live-retry{color:var(--gold);border-bottom:1px solid rgba(224,181,103,.4);cursor:pointer}
+
 /* footer */
 footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -176,7 +287,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 <nav class="nav"><div class="wrap nav-in">
   <a class="logo" href="#top"><i><b></b><b></b><b></b></i>Global Archive Monitor</a>
   <div class="nav-links">
-    <a href="#countries">국가</a><a href="#eras">시대</a><a href="#topics">주제</a>
+    <a href="#live">실시간 검색</a><a href="#countries">국가</a><a href="#eras">시대</a><a href="#topics">주제</a>
     <a href="#profiles">국가 프로필</a><a href="#method">방법</a>
   </div>
   <a class="nav-gh" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub ↗</a>
@@ -197,6 +308,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
       <span>키 <b id="pv-key">—</b></span>
       <span id="pv-src">Europeana Search API v2</span>
     </div>
+    <a class="hero-live" href="#live">🔍 Europeana 실시간 키워드 검색 체험 <span aria-hidden="true">→</span></a>
    </div>
    <aside class="heroviz" aria-hidden="true">
      <div class="hv-label">시대 분포 · 1500s → 2020s</div>
@@ -208,11 +320,68 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
   <div class="wrap"><div class="kpis" id="kpis"></div></div>
 </header>
 
-<!-- 01 countries -->
-<section id="countries">
+<!-- 01 live search -->
+<section id="live">
   <div class="wrap">
     <div class="head rv">
       <span class="num">01</span>
+      <h2>실시간 키워드 검색 — <span class="g">지금 Europeana에 물어보기</span></h2>
+      <p>키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
+        건수·소장국·시대·유형과 대표 유물이 몇 초 만에 갱신되고, API가 응답하지 않으면
+        같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다.</p>
+    </div>
+
+    <div class="card rv live-card" id="liveRoot">
+      <form class="live-form" id="liveForm" role="search" action="#live">
+        <label class="lv-label" for="liveQ">Keyword</label>
+        <div class="live-input">
+          <input id="liveQ" name="q" type="search" value="Korea"
+            placeholder="Korea, Joseon, Seoul, printing, map …"
+            autocomplete="off" autocapitalize="off" spellcheck="false"
+            aria-describedby="liveHint">
+          <button type="submit" id="liveGo">검색</button>
+        </div>
+        <div class="chips" id="livePresets" role="group" aria-label="프리셋 키워드"></div>
+        <p class="lv-hint" id="liveHint">프리셋을 누르거나 직접 입력하고 Enter. 결과는 위키·박물관이 아니라
+          <b>Europeana에 실제로 색인된 메타데이터</b> 그대로입니다.</p>
+      </form>
+
+      <div class="live-status-row">
+        <div id="liveStatus" aria-live="polite"></div>
+        <details class="live-key">
+          <summary>API 키 <em id="liveKeyState">데모 키</em></summary>
+          <p>Europeana에서 무료로 발급한 키를 넣으면 호출 한도가 늘어납니다. 키는 이 브라우저의
+            localStorage에만 저장되고 다른 곳으로 보내지 않습니다.</p>
+          <div class="live-key-in">
+            <input id="liveKey" type="text" placeholder="wskey 32자리" autocomplete="off" spellcheck="false" aria-label="Europeana API 키">
+            <button type="button" id="liveKeySave">저장</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="live-kpis" id="liveKpis"></div>
+
+      <div class="live-dist">
+        <div><h4>소장국 분포</h4><div class="bars" id="liveCountry"></div></div>
+        <div><h4>유형 분포</h4><div class="bars" id="liveType"></div></div>
+        <div><h4>시대 분포</h4><div class="bars" id="liveEra"></div></div>
+      </div>
+
+      <div class="live-art-head">
+        <h4>대표 유물 <em id="liveArtCount"></em></h4>
+        <a id="liveSearchLink" href="https://www.europeana.eu/en/search" target="_blank" rel="noopener">Europeana에서 더 보기 ↗</a>
+      </div>
+      <div class="art" id="liveArt"></div>
+      <p class="note live-foot" id="liveFoot"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 countries -->
+<section id="countries">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">02</span>
       <h2>국가별 규모 — <span class="g" id="h2-top5">상위 5개국이 —</span></h2>
       <p>막대에 마우스를 올리면 건수와 비중이 보입니다. 국가 코드는 ISO 2자리 기준 표기입니다.</p>
     </div>
@@ -236,7 +405,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 <section id="eras">
   <div class="wrap">
     <div class="head rv">
-      <span class="num">02</span>
+      <span class="num">03</span>
       <h2>시대 분포 — <span class="g" id="h2-peak">가장 두터운 구간은 —</span></h2>
       <p>연도 필터로 구간별 집계. 연도가 여러 개인 레코드는 여러 구간에 중복될 수 있습니다.</p>
     </div>
@@ -253,7 +422,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 <section id="topics">
   <div class="wrap">
     <div class="head rv">
-      <span class="num">03</span>
+      <span class="num">04</span>
       <h2>무엇이 들어 있나 — <span class="g">사진과 신문</span></h2>
       <p>유형 분포와 재사용 조건, 주제 키워드별 규모를 나란히 봅니다.</p>
     </div>
@@ -286,7 +455,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 <section id="profiles">
   <div class="wrap">
     <div class="head rv">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <h2>국가별 시대 프로필 — <span class="g">연도가 비어 있는 나라</span></h2>
       <p>국가를 고르면 그 나라의 시대 분포가 바뀝니다. 오른쪽 표의 ‘연도 확인율’은
         전체 대비 연도가 채워진 레코드 비율입니다.</p>
@@ -314,7 +483,7 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 <section id="method">
   <div class="wrap">
     <div class="head rv">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2>재현하기 — <span class="g">세 줄이면 끝</span></h2>
       <p>표준 라이브러리만 씁니다. 발급 키(무료)를 넣으면 같은 표를 언제든 다시 만들 수 있습니다.</p>
     </div>
@@ -374,6 +543,7 @@ python scripts/europeana_collect.py \
 <div class="toast" id="toast">복사했습니다</div>
 
 <script src="data/europeana-latest.js"></script>
+<script src="data/europeana-live-presets.js"></script>
 <script>
 (function () {
   'use strict';
@@ -817,6 +987,434 @@ python scripts/europeana_collect.py \
   Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (e) {
     if (io) io.observe(e); else e.classList.add('in');
   });
+})();
+</script>
+
+<script>
+/* ── 실시간 Europeana 검색 ──────────────────────────────────────
+   같은 오리진의 europeana-live-presets.js(실측 스냅샷)를 먼저 그리고,
+   Europeana Search API v2를 브라우저에서 직접 호출해 갱신한다.
+   한도(429)·오프라인·차단 시에는 스냅샷으로 자동 폴백. */
+(function () {
+  'use strict';
+  var root = document.getElementById('liveRoot');
+  if (!root) return;
+
+  var ENDPOINT = 'https://api.europeana.eu/record/v2/search.json';
+  var KEY_STORE = 'eurLiveKey';
+  var FIVE_MIN = 5 * 60 * 1000;
+
+  var PRESET_DOC = window.EUROPEANA_LIVE_PRESETS || null;
+  var PRESETS = (PRESET_DOC && PRESET_DOC.presets) || {};
+  var PRESET_META = (PRESET_DOC && PRESET_DOC.meta) || null;
+
+  /* 프리셋 파일을 못 불러온 경우를 위한 축소 스냅샷 (2026-12-05 실측값) */
+  var MINI = {
+    korea: { id: 'korea', label: 'Korea', query: 'Korea', total: 47118, matched: 46239,
+      country: [{ label: 'United Kingdom', count: 33927 }, { label: 'Germany', count: 5160 },
+                { label: 'Sweden', count: 2790 }, { label: 'Netherlands', count: 1519 }],
+      type: [{ label: 'IMAGE', count: 43791 }, { label: 'TEXT', count: 2612 },
+             { label: 'VIDEO', count: 540 }, { label: 'SOUND', count: 173 }],
+      year: [], items: [] },
+    joseon: { id: 'joseon', label: 'Joseon', query: 'Joseon', total: 846, matched: 846,
+      country: [{ label: 'Sweden', count: 525 }, { label: 'Germany', count: 230 },
+                { label: 'Spain', count: 65 }, { label: 'Israel', count: 14 }],
+      type: [{ label: 'IMAGE', count: 837 }, { label: 'TEXT', count: 9 }],
+      year: [], items: [] },
+    seoul: { id: 'seoul', label: 'Seoul', query: 'Seoul', total: 1232, matched: 1123,
+      country: [{ label: 'Sweden', count: 454 }, { label: 'Germany', count: 287 },
+                { label: 'Netherlands', count: 91 }, { label: 'Italy', count: 86 }],
+      type: [{ label: 'IMAGE', count: 901 }, { label: 'TEXT', count: 165 },
+             { label: 'VIDEO', count: 109 }, { label: 'SOUND', count: 56 }],
+      year: [], items: [] }
+  };
+
+  var CHIP_ORDER = ['korea', 'joseon', 'seoul', 'printing', 'map', 'manuscript', 'photograph', 'newspaper'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    form: $('liveForm'), input: $('liveQ'), go: $('liveGo'), chips: $('livePresets'),
+    status: $('liveStatus'), kpis: $('liveKpis'), country: $('liveCountry'), type: $('liveType'),
+    era: $('liveEra'), art: $('liveArt'), artCount: $('liveArtCount'), more: $('liveSearchLink'),
+    foot: $('liveFoot'), keyIn: $('liveKey'), keySave: $('liveKeySave'), keyState: $('liveKeyState')
+  };
+
+  var fmt = function (n) { return (Number(n) || 0).toLocaleString('ko-KR'); };
+  var pct = function (n, d) { return d ? n / d * 100 : 0; };
+  var p1 = function (x) { return (Math.round(x * 10) / 10).toString(); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function short(n) {
+    n = Number(n) || 0;
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'k';
+    return String(n);
+  }
+
+  /* ── 스냅샷 조회 ───────────────────────────────────────────── */
+  function snapshot(q) {
+    var k = String(q || '').trim().toLowerCase();
+    var id;
+    for (id in PRESETS) {
+      if (String(PRESETS[id].query).toLowerCase() === k || String(PRESETS[id].label).toLowerCase() === k) return PRESETS[id];
+    }
+    for (id in MINI) {
+      if (String(MINI[id].query).toLowerCase() === k) return MINI[id];
+    }
+    return null;
+  }
+  function snapStamp() {
+    if (PRESET_META && PRESET_META.generatedAt) return PRESET_META.generatedAt.slice(0, 10);
+    return '2026-12-05';
+  }
+  function hasFullPresets() { return !!(PRESET_DOC && PRESET_DOC.presets); }
+
+  /* ── API 키 ───────────────────────────────────────────────── */
+  function getKey() {
+    try { return (localStorage.getItem(KEY_STORE) || '').trim() || 'api2demo'; }
+    catch (e) { return 'api2demo'; }
+  }
+  function refreshKeyState() {
+    var k = getKey();
+    els.keyState.textContent = (k === 'api2demo') ? '데모 키' : '개인 키';
+    els.keyIn.value = (k === 'api2demo') ? '' : k;
+  }
+
+  /* ── 네트워크 ─────────────────────────────────────────────── */
+  function req(url, ms) {
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+    var opt = ctl ? { signal: ctl.signal, mode: 'cors' } : {};
+    return fetch(url, opt).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    }, function (err) { clearTimeout(timer); throw err; });
+  }
+  function url(kind, q) {
+    var p = new URLSearchParams();
+    p.set('wskey', getKey());
+    p.set('query', q);
+    if (kind === 'facets') {
+      p.set('rows', '0');
+      p.set('profile', 'facets');
+      ['COUNTRY', 'TYPE', 'YEAR'].forEach(function (f) { p.append('facet', f); });
+    } else {
+      p.set('rows', '9');
+      p.set('profile', 'standard');
+      p.set('media', 'true');
+    }
+    return ENDPOINT + '?' + p.toString();
+  }
+
+  function fromApi(facetsRes, itemsRes, q) {
+    var fm = {};
+    (facetsRes.facets || []).forEach(function (b) {
+      fm[b.name] = (b.fields || []).map(function (x) { return { label: String(x.label), count: x.count }; });
+    });
+    var items = (itemsRes.items || []).filter(function (x) { return !x.previewNoDistribute; }).map(function (x) {
+      var one = function (v) { return Array.isArray(v) ? v[0] : v; };
+      var img = one(x.edmPreview) || '';
+      if (!/^https:\/\//.test(img)) return null;
+      var title = String(one(x.title) || '').replace(/\s+/g, ' ').trim();
+      if (title.length > 120) title = title.slice(0, 117) + '…';
+      return {
+        title: title || '(제목 없음)',
+        year: one(x.year) || '',
+        country: one(x.country) || '',
+        type: x.type || '',
+        provider: one(x.dataProvider) || one(x.provider) || '',
+        img: img,
+        link: one(x.edmIsShownAt) || x.guid || ''
+      };
+    }).filter(Boolean);
+    return {
+      id: q, label: q, query: q,
+      total: facetsRes.totalResults || 0,
+      matched: itemsRes.totalResults || 0,
+      country: (fm.COUNTRY || []).slice(0, 10),
+      type: (fm.TYPE || []).slice(0, 6),
+      year: (fm.YEAR || []).slice(0, 50),
+      items: items
+    };
+  }
+
+  /* ── 시대 구간 ────────────────────────────────────────────── */
+  function eraBuckets(years) {
+    var B = [['~1799', 0, 1799], ['1800–1899', 1800, 1899], ['1900–1949', 1900, 1949],
+             ['1950–1999', 1950, 1999], ['2000~', 2000, 3000]];
+    var out = B.map(function (b) { return { label: b[0], count: 0 }; });
+    (years || []).forEach(function (y) {
+      var v = parseInt(String(y.label).slice(0, 4), 10);
+      if (isNaN(v)) return;
+      for (var i = 0; i < B.length; i++) {
+        if (v >= B[i][1] && v <= B[i][2]) { out[i].count += y.count; break; }
+      }
+    });
+    return out.filter(function (x) { return x.count > 0; });
+  }
+
+  /* ── 렌더 ─────────────────────────────────────────────────── */
+  var kpiShells = [];
+  function buildKpis() {
+    els.kpis.innerHTML = '';
+    kpiShells = [];
+    for (var i = 0; i < 5; i++) {
+      var d = document.createElement('div');
+      d.className = 'lk';
+      d.innerHTML = '<div class="k"></div><div class="n"><span class="v">—</span></div><div class="s"></div>';
+      els.kpis.appendChild(d);
+      kpiShells.push({ box: d, k: d.querySelector('.k'), v: d.querySelector('.v'), n: d.querySelector('.n'), s: d.querySelector('.s'), cur: 0 });
+    }
+  }
+  function countTo(cell, to) {
+    var from = cell.cur || 0;
+    cell.cur = to;
+    var t0 = performance.now(), dur = 620;
+    function step(t) {
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      cell.v.textContent = fmt(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function setKpi(i, name, value, small, sub, isText) {
+    var c = kpiShells[i];
+    c.k.textContent = name;
+    c.s.textContent = sub || '';
+    c.n.className = isText ? 'n txt' : 'n';
+    if (isText) { c.v.textContent = value; c.cur = 0; return; }
+    var s = c.v.parentNode.querySelector('small');
+    if (small) {
+      if (!s) { s = document.createElement('small'); c.n.appendChild(s); }
+      s.textContent = small;
+    } else if (s) s.remove();
+    countTo(c, Number(value) || 0);
+  }
+
+  function bars(box, rows, cls) {
+    if (!rows || !rows.length) { box.innerHTML = '<p class="empty">집계값이 없습니다.</p>'; return; }
+    var max = Math.max.apply(null, rows.map(function (r) { return r.count || 0; })) || 1;
+    box.innerHTML = rows.map(function (r) {
+      var w = Math.max(1.5, r.count / max * 100).toFixed(2);
+      return '<div class="bar ' + cls + '"><span class="lb">' + esc(r.label) + '</span>' +
+        '<span class="vl">' + fmt(r.count) + '</span>' +
+        '<span class="tr"><i data-w="' + w + '"></i></span></div>';
+    }).join('');
+    requestAnimationFrame(function () {
+      Array.prototype.forEach.call(box.querySelectorAll('.tr i'), function (n) {
+        n.style.width = n.getAttribute('data-w') + '%';
+      });
+    });
+  }
+
+  function cards(items) {
+    if (!items.length) {
+      els.art.innerHTML = '<p class="empty" style="grid-column:1/-1">이 키워드에는 미리보기 이미지가 있는 결과가 없습니다. ' +
+        '아래 “Europeana에서 더 보기”로 원문을 확인해 보세요.</p>';
+      return;
+    }
+    els.art.innerHTML = items.map(function (it, i) {
+      var meta = [it.country, it.year].filter(Boolean).join(' · ');
+      return '<div style="animation-delay:' + (i * 45) + 'ms"><a href="' + esc(it.link || '#') + '" target="_blank" rel="noopener">' +
+        '<span class="ph"><img loading="lazy" alt="" src="' + esc(it.img) + '"><span class="tp">' + esc(it.type || '—') + '</span></span>' +
+        '<span class="bd"><span class="t">' + esc(it.title) + '</span>' +
+        '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
+        '<span class="p">' + esc(it.provider) + '</span></span></a></div>';
+    }).join('');
+    Array.prototype.forEach.call(els.art.querySelectorAll('img'), function (im) {
+      im.addEventListener('load', function () { im.classList.add('ok'); });
+      im.addEventListener('error', function () { im.style.display = 'none'; });
+    });
+  }
+
+  var state = { q: 'Korea' };
+
+  function render(d, meta) {
+    state.q = d.query || d.label;
+    var snap = snapshot(state.q);
+    els.more.href = 'https://www.europeana.eu/en/search?query=' + encodeURIComponent(state.q) + '&view=grid';
+    els.more.textContent = 'Europeana에서 “' + state.q + '” 더 보기 ↗';
+
+    var top = d.country[0] || { label: '—', count: 0 };
+    var imageCount = 0;
+    d.type.forEach(function (t) { if (t.label === 'IMAGE') imageCount = t.count; });
+    setKpi(0, 'Matches', d.total, '', '일치하는 레코드 (totalResults)');
+    setKpi(1, 'With media', d.matched, '', '이미지·음원 보유 (media=true)');
+    setKpi(2, 'Countries', d.country.length, '개국', 'COUNTRY facet 상위값');
+    setKpi(3, 'Top holder', top.label, '', fmt(top.count) + '건 · 전체의 ' + p1(pct(top.count, d.total)) + '%', true);
+    setKpi(4, 'Images', p1(pct(imageCount, d.total)), '%', 'IMAGE 유형 비중');
+
+    bars(els.country, d.country, 'c');
+    bars(els.type, d.type.map(function (t) { return { label: t.label, count: t.count }; }), 't');
+    var era = eraBuckets(d.year);
+    bars(els.era, era, 'e');
+    els.era.parentNode.querySelector('h4').title =
+      'YEAR facet 상위 ' + (d.year.length || 0) + '개 연도만 집계합니다';
+
+    cards(d.items);
+    els.artCount.textContent = d.items.length + '건 · ' + (state.q ? '질의 “' + state.q + '”' : '');
+
+    /* 상태 배 */
+    var badge = '', extra = '';
+    if (meta.mode === 'live') {
+      badge = '<span class="badge live"><i></i>실시간</span>';
+      extra = '<span>Europeana API 응답 ' + fmt(meta.ms) + 'ms</span>';
+      if (meta.cached) extra += '<span>· 최근 조회 결과 재사용</span>';
+      if (snap && snap.total !== d.total) {
+        var diff = d.total - snap.total;
+        extra += '<span class="live-delta' + (diff > 0 ? ' up' : '') + '">스냅샷 ' + fmt(snap.total) +
+          ' → 지금 <b>' + fmt(d.total) + '</b> (' + (diff > 0 ? '+' : '') + fmt(diff) + ')</span>';
+      }
+    } else if (meta.mode === 'error') {
+      badge = '<span class="badge err"><i></i>실시간 실패</span>';
+      extra = '<span>' + esc(meta.reason) + '</span>' +
+        '<span class="live-retry" id="liveRetry">다시 시도</span>';
+    } else {
+      badge = '<span class="badge snap"><i></i>스냅샷</span>';
+      extra = '<span>' + esc(meta.reason || 'API 응답 없음') + '</span><span>실측 ' + snapStamp() + '</span>';
+    }
+    els.status.innerHTML = badge + extra;
+    var retry = document.getElementById('liveRetry');
+    if (retry) retry.addEventListener('click', function () { live(state.q, { force: true }); });
+
+    /* 각주 */
+    if (meta.mode === 'live') {
+      els.foot.textContent = '방금 조회: “' + state.q + '” ' + fmt(d.total) + '건 중 이미지가 있는 ' +
+        fmt(d.matched) + '건에서 대표 ' + d.items.length + '건을 보여 줍니다. 분포는 COUNTRY·TYPE·YEAR facet 상위값 기준입니다.';
+    } else if (meta.mode === 'error') {
+      els.foot.textContent = '실시간 조회가 되지 않아 이전 결과를 유지합니다. 프리셋(Korea·Joseon·Seoul …)은 실측 스냅샷이 있어 그대로 볼 수 있습니다.';
+    } else {
+      els.foot.textContent = '내장 스냅샷(실측 ' + snapStamp() + ')입니다. 프리셋은 8종이며, 직접 입력한 키워드는 실시간 조회에만 씁니다.' +
+        (hasFullPresets() ? '' : ' (스냅샷 파일을 불러오지 못해 요약값만 표시합니다.)');
+    }
+  }
+
+  /* ── 실시간 조회 ─────────────────────────────────────────── */
+  var cache = {};
+  var busy = false;
+
+  function reasonOf(err) {
+    if (!err) return '알 수 없는 오류';
+    if (err.status === 429) return 'API 호출 한도 초과(429) — 잠시 후 다시 시도해 주세요';
+    if (err.status) return 'API 오류(HTTP ' + err.status + ')';
+    if (err.name === 'AbortError') return '응답 시간 초과 — 네트워크를 확인해 주세요';
+    return '네트워크 응답 없음 — 오프라인이거나 API가 차단된 상태입니다';
+  }
+
+  function live(q, opt) {
+    opt = opt || {};
+    q = String(q || '').trim();
+    if (!q) return;
+    if (busy) return;
+    var hit = cache[q.toLowerCase()];
+    if (hit && !opt.force && Date.now() - hit.t < FIVE_MIN) {
+      render(hit.d, { mode: 'live', ms: 0, cached: true });
+      return;
+    }
+
+    busy = true;
+    root.classList.add('busy');
+    els.go.disabled = true;
+    els.status.innerHTML = '<span class="badge live"><i></i>조회 중</span><span>Europeana API …</span>';
+    var t0 = performance.now();
+
+    Promise.all([req(url('facets', q), 12000), req(url('items', q), 12000)]).then(function (r) {
+      var d = fromApi(r[0], r[1], q);
+      cache[q.toLowerCase()] = { t: Date.now(), d: d };
+      render(d, { mode: 'live', ms: Math.round(performance.now() - t0) });
+    }).catch(function (err) {
+      var snap = snapshot(q);
+      if (snap) {
+        render({ id: snap.id, label: snap.label, query: q, total: snap.total, matched: snap.matched,
+          country: snap.country, type: snap.type, year: snap.year, items: snap.items },
+          { mode: 'snapshot', reason: reasonOf(err) });
+      } else {
+        var prev = document.querySelector('#liveRoot');
+        var box = prev ? prev.querySelector('#liveStatus') : null;
+        if (box) {
+          box.innerHTML = '<span class="badge err"><i></i>실시간 실패</span><span>' + esc(reasonOf(err)) +
+            '</span><span>프리셋을 누르면 실측 스냅샷으로 볼 수 있습니다.</span>';
+        }
+        var rt = document.getElementById('liveRetry');
+        if (rt) rt.addEventListener('click', function () { live(q, { force: true }); });
+      }
+    }).then(function () {
+      busy = false;
+      root.classList.remove('busy');
+      els.go.disabled = false;
+    });
+  }
+
+  /* ── 프리셋 칩 ───────────────────────────────────────────── */
+  function buildChips() {
+    var ids = CHIP_ORDER.filter(function (id) { return PRESETS[id] || MINI[id]; });
+    els.chips.innerHTML = ids.map(function (id) {
+      var p = PRESETS[id] || MINI[id];
+      return '<button type="button" class="chip" data-q="' + esc(p.query) + '">' + esc(p.label) +
+        '<small>' + short(p.total) + '</small></button>';
+    }).join('');
+    Array.prototype.forEach.call(els.chips.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () {
+        els.input.value = b.getAttribute('data-q');
+        Array.prototype.forEach.call(els.chips.children, function (c) { c.classList.remove('on'); });
+        b.classList.add('on');
+        live(b.getAttribute('data-q'), {});
+      });
+    });
+  }
+
+  els.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = (els.input.value || '').trim();
+    if (!q) { els.input.focus(); return; }
+    Array.prototype.forEach.call(els.chips.children, function (c) { c.classList.remove('on'); });
+    live(q, {});
+  });
+
+  els.keySave.addEventListener('click', function () {
+    var v = (els.keyIn.value || '').trim();
+    try {
+      if (v) localStorage.setItem(KEY_STORE, v); else localStorage.removeItem(KEY_STORE);
+    } catch (e) { /* 저장이 막힌 브라우저: 이번 세션만 사용 */ }
+    cache = {};
+    refreshKeyState();
+    live(state.q, { force: true });
+  });
+
+  /* ── 시작: 스냅샷 즉시 렌더 → 보이면 실시간 갱신 ─────────── */
+  buildKpis();
+  buildChips();
+  refreshKeyState();
+
+  var first = snapshot('Korea');
+  if (first) {
+    render({ id: first.id, label: first.label, query: first.query, total: first.total, matched: first.matched,
+      country: first.country, type: first.type, year: first.year, items: first.items },
+      { mode: 'snapshot', reason: 'API 확인 중' });
+  }
+  var chip0 = els.chips.querySelector('.chip[data-q="Korea"]');
+  if (chip0) chip0.classList.add('on');
+
+  var seen = false;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !seen) {
+          seen = true;
+          io.disconnect();
+          live('Korea', {});
+        }
+      });
+    }, { rootMargin: '160px' });
+    io.observe(root);
+  } else {
+    live('Korea', {});
+  }
 })();
 </script>
 </body>
