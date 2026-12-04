@@ -61,6 +61,19 @@ h1 .g{color:var(--gold)}
 .provenance span{border:1px solid var(--line);color:var(--sub);padding:4px 9px;white-space:nowrap}
 .provenance span b{color:var(--cream);font-weight:700}
 
+/* hero viz */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);
+  align-items:end}
+.heroviz{border-left:1px solid var(--line2);padding-left:clamp(18px,2.4vw,30px);min-width:0}
+.hv-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--sub2);text-transform:uppercase}
+.hv-note{font-size:12px;color:var(--sub);line-height:1.7;margin-top:12px;word-break:keep-all}
+.hv-note b{color:var(--gold2);font-weight:800}
+#spark svg{height:auto}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .heroviz{border-left:none;border-top:1px solid var(--line2);padding-left:0;padding-top:18px}
+}
+
 /* kpi */
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line2);
   border:1px solid var(--line2);margin-top:clamp(28px,4vw,44px)}
@@ -170,7 +183,8 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <span class="eyebrow">Europeana · Search API v2 · 실측 집계</span>
     <h1>유럽 47개국, <span class="g">6,336만 건</span>의<br>디지털 기록을 한 장에</h1>
     <p>Europeana의 공개 메타데이터를 <b>국가·시대·유형·주제</b>로 집계했습니다. 이 페이지의 모든 숫자는
@@ -183,8 +197,15 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
       <span>키 <b id="pv-key">—</b></span>
       <span id="pv-src">Europeana Search API v2</span>
     </div>
-    <div class="kpis" id="kpis"></div>
+   </div>
+   <aside class="heroviz" aria-hidden="true">
+     <div class="hv-label">시대 분포 · 1500s → 2020s</div>
+     <div id="spark"></div>
+     <p class="hv-note"><b>19세기</b>가 정점(393만 건), <b>2020년대</b>는 9.2만 건.
+       최근 자료의 공개 지연이 그대로 보입니다.</p>
+   </aside>
   </div>
+  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 </header>
 
 <!-- 01 countries -->
@@ -406,6 +427,29 @@ python scripts/europeana_collect.py \
       (x.small ? '<small>' + x.small + '</small>' : '') + '</div><div class="d">' + x.d + '</div>';
     kpiBox.appendChild(d);
   });
+
+  // ── hero sparkline ───────────────────────────────────────────
+  (function () {
+    var box = document.getElementById('spark');
+    if (!box) return;
+    var data = D.decades;
+    var W = 420, H = 110, padT = 10, padB = 18, padL = 2, padR = 2;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '시대별 레코드 수 요약' });
+    box.appendChild(svg);
+    var max = Math.max.apply(null, data.map(function (d) { return d.count; }));
+    var n = data.length, slot = (W - padL - padR) / n, bw = slot * 0.58;
+    data.forEach(function (d, i) {
+      var h = (H - padT - padB) * d.count / max;
+      var x = padL + slot * i + (slot - bw) / 2;
+      el('rect', { x: x, y: H - padB - h, width: bw, height: Math.max(h, 1.2), rx: 0.6,
+        fill: i === data.length - 1 ? 'rgba(224,85,95,.8)' : 'rgba(224,181,103,.65)' }, svg);
+    });
+    el('line', { x1: padL, y1: H - padB + 0.5, x2: W - padR, y2: H - padB + 0.5,
+      stroke: 'rgba(255,255,255,.12)' }, svg);
+    txt(svg, data[0].label, { x: padL, y: H - 5, fill: '#697180', 'font-size': 9, 'font-family': 'monospace' }, svg);
+    txt(svg, data[data.length - 1].label, { x: W - padR, y: H - 5, 'text-anchor': 'end',
+      fill: '#697180', 'font-size': 9, 'font-family': 'monospace' }, svg);
+  })();
 
   // ── tooltip ──────────────────────────────────────────────────
   var tip = document.getElementById('tip');
