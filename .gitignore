@@ -1,6 +1,8 @@
 node_modules/
 dist/
 data/
+# 수집 스냅샷은 대시보드가 읽으므로 커밋한다
+!docs/data/
 .env
 .env.local
 *.db

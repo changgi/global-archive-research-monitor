@@ -1,3 +1,28 @@
+# Global Archive Research Monitor
+
+유럽 디지털 문화유산 플랫폼 **Europeana**의 공개 메타데이터를 집계해 국가·시대·유형·주제별
+연구 동향을 보여주는 모니터입니다. 기록관리 AI 에이전트 워크스페이스(아래 v3.3)의 한 모듈로,
+`scripts/europeana_collect.py` · `scripts/europeana_report.py` · `docs/index.html` 세 파일이 중심입니다.
+
+▶ **[인터랙티브 대시보드 — changgi.github.io/global-archive-research-monitor](https://changgi.github.io/global-archive-research-monitor/)**
+
+| 집계 대상 | 국가 | 연도 확인 | 자유 재사용 | 이미지 비중 |
+|---:|---:|---:|---:|---:|
+| 63,361,775건 | 47개국 | 23.5% | 53.6% | 58.1% |
+
+```bash
+EUROPEANA_KEY=발급키 python scripts/europeana_collect.py --out docs/data/europeana.json
+python scripts/europeana_report.py docs/data/europeana.json
+```
+
+- 전체 설명·데이터 사전·한계: [`docs/europeana-monitor.md`](docs/europeana-monitor.md)
+- 최신 보고서: [`docs/data/europeana-report-2026-12-05.md`](docs/data/europeana-report-2026-12-05.md)
+- 키 발급(무료): <https://pro.europeana.eu/page/get-api> · 키가 없으면 데모 키로 소규모 확인만 가능
+
+> 집계값(`totalResults`)만 사용하며 레코드 본문·미디어는 저장하지 않습니다.
+
+---
+
 # AI Agent Workspace v3.3
 
 기록관리 전문 AI 에이전트 워크스페이스 — 누구나 사용 가능한 웹 플랫폼

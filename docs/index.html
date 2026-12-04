@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글로벌 아카이브 연구 동향 모니터 — Europeana 6,300만 건</title>
+<meta name="description" content="Europeana Search API 실측 집계로 본 유럽 디지털 문화유산의 국가별·시대별·주제별 동향. 63,361,775건, 47개국. 수집기와 재현 방법 포함.">
+<meta property="og:title" content="글로벌 아카이브 연구 동향 모니터">
+<meta property="og:description" content="유럽 47개국 6,300만 건의 디지털 기록 — 국가별·시대별 동향을 실측 데이터로.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080b'/%3E%3Crect x='12' y='20' width='8' height='28' fill='%23e0b567'/%3E%3Crect x='28' y='12' width='8' height='36' fill='%234fb8a8'/%3E%3Crect x='44' y='28' width='8' height='20' fill='%23e0555f'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#07080b; --ink2:#0a0c11; --panel:#0d1016; --panel2:#11151d;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.045);
+  --gold:#e0b567; --gold2:#f2d49b; --teal:#4fb8a8; --crimson:#e0555f; --violet:#8d7bd8;
+  --cream:#f2ede1; --sub:#8e97a6; --sub2:#697180;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  --font:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:var(--font);line-height:1.6;overflow-x:clip;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(224,181,103,.3)}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,8,11,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:900;letter-spacing:.16em;
+  text-transform:uppercase;white-space:nowrap}
+.logo i{display:flex;gap:2px;align-items:flex-end;height:16px}
+.logo i b{display:block;width:3px;background:var(--gold)}
+.logo i b:nth-child(1){height:9px}.logo i b:nth-child(2){height:16px;background:var(--teal)}
+.logo i b:nth-child(3){height:6px;background:var(--crimson)}
+.nav-links{margin-left:auto;display:flex;gap:20px;font-size:12.5px;color:var(--sub)}
+.nav-links a:hover{color:var(--gold)}
+.nav-gh{border:1px solid var(--line);padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.nav-gh:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:880px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:clamp(44px,6vw,84px) 0 clamp(30px,4vw,48px);border-bottom:1px solid var(--line2);
+  position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-30% 30% 30% -10%;pointer-events:none;
+  background:radial-gradient(circle at 30% 45%, rgba(79,184,168,.12), transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.2em;color:var(--teal);text-transform:uppercase}
+.eyebrow::before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%;
+  box-shadow:0 0 0 3px rgba(79,184,168,.18)}
+h1{font-size:clamp(30px,4.4vw,56px);line-height:1.16;letter-spacing:-.035em;font-weight:900;
+  margin-top:16px;word-break:keep-all;max-width:880px}
+h1 .g{color:var(--gold)}
+.hero p{font-size:clamp(14px,1.4vw,16.5px);color:#c6c1b5;max-width:720px;margin-top:18px;word-break:keep-all}
+.hero p b{color:var(--gold);font-weight:800}
+.provenance{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-family:var(--mono);font-size:11px}
+.provenance span{border:1px solid var(--line);color:var(--sub);padding:4px 9px;white-space:nowrap}
+.provenance span b{color:var(--cream);font-weight:700}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line2);
+  border:1px solid var(--line2);margin-top:clamp(28px,4vw,44px)}
+.kpi{background:var(--ink2);padding:20px 18px;min-width:0}
+.kpi .k{font-size:11px;letter-spacing:.1em;color:var(--sub2);font-weight:800;text-transform:uppercase}
+.kpi .v{font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.03em;margin-top:8px;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:800;color:var(--sub);margin-left:3px;letter-spacing:0}
+.kpi .d{font-size:11.5px;color:var(--sub);margin-top:6px;word-break:keep-all}
+.kpi:nth-child(1) .v{color:var(--gold)}
+.kpi:nth-child(2) .v{color:var(--teal)}
+.kpi:nth-child(3) .v{color:var(--cream)}
+.kpi:nth-child(4) .v{color:var(--violet)}
+.kpi:nth-child(5) .v{color:var(--crimson)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+
+/* section */
+section{padding:clamp(46px,6vw,80px) 0;border-bottom:1px solid var(--line2)}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
+.num{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--crimson);font-weight:700;
+  padding-bottom:6px}
+h2{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.03em;font-weight:900;line-height:1.25;word-break:keep-all}
+h2 .g{color:var(--gold)}
+.head p{margin-left:auto;max-width:420px;color:var(--sub);font-size:13px;line-height:1.65;word-break:keep-all}
+@media(max-width:760px){.head p{margin-left:0}}
+
+/* chart card */
+.card{border:1px solid var(--line2);background:var(--panel);padding:clamp(16px,2.4vw,26px);min-width:0}
+.card h3{font-size:13px;letter-spacing:.06em;color:var(--sub);font-weight:800;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 em{font-style:normal;color:var(--gold);font-weight:900;letter-spacing:0;text-transform:none;font-size:13px}
+.card .note{font-size:11.5px;color:var(--sub2);margin-top:12px;line-height:1.6;word-break:keep-all}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:920px){.grid2,.grid2b{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:fixed;z-index:80;pointer-events:none;background:#05070a;border:1px solid var(--gold);
+  padding:7px 10px;font-size:12px;line-height:1.5;opacity:0;transform:translate(-50%,-130%);transition:opacity .12s;
+  white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.tip.on{opacity:1}
+.tip b{color:var(--gold)}
+
+/* country picker */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--sub);font-family:inherit;font-size:12px;
+  padding:6px 11px;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--cream);border-color:var(--sub)}
+.chip.on{background:rgba(224,181,103,.12);border-color:var(--gold);color:var(--gold);font-weight:800}
+.chip small{font-family:var(--mono);font-size:10px;color:var(--sub2);margin-left:5px}
+
+/* 넓은 차트는 좁은 화면에서 가로 스크롤 (페이지 전체 넘침 방지) */
+@media(max-width:620px){
+  #countryChart,#eraChart,#topicChart,#trendChart,#profChart,#coverageChart{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  #countryChart svg,#eraChart svg,#topicChart svg,#trendChart svg,#profChart svg,#coverageChart svg{min-width:560px}
+}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid var(--line2);text-align:left}
+.tbl th{font-size:10.5px;letter-spacing:.09em;color:var(--sub2);text-transform:uppercase;font-weight:800}
+.tbl td.n,.tbl th.n{text-align:right;font-family:var(--mono);font-size:12px}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+/* guide */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.st{border:1px solid var(--line2);background:var(--panel);padding:20px;min-width:0}
+.st .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--teal);font-weight:800}
+.st h4{font-size:15px;font-weight:900;margin-top:8px}
+.st p{font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.65;word-break:keep-all}
+.code{position:relative;background:#04060a;border:1px solid var(--line2);border-left:2px solid var(--teal);
+  min-width:0;overflow:hidden;margin-top:12px}
+.code pre{padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.8;color:#d3dae4}
+.code .c{color:#5f6b7a}
+.code .k{color:var(--gold)}
+.cpp{position:absolute;top:7px;right:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  color:var(--sub);font-family:inherit;font-size:10.5px;padding:3px 8px;cursor:pointer}
+.cpp:hover{color:var(--gold);border-color:var(--gold)}
+code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(224,181,103,.08);padding:1px 5px}
+
+/* footer */
+footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot a{border-bottom:1px solid transparent}
+.foot a:hover{color:var(--gold);border-color:var(--gold)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--gold);color:#111;
+  font-weight:900;font-size:12.5px;padding:10px 18px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="#top"><i><b></b><b></b><b></b></i>Global Archive Monitor</a>
+  <div class="nav-links">
+    <a href="#countries">국가</a><a href="#eras">시대</a><a href="#topics">주제</a>
+    <a href="#profiles">국가 프로필</a><a href="#method">방법</a>
+  </div>
+  <a class="nav-gh" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub ↗</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Europeana · Search API v2 · 실측 집계</span>
+    <h1>유럽 47개국, <span class="g">6,336만 건</span>의<br>디지털 기록을 한 장에</h1>
+    <p>Europeana의 공개 메타데이터를 <b>국가·시대·유형·주제</b>로 집계했습니다. 이 페이지의 모든 숫자는
+      저장소의 수집기(<code>scripts/europeana_collect.py</code>)가 실제 API에서 받아온 결과이며,
+      아래 국가 프로필은 다시 같은 명령으로 재현할 수 있습니다.</p>
+    <div class="provenance">
+      <span>수집 <b id="pv-time">—</b></span>
+      <span>질의 <b>*:*</b></span>
+      <span>요청 <b id="pv-req">—</b></span>
+      <span>키 <b id="pv-key">—</b></span>
+      <span id="pv-src">Europeana Search API v2</span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<!-- 01 countries -->
+<section id="countries">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">01</span>
+      <h2>국가별 규모 — <span class="g" id="h2-top5">상위 5개국이 —</span></h2>
+      <p>막대에 마우스를 올리면 건수와 비중이 보입니다. 국가 코드는 ISO 2자리 기준 표기입니다.</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>Top 15 countries <em>건수</em></h3>
+        <div id="countryChart"></div>
+        <p class="note" id="countryNote">단위: 건. 전체 국가 중 상위 15개국.</p>
+      </div>
+      <div class="card rv">
+        <h3>구조 <em>규모 vs 메타데이터 품질</em></h3>
+        <div id="scatter"></div>
+        <p class="note">가로축은 컬렉션 규모(로그), 세로축은 <b>연도가 채워진 비율</b>입니다.
+          규모가 커도 연도 메타데이터가 비어 있으면 시대 비교에서 빠집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 eras -->
+<section id="eras">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">02</span>
+      <h2>시대 분포 — <span class="g" id="h2-peak">가장 두터운 구간은 —</span></h2>
+      <p>연도 필터로 구간별 집계. 연도가 여러 개인 레코드는 여러 구간에 중복될 수 있습니다.</p>
+    </div>
+    <div class="card rv">
+      <h3>Records by period <em id="eraTotal">—</em></h3>
+      <div id="eraChart"></div>
+      <p class="note">19세기(1800–1899) 393만 건이 정점. 20세기는 10년 단위로 고르게 분포하고,
+        2020년대는 9.2만 건으로 급감합니다 — 최근 자료의 디지털화·공개 지연으로 읽힙니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 types & topics -->
+<section id="topics">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">03</span>
+      <h2>무엇이 들어 있나 — <span class="g">사진과 신문</span></h2>
+      <p>유형 분포와 재사용 조건, 주제 키워드별 규모를 나란히 봅니다.</p>
+    </div>
+    <div class="grid2b">
+      <div class="card rv">
+        <h3>Media type <em>전체 대비</em></h3>
+        <div id="typeChart" style="max-width:360px"></div>
+      </div>
+      <div class="card rv">
+        <h3>Re-usability <em>라이선스 조건</em></h3>
+        <div id="reuseChart"></div>
+        <p class="note">카드뉴스·전시에 쓰려면 <code>REUSABILITY:open</code> 필터를 먼저 거는 편이 안전합니다.</p>
+      </div>
+    </div>
+    <div class="card rv" style="margin-top:16px">
+      <h3>Topic keywords <em>건수</em></h3>
+      <div id="topicChart"></div>
+    </div>
+    <div class="card rv" style="margin-top:16px">
+      <h3>Topic × period <em>주제별 시대 구성</em></h3>
+      <div id="trendChart"></div>
+      <p class="note">막대는 각 주제의 <b>연도가 확인된 레코드</b>를 세 구간으로 나눈 비율입니다.
+        오른쪽 숫자는 2000년 이후 비중 — 구술·인터뷰가 39.5%로 가장 현대적이고, 악보·신문·지도는
+        20세기 이전 자료가 대부분입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 country profiles -->
+<section id="profiles">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">04</span>
+      <h2>국가별 시대 프로필 — <span class="g">연도가 비어 있는 나라</span></h2>
+      <p>국가를 고르면 그 나라의 시대 분포가 바뀝니다. 오른쪽 표의 ‘연도 확인율’은
+        전체 대비 연도가 채워진 레코드 비율입니다.</p>
+    </div>
+    <div class="chips rv" id="countryPicker"></div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3><span id="profName">—</span> <em id="profTotal">—</em></h3>
+        <div id="profChart"></div>
+        <p class="note" id="profNote"></p>
+      </div>
+      <div class="card rv">
+        <h3>Coverage <em>연도 확인율</em></h3>
+        <div id="coverageChart"></div>
+      </div>
+    </div>
+    <div class="card rv" style="margin-top:16px;overflow-x:auto">
+      <h3>All profiles <em>상위 8개국</em></h3>
+      <table class="tbl" id="profTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 method -->
+<section id="method">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="num">05</span>
+      <h2>재현하기 — <span class="g">세 줄이면 끝</span></h2>
+      <p>표준 라이브러리만 씁니다. 발급 키(무료)를 넣으면 같은 표를 언제든 다시 만들 수 있습니다.</p>
+    </div>
+    <div class="steps3 rv">
+      <div class="st">
+        <div class="no">STEP 01</div>
+        <h4>API 키 발급</h4>
+        <p><a href="https://pro.europeana.eu/page/get-api" target="_blank" rel="noopener" style="color:var(--gold2);border-bottom:1px solid var(--line)">pro.europeana.eu/page/get-api</a>에서 무료 발급. 비상업·연구 용도입니다. 키가 없으면 데모 키로 소규모 확인만.</p>
+      </div>
+      <div class="st">
+        <div class="no">STEP 02</div>
+        <h4>수집</h4>
+        <p>국가·시대·유형·주제 집계를 한 번에 받아 JSON으로 저장합니다(요청 71회, 약 40초).</p>
+        <div class="code"><button class="cpp" data-copy="c1">복사</button><pre id="c1"><span class="c"># 기본: 데모 키</span>
+python scripts/europeana_collect.py \
+  --out docs/data/europeana.json
+
+<span class="c"># 권장: 발급 키</span>
+EUROPEANA_KEY=xxxx \
+python scripts/europeana_collect.py \
+  --out docs/data/europeana.json</pre></div>
+      </div>
+      <div class="st">
+        <div class="no">STEP 03</div>
+        <h4>보고서·대시보드</h4>
+        <p>Markdown 보고서와 대시보드용 데이터(<code>europeana-latest.js</code>)를 함께 만듭니다.</p>
+        <div class="code"><button class="cpp" data-copy="c2">복사</button><pre id="c2">python scripts/europeana_report.py \
+  docs/data/europeana.json</pre></div>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:18px">
+      <h3>What is counted <em>방법과 한계</em></h3>
+      <ul style="margin:14px 0 0 18px;font-size:13px;color:#c3bdb0;line-height:1.85;word-break:keep-all">
+        <li>모든 수치는 Search API의 <code>totalResults</code>(facet·필터 집계)입니다. 레코드 본문은 저장하지 않습니다.</li>
+        <li>연도가 여러 개인 레코드는 여러 시대 구간에 중복 집계될 수 있어, 시대 합계(1,489만)는 전체(6,336만)와 다릅니다.
+          차이는 대부분 <b>연도 메타데이터가 비어 있는 레코드</b>입니다.</li>
+        <li><code>COUNTRY</code>·<code>YEAR</code> facet은 상위 50개까지만 반환됩니다. 국가 프로필은 facet 상위 8개국입니다.</li>
+        <li>데모 키(<code>api2demo</code>)는 호출 제한이 있습니다. 이 페이지의 데이터는 2026-12-05 00:02 KST 수집분입니다.</li>
+        <li>라이선스: 메타데이터는 대체로 CC0, 미디어(이미지·음원)는 레코드별 조건입니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap foot">
+  <div>© 2026 global-archive-research-monitor · 데이터 출처 Europeana (CC0 메타데이터)</div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap">
+    <a href="data/europeana-report-2026-12-05.md">Markdown 보고서</a>
+    <a href="data/europeana-latest.json">원본 JSON</a>
+    <a href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">저장소</a>
+    <a href="https://www.europeana.eu/" target="_blank" rel="noopener">Europeana</a>
+  </div>
+</div></footer>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast">복사했습니다</div>
+
+<script src="data/europeana-latest.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.EUROPEANA_DATA;
+  if (!D) return;
+
+  var fmt = function (n) { return n.toLocaleString('ko-KR'); };
+  var pct = function (n, d) { return d ? (n / d * 100) : 0; };
+  var p1 = function (x) { return x.toFixed(1); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function txt(node, s, attrs, parent) {
+    var t = el('text', attrs || {}, parent || node);
+    t.textContent = s;
+    return t;
+  }
+
+  var TOTAL = D.totalResults;
+  var REUSE = {}; D.facets.REUSABILITY.forEach(function (x) { REUSE[x.label] = x.count; });
+  var TYPES = {}; D.facets.TYPE.forEach(function (x) { TYPES[x.label] = x.count; });
+  var DATED = D.decades.reduce(function (a, b) { return a + b.count; }, 0);
+  var REUSE_SUM = 0; for (var k in REUSE) REUSE_SUM += REUSE[k];
+
+  // ── provenance ───────────────────────────────────────────────
+  var dt = new Date(D.meta.generatedAt);
+  var stamp = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' +
+              String(dt.getDate()).padStart(2, '0') + ' ' + String(dt.getHours()).padStart(2, '0') + ':' +
+              String(dt.getMinutes()).padStart(2, '0');
+  document.getElementById('pv-time').textContent = stamp + ' KST';
+  document.getElementById('pv-req').textContent = D.meta.requests + '회';
+  document.getElementById('pv-key').textContent = D.meta.keyKind;
+
+  // ── KPI ──────────────────────────────────────────────────────
+  var kpis = [
+    { k: 'Records', v: fmt(TOTAL), d: 'Europeana 전체 집계', small: '' },
+    { k: 'Countries', v: fmt(D.facets.COUNTRY.length), d: '국가 facet 반환 수', small: '개국' },
+    { k: 'Dated', v: p1(pct(DATED, TOTAL)), d: '연도 메타데이터 보유율', small: '%' },
+    { k: 'Open', v: p1(pct(REUSE.open || 0, REUSE_SUM)), d: '자유 재사용 가능 비율', small: '%' },
+    { k: 'Images', v: p1(pct(TYPES.IMAGE || 0, TOTAL)), d: '이미지 유형 비중', small: '%' }
+  ];
+  var kpiBox = document.getElementById('kpis');
+  kpis.forEach(function (x) {
+    var d = document.createElement('div');
+    d.className = 'kpi';
+    d.innerHTML = '<div class="k">' + x.k + '</div><div class="v">' + x.v +
+      (x.small ? '<small>' + x.small + '</small>' : '') + '</div><div class="d">' + x.d + '</div>';
+    kpiBox.appendChild(d);
+  });
+
+  // ── tooltip ──────────────────────────────────────────────────
+  var tip = document.getElementById('tip');
+  function bindTip(node, html) {
+    node.addEventListener('pointerenter', function () { tip.innerHTML = html; tip.classList.add('on'); });
+    node.addEventListener('pointermove', function (e) {
+      tip.style.left = e.clientX + 'px';
+      tip.style.top = e.clientY + 'px';
+    });
+    node.addEventListener('pointerleave', function () { tip.classList.remove('on'); });
+  }
+
+  // ── 1. country bars ──────────────────────────────────────────
+  (function () {
+    var data = D.facets.COUNTRY.slice(0, 15);
+    var top5 = D.facets.COUNTRY.slice(0, 5).reduce(function (a, b) { return a + b.count; }, 0);
+    document.getElementById('h2-top5').textContent = '상위 5개국이 ' + p1(pct(top5, TOTAL)) + '%';
+    var shown = data.reduce(function (a, b) { return a + b.count; }, 0);
+    document.getElementById('countryNote').textContent =
+      '단위: 건. 전체 ' + D.facets.COUNTRY.length + '개국 중 상위 15개국. 나머지 ' +
+      (D.facets.COUNTRY.length - 15) + '개국이 합계의 ' + p1(100 - pct(shown, TOTAL)) + '%입니다.';
+    var W = 640, rowH = 30, padL = 132, padR = 64, padT = 8;
+    var H = padT + data.length * rowH + 10;
+    var max = data[0].count;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '국가별 건수 상위 15개국' });
+    document.getElementById('countryChart').appendChild(svg);
+    var bw = W - padL - padR;
+    data.forEach(function (d, i) {
+      var y = padT + i * rowH;
+      txt(svg, d.label, { x: padL - 10, y: y + 15, 'text-anchor': 'end', fill: i < 5 ? '#f2ede1' : '#8e97a6',
+        'font-size': 12, 'font-family': 'inherit', 'font-weight': i < 5 ? 700 : 400 }, svg);
+      var w = Math.max(2, bw * d.count / max);
+      var rect = el('rect', { x: padL, y: y + 5, width: w, height: 14, rx: 1,
+        fill: i < 5 ? '#e0b567' : 'rgba(224,181,103,.38)' }, svg);
+      txt(svg, p1(pct(d.count, TOTAL)) + '%', { x: padL + w + 8, y: y + 16, fill: '#697180',
+        'font-size': 11, 'font-family': 'monospace' }, svg);
+      bindTip(rect, '<b>' + d.label + '</b> ' + fmt(d.count) + '건 · ' + p1(pct(d.count, TOTAL)) + '%');
+      rect.setAttribute('style', 'cursor:pointer');
+    });
+    svg.setAttribute('height', H);
+  })();
+
+  // ── 2. scatter: size vs dated share ──────────────────────────
+  (function () {
+    var prof = D.countries.map(function (c) {
+      var s = c.eras.reduce(function (a, b) { return a + b.count; }, 0);
+      return { name: c.name, count: c.count, share: pct(s, c.count) };
+    });
+    var W = 420, H = 300, padL = 42, padR = 16, padT = 14, padB = 34;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '규모와 연도 확인율' });
+    document.getElementById('scatter').appendChild(svg);
+    var sizes = prof.map(function (p) { return Math.log10(p.count); });
+    var xmin = Math.min.apply(null, sizes) - 0.05, xmax = Math.max.apply(null, sizes) + 0.05;
+    var ymax = Math.max.apply(null, prof.map(function (p) { return p.share; })) * 1.25;
+    var X = function (v) { return padL + (W - padL - padR) * (v - xmin) / (xmax - xmin); };
+    var Y = function (v) { return H - padB - (H - padT - padB) * v / ymax; };
+    // grid
+    for (var g = 0; g <= 4; g++) {
+      var yv = ymax * g / 4, y = Y(yv);
+      el('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'rgba(255,255,255,.07)' }, svg);
+      txt(svg, Math.round(yv) + '%', { x: padL - 8, y: y + 4, 'text-anchor': 'end', fill: '#697180',
+        'font-size': 10, 'font-family': 'monospace' }, svg);
+    }
+    txt(svg, '컬렉션 규모 (로그)', { x: (padL + W - padR) / 2, y: H - 8, 'text-anchor': 'middle',
+      fill: '#697180', 'font-size': 10 }, svg);
+    var placed = [];
+    prof.slice().sort(function (a, b) { return b.count - a.count; }).forEach(function (p) {
+      var cx = X(Math.log10(p.count)), cy = Y(p.share);
+      var label = p.name.length > 13 ? p.name.slice(0, 13) : p.name;
+      var ly = cy + 4, lx = cx + 11, anchor = 'start';
+      // 라벨 충돌 회피: 이미 놓인 라벨과 겹치면 아래로 밀거나 왼쪽으로 뒤집는다
+      for (var guard = 0; guard < 12; guard++) {
+        var hit = placed.some(function (q) {
+          return Math.abs(q.x - lx) < 86 && Math.abs(q.y - ly) < 11;
+        });
+        if (!hit) break;
+        ly += 11;
+        if (ly > H - padB - 4) { ly = cy + 4 - 11 * (guard + 1); lx = cx - 12; }
+      }
+      if (lx + label.length * 6.2 > W - padR) { lx = cx - 11; anchor = 'end'; }
+      placed.push({ x: lx, y: ly });
+      var c = el('circle', { cx: cx, cy: cy, r: 6, fill: '#4fb8a8', stroke: '#07080b', 'stroke-width': 2 }, svg);
+      var hitCircle = el('circle', { cx: cx, cy: cy, r: 13, fill: 'transparent', style: 'cursor:pointer' }, svg);
+      hitCircle.addEventListener('pointerenter', function () { c.setAttribute('r', 8); });
+      hitCircle.addEventListener('pointerleave', function () { c.setAttribute('r', 6); });
+      el('line', { x1: cx, y1: cy, x2: lx + (anchor === 'end' ? 2 : -2), y2: ly - 3,
+        stroke: 'rgba(79,184,168,.35)' }, svg);
+      txt(svg, label, { x: lx, y: ly, fill: '#c6c1b5', 'font-size': 10.5, 'text-anchor': anchor }, svg);
+      bindTip(hitCircle, '<b>' + p.name + '</b> ' + fmt(p.count) + '건 · 연도 확인 ' + p1(p.share) + '%');
+    });
+  })();
+
+  // ── 3. eras column chart ─────────────────────────────────────
+  document.getElementById('eraTotal').textContent = '연도 확인 ' + fmt(DATED) + '건';
+  (function () {
+    var data = D.decades;
+    var W = 900, H = 280, padL = 46, padR = 10, padT = 16, padB = 52;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '시대별 레코드 수' });
+    document.getElementById('eraChart').appendChild(svg);
+    var max = Math.max.apply(null, data.map(function (d) { return d.count; }));
+    var n = data.length, slot = (W - padL - padR) / n, bw = slot * 0.62;
+    for (var g = 0; g <= 4; g++) {
+      var yv = max * g / 4, y = H - padB - (H - padT - padB) * g / 4;
+      el('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'rgba(255,255,255,.06)' }, svg);
+      txt(svg, fmt(Math.round(yv / 1000)) + 'k', { x: padL - 8, y: y + 4, 'text-anchor': 'end',
+        fill: '#697180', 'font-size': 9.5, 'font-family': 'monospace' }, svg);
+    }
+    var peak = data.reduce(function (a, b) { return b.count > a.count ? b : a; });
+    var peakKo = /^\d{4}s$/.test(peak.label) ? (Math.floor(parseInt(peak.label, 10) / 100) + 1) + '세기(' + peak.label + ')' : peak.label;
+    document.getElementById('h2-peak').textContent = peakKo + '가 가장 두껍다';
+    data.forEach(function (d, i) {
+      var h = (H - padT - padB) * d.count / max;
+      var x = padL + slot * i + (slot - bw) / 2;
+      var isPeak = d === peak;
+      var r = el('rect', { x: x, y: H - padB - h, width: bw, height: Math.max(h, 1.5), rx: 1,
+        fill: isPeak ? '#e0b567' : 'rgba(79,184,168,.55)', style: 'cursor:pointer' }, svg);
+      bindTip(r, '<b>' + d.label + '</b> ' + fmt(d.count) + '건 · 연도 확인분의 ' + p1(pct(d.count, DATED)) + '%');
+      if (i % 2 === 0 || n <= 10) {
+        txt(svg, d.label, { x: x + bw / 2, y: H - padB + 16, 'text-anchor': 'middle', fill: '#8e97a6',
+          'font-size': 9.5, transform: 'rotate(-38 ' + (x + bw / 2) + ' ' + (H - padB + 16) + ')' }, svg);
+      }
+    });
+    svg.setAttribute('height', H);
+  })();
+
+  // ── 4. types donut ───────────────────────────────────────────
+  (function () {
+    var order = ['IMAGE', 'TEXT', 'SOUND', 'VIDEO', '3D'];
+    var colors = ['#e0b567', '#4fb8a8', '#8d7bd8', '#e0555f', '#6f7c8f'];
+    var W = 300, H = 260, cx = 110, cy = 110, R = 86, r0 = 52;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '유형 분포' });
+    document.getElementById('typeChart').appendChild(svg);
+    var a0 = -Math.PI / 2;
+    order.forEach(function (k, i) {
+      var v = TYPES[k] || 0;
+      if (!v) return;
+      var a1 = a0 + 2 * Math.PI * v / TOTAL;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = [cx + R * Math.cos(a0), cy + R * Math.sin(a0), cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+               cx + r0 * Math.cos(a1), cy + r0 * Math.sin(a1), cx + r0 * Math.cos(a0), cy + r0 * Math.sin(a0)];
+      var d = 'M' + p[0] + ',' + p[1] + ' A' + R + ',' + R + ' 0 ' + large + ' 1 ' + p[2] + ',' + p[3] +
+              ' L' + p[4] + ',' + p[5] + ' A' + r0 + ',' + r0 + ' 0 ' + large + ' 0 ' + p[6] + ',' + p[7] + ' Z';
+      var path = el('path', { d: d, fill: colors[i], style: 'cursor:pointer' }, svg);
+      bindTip(path, '<b>' + k + '</b> ' + fmt(v) + '건 · ' + p1(pct(v, TOTAL)) + '%');
+      a0 = a1;
+    });
+    txt(svg, p1(pct(TYPES.IMAGE || 0, TOTAL)) + '%', { x: cx, y: cy - 2, 'text-anchor': 'middle',
+      fill: '#f2ede1', 'font-size': 24, 'font-weight': 900 }, svg);
+    txt(svg, 'IMAGE', { x: cx, y: cy + 16, 'text-anchor': 'middle', fill: '#697180',
+      'font-size': 10, 'font-family': 'monospace', 'letter-spacing': '1' }, svg);
+    order.forEach(function (k, i) {
+      var y = 34 + i * 40;
+      el('rect', { x: 208, y: y - 9, width: 9, height: 9, fill: colors[i] }, svg);
+      txt(svg, k, { x: 223, y: y, fill: '#c6c1b5', 'font-size': 11 }, svg);
+      txt(svg, p1(pct(TYPES[k] || 0, TOTAL)) + '%', { x: 288, y: y, 'text-anchor': 'end', fill: '#697180',
+        'font-size': 10.5, 'font-family': 'monospace' }, svg);
+    });
+  })();
+
+  // ── 5. reuse stacked bar ─────────────────────────────────────
+  (function () {
+    var order = [['open', '#4fb8a8', '자유 재사용'], ['restricted', '#e0b567', '제한'], ['permission', '#8d7bd8', '허가 필요']];
+    var W = 360, H = 150, padL = 0, bw = W, y = 40;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '재사용 조건' });
+    document.getElementById('reuseChart').appendChild(svg);
+    var x = 0;
+    order.forEach(function (o) {
+      var v = REUSE[o[0]] || 0, w = bw * v / REUSE_SUM;
+      var r = el('rect', { x: x, y: y, width: Math.max(w, 1), height: 30, fill: o[1], style: 'cursor:pointer' }, svg);
+      bindTip(r, '<b>' + o[2] + '</b> ' + fmt(v) + '건 · ' + p1(pct(v, REUSE_SUM)) + '%');
+      if (w > 60) txt(svg, p1(pct(v, REUSE_SUM)) + '%', { x: x + w / 2, y: y + 20, 'text-anchor': 'middle',
+        fill: '#07080b', 'font-size': 11, 'font-weight': 900 }, svg);
+      x += w;
+    });
+    order.forEach(function (o, i) {
+      var yy = y + 62 + i * 24;
+      el('rect', { x: 0, y: yy - 9, width: 9, height: 9, fill: o[1] }, svg);
+      txt(svg, o[2], { x: 16, y: yy, fill: '#c6c1b5', 'font-size': 11.5 }, svg);
+      txt(svg, fmt(REUSE[o[0]] || 0), { x: W, y: yy, 'text-anchor': 'end', fill: '#697180',
+        'font-size': 11, 'font-family': 'monospace' }, svg);
+    });
+  })();
+
+  // ── 6. topics ────────────────────────────────────────────────
+  (function () {
+    var data = D.keywords.slice().sort(function (a, b) { return b.count - a.count; });
+    var W = 900, rowH = 26, padL = 118, padR = 120, padT = 6;
+    var H = padT + data.length * rowH + 6;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '주제 키워드별 건수' });
+    document.getElementById('topicChart').appendChild(svg);
+    var max = data[0].count, bw = W - padL - padR;
+    data.forEach(function (d, i) {
+      var y = padT + i * rowH;
+      txt(svg, d.label, { x: padL - 10, y: y + 15, 'text-anchor': 'end', fill: '#c6c1b5', 'font-size': 12 }, svg);
+      var w = Math.max(2, bw * d.count / max);
+      var r = el('rect', { x: padL, y: y + 5, width: w, height: 13, rx: 1,
+        fill: 'rgba(224,85,95,.62)', style: 'cursor:pointer' }, svg);
+      txt(svg, fmt(d.count), { x: padL + w + 8, y: y + 15, fill: '#697180', 'font-size': 10.5,
+        'font-family': 'monospace' }, svg);
+      txt(svg, '“' + d.query + '”', { x: W - 6, y: y + 15, 'text-anchor': 'end', fill: '#4b525e',
+        'font-size': 10, 'font-family': 'monospace' }, svg);
+      bindTip(r, '<b>' + d.label + '</b> ' + fmt(d.count) + '건 · 전체의 ' + p1(pct(d.count, TOTAL)) + '%');
+    });
+  })();
+
+  // ── 6-1. topic × period stacked bars ─────────────────────────
+  (function () {
+    var rows = D.keywords.filter(function (k) { return k.eras && k.eras.length; }).map(function (k) {
+      var e = {}, sum = 0;
+      k.eras.forEach(function (x) { e[x.key] = x.count; sum += x.count; });
+      return { label: k.label, e: e, sum: sum, modern: sum ? e['2000'] / sum * 100 : 0 };
+    }).sort(function (a, b) { return b.modern - a.modern; });
+
+    var W = 900, rowH = 30, padL = 118, padR = 78, padT = 24;
+    var H = padT + rows.length * rowH + 4;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '주제별 시대 구성' });
+    document.getElementById('trendChart').appendChild(svg);
+    var bw = W - padL - padR;
+    var segs = [['pre1950', '~1949', '#2f6f66'], ['1950', '1950–1999', '#4fb8a8'], ['2000', '2000~', '#e0b567']];
+    segs.forEach(function (sg, i) {
+      var lx = padL + i * 132;
+      el('rect', { x: lx, y: 4, width: 9, height: 9, fill: sg[2] }, svg);
+      txt(svg, sg[1], { x: lx + 15, y: 13, fill: '#8e97a6', 'font-size': 10.5 }, svg);
+    });
+    rows.forEach(function (r, i) {
+      var y = padT + i * rowH;
+      txt(svg, r.label, { x: padL - 10, y: y + 15, 'text-anchor': 'end', fill: '#c6c1b5', 'font-size': 11.5 }, svg);
+      var x = padL;
+      segs.forEach(function (sg) {
+        var v = r.e[sg[0]] || 0, w = bw * v / (r.sum || 1);
+        var rect = el('rect', { x: x, y: y + 5, width: Math.max(w, 0.6), height: 13,
+          fill: sg[2], style: 'cursor:pointer' }, svg);
+        bindTip(rect, '<b>' + r.label + ' · ' + sg[1] + '</b> ' + fmt(v) + '건 · ' + p1(v / (r.sum || 1) * 100) + '%');
+        x += w;
+      });
+      txt(svg, p1(r.modern) + '%', { x: W - 6, y: y + 15, 'text-anchor': 'end',
+        fill: r.modern >= 20 ? '#e0b567' : '#697180', 'font-size': 10.5, 'font-family': 'monospace',
+        'font-weight': r.modern >= 20 ? 700 : 400 }, svg);
+    });
+  })();
+
+  // ── 7. country profiles ──────────────────────────────────────
+  (function () {
+    var profs = D.countries.map(function (c) {
+      var s = c.eras.reduce(function (a, b) { return a + b.count; }, 0);
+      return { name: c.name, count: c.count, eras: c.eras, dated: s, share: pct(s, c.count) };
+    });
+    var picker = document.getElementById('countryPicker');
+    var current = 0;
+
+    profs.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.className = 'chip' + (i === 0 ? ' on' : '');
+      b.type = 'button';
+      b.innerHTML = p.name + '<small>' + p1(p.share) + '%</small>';
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(picker.children, function (c) { c.classList.remove('on'); });
+        b.classList.add('on');
+        current = i;
+        drawProfile(p);
+      });
+      picker.appendChild(b);
+    });
+
+    function drawProfile(p) {
+      document.getElementById('profName').textContent = p.name;
+      document.getElementById('profTotal').textContent = fmt(p.count) + '건 · 연도 확인 ' + p1(p.share) + '%';
+      var box = document.getElementById('profChart');
+      box.innerHTML = '';
+      var W = 620, H = 240, padL = 48, padR = 8, padT = 14, padB = 34;
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': p.name + ' 시대 분포' });
+      box.appendChild(svg);
+      var max = Math.max.apply(null, p.eras.map(function (e) { return e.count; })) || 1;
+      var n = p.eras.length, slot = (W - padL - padR) / n, bw = slot * 0.5;
+      for (var g = 0; g <= 3; g++) {
+        var y = H - padB - (H - padT - padB) * g / 3;
+        el('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'rgba(255,255,255,.06)' }, svg);
+        txt(svg, fmt(Math.round(max * g / 3)), { x: padL - 8, y: y + 4, 'text-anchor': 'end',
+          fill: '#697180', 'font-size': 9.5, 'font-family': 'monospace' }, svg);
+      }
+      p.eras.forEach(function (e, i) {
+        var h = (H - padT - padB) * e.count / max;
+        var x = padL + slot * i + (slot - bw) / 2;
+        var r = el('rect', { x: x, y: H - padB - h, width: bw, height: Math.max(h, 1.5), rx: 1,
+          fill: 'rgba(224,181,103,.75)', style: 'cursor:pointer' }, svg);
+        txt(svg, e.label, { x: x + bw / 2, y: H - padB + 18, 'text-anchor': 'middle', fill: '#8e97a6',
+          'font-size': 10 }, svg);
+        txt(svg, p1(pct(e.count, p.dated)) + '%', { x: x + bw / 2, y: H - padB - h - 6, 'text-anchor': 'middle',
+          fill: '#697180', 'font-size': 9.5, 'font-family': 'monospace' }, svg);
+        bindTip(r, '<b>' + e.label + '</b> ' + fmt(e.count) + '건 · 연도 확인분의 ' + p1(pct(e.count, p.dated)) + '%');
+      });
+      var peak = p.eras.reduce(function (a, b) { return b.count > a.count ? b : a; });
+      document.getElementById('profNote').textContent =
+        '가장 두터운 구간은 ' + peak.label + ' (' + fmt(peak.count) + '건, 연도 확인분의 ' +
+        p1(pct(peak.count, p.dated)) + '%). 이 국가의 레코드 중 연도가 채워진 비율은 ' + p1(p.share) + '%입니다.';
+    }
+    drawProfile(profs[0]);
+
+    // coverage bars
+    var covBox = document.getElementById('coverageChart');
+    var sorted = profs.slice().sort(function (a, b) { return b.share - a.share; });
+    var W2 = 420, rowH2 = 30, padL2 = 96, padR2 = 54, padT2 = 6;
+    var H2 = padT2 + sorted.length * rowH2 + 6;
+    var svg2 = el('svg', { viewBox: '0 0 ' + W2 + ' ' + H2, role: 'img', 'aria-label': '국가별 연도 확인율' });
+    covBox.appendChild(svg2);
+    var maxShare = sorted[0].share;
+    sorted.forEach(function (p, i) {
+      var y = padT2 + i * rowH2;
+      txt(svg2, p.name.length > 13 ? p.name.slice(0, 13) : p.name, { x: padL2 - 10, y: y + 15,
+        'text-anchor': 'end', fill: '#c6c1b5', 'font-size': 11 }, svg2);
+      var w = (W2 - padL2 - padR2) * p.share / maxShare;
+      var r = el('rect', { x: padL2, y: y + 5, width: Math.max(w, 2), height: 13, rx: 1,
+        fill: 'rgba(141,123,216,.7)', style: 'cursor:pointer' }, svg2);
+      txt(svg2, p1(p.share) + '%', { x: padL2 + w + 7, y: y + 15, fill: '#697180', 'font-size': 10.5,
+        'font-family': 'monospace' }, svg2);
+      bindTip(r, '<b>' + p.name + '</b> 연도 확인 ' + p1(p.share) + '% (' + fmt(p.dated) + ' / ' + fmt(p.count) + ')');
+    });
+
+    // table
+    var eras = profs[0].eras.map(function (e) { return e.label; });
+    var t = document.getElementById('profTable');
+    var head = '<thead><tr><th>국가</th><th class="n">전체</th>' +
+      eras.map(function (e) { return '<th class="n">' + e + '</th>'; }).join('') +
+      '<th class="n">연도 확인율</th></tr></thead>';
+    var body = '<tbody>' + profs.map(function (p, i) {
+      return '<tr><td><span class="dot" style="background:' + (i === 0 ? '#e0b567' : '#4fb8a8') + '"></span>' +
+        p.name + '</td><td class="n">' + fmt(p.count) + '</td>' +
+        p.eras.map(function (e) { return '<td class="n">' + fmt(e.count) + '</td>'; }).join('') +
+        '<td class="n">' + p1(p.share) + '%</td></tr>';
+    }).join('') + '</tbody>';
+    t.innerHTML = head + body;
+  })();
+
+  // ── copy ─────────────────────────────────────────────────────
+  var toast = document.getElementById('toast'), tt = null;
+  function say(m) {
+    toast.textContent = m; toast.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1700);
+  }
+  function copy(text) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      say(ok ? '복사했습니다' : '복사 실패 — 직접 선택해 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('복사했습니다'); }, fb);
+    } else fb();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.cpp'), function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.copy);
+      if (t) copy(t.innerText);
+    });
+  });
+
+  // ── reveal ───────────────────────────────────────────────────
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (e) {
+    if (io) io.observe(e); else e.classList.add('in');
+  });
+})();
+</script>
+</body>
+</html>
