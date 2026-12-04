@@ -364,7 +364,8 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
       <div class="live-dist">
         <div><h4>소장국 분포</h4><div class="bars" id="liveCountry"></div></div>
         <div><h4>유형 분포</h4><div class="bars" id="liveType"></div></div>
-        <div><h4>시대 분포</h4><div class="bars" id="liveEra"></div></div>
+        <div><h4>시대 분포</h4><div class="bars" id="liveEra"></div>
+          <p class="empty" id="liveEraNote" style="margin-top:10px"></p></div>
       </div>
 
       <div class="live-art-head">
@@ -1253,8 +1254,12 @@ python scripts/europeana_collect.py \
     bars(els.type, d.type.map(function (t) { return { label: t.label, count: t.count }; }), 't');
     var era = eraBuckets(d.year);
     bars(els.era, era, 'e');
-    els.era.parentNode.querySelector('h4').title =
-      'YEAR facet 상위 ' + (d.year.length || 0) + '개 연도만 집계합니다';
+    var eraNote = document.getElementById('liveEraNote');
+    if (eraNote) {
+      eraNote.textContent = d.year.length
+        ? 'YEAR facet 상위 ' + d.year.length + '개 연도만 반영합니다 — 전체 시대 구성비가 아닙니다.'
+        : '연도 메타데이터가 있는 레코드가 없어 시대 분포를 그릴 수 없습니다.';
+    }
 
     cards(d.items);
     els.artCount.textContent = d.items.length + '건 · ' + (state.q ? '질의 “' + state.q + '”' : '');
@@ -1339,6 +1344,9 @@ python scripts/europeana_collect.py \
         if (box) {
           box.innerHTML = '<span class="badge err"><i></i>실시간 실패</span><span>' + esc(reasonOf(err)) +
             '</span><span>프리셋을 누르면 실측 스냅샷으로 볼 수 있습니다.</span>';
+        }
+        if (els.foot) {
+          els.foot.textContent = '“' + q + '” 조회에 실패해 직전 결과를 그대로 두었습니다. 잠시 후 다시 시도하거나, 프리셋(Korea·Joseon·Seoul …)을 눌러 실측 스냅샷을 보세요.';
         }
         var rt = document.getElementById('liveRetry');
         if (rt) rt.addEventListener('click', function () { live(q, { force: true }); });
