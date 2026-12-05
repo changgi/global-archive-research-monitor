@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generatedAt": "2026-12-05T14:11:14+09:00",
+  "generatedAt": "2026-12-05T17:31:26+09:00",
   "source": "Europeana Search API v2",
   "endpoint": "https://api.europeana.eu/record/v2/search.json",
   "keyKind": "demo",
-  "requests": 16,
+  "requests": 18,
   "note": "프리셋 키워드의 실측 스냅샷입니다. 연도 분포는 YEAR facet 상위 50개 연도 기준이며, 유물 카드는 media=true(이미지 보유) 결과에서 가져옵니다. 국가·언어 facet은 상위 10개까지 담습니다."
  },
  "presets": {
@@ -727,6 +727,419 @@
      "link": "https://collections.smvk.se/carlotta-om/web/object/103005",
      "guid": "https://www.europeana.eu/item/91643/SMVK_OM_objekt_103005?utm_source=api&utm_medium=api&utm_campaign=api2demo",
      "rights": "open"
+    }
+   ]
+  },
+  "corea": {
+   "id": "corea",
+   "label": "Corea",
+   "query": "Corea",
+   "blurb": "조선을 부르던 또 다른 이름 — 개화기·대한제국 유럽 표기",
+   "total": 6168,
+   "matched": 5908,
+   "country": [
+    {
+     "label": "United Kingdom",
+     "count": 1689
+    },
+    {
+     "label": "Germany",
+     "count": 1499
+    },
+    {
+     "label": "Sweden",
+     "count": 905
+    },
+    {
+     "label": "Netherlands",
+     "count": 632
+    },
+    {
+     "label": "Italy",
+     "count": 411
+    },
+    {
+     "label": "Spain",
+     "count": 316
+    },
+    {
+     "label": "France",
+     "count": 163
+    },
+    {
+     "label": "Belgium",
+     "count": 147
+    },
+    {
+     "label": "Switzerland",
+     "count": 125
+    },
+    {
+     "label": "Europe",
+     "count": 58
+    }
+   ],
+   "language": [
+    {
+     "label": "en",
+     "count": 2284
+    },
+    {
+     "label": "mul",
+     "count": 1684
+    },
+    {
+     "label": "de",
+     "count": 961
+    },
+    {
+     "label": "sv",
+     "count": 287
+    },
+    {
+     "label": "it",
+     "count": 241
+    },
+    {
+     "label": "nl",
+     "count": 202
+    },
+    {
+     "label": "ca",
+     "count": 151
+    },
+    {
+     "label": "es",
+     "count": 143
+    },
+    {
+     "label": "fr",
+     "count": 106
+    },
+    {
+     "label": "ro",
+     "count": 44
+    }
+   ],
+   "type": [
+    {
+     "label": "IMAGE",
+     "count": 5180
+    },
+    {
+     "label": "TEXT",
+     "count": 591
+    },
+    {
+     "label": "VIDEO",
+     "count": 256
+    },
+    {
+     "label": "SOUND",
+     "count": 141
+    }
+   ],
+   "year": [
+    {
+     "label": "1950",
+     "count": 63
+    },
+    {
+     "label": "1953",
+     "count": 44
+    },
+    {
+     "label": "1951",
+     "count": 37
+    },
+    {
+     "label": "1902",
+     "count": 32
+    },
+    {
+     "label": "1952",
+     "count": 28
+    },
+    {
+     "label": "1882",
+     "count": 27
+    },
+    {
+     "label": "1929",
+     "count": 27
+    },
+    {
+     "label": "1980",
+     "count": 24
+    },
+    {
+     "label": "2013",
+     "count": 24
+    },
+    {
+     "label": "1900",
+     "count": 22
+    },
+    {
+     "label": "1899",
+     "count": 18
+    },
+    {
+     "label": "2012",
+     "count": 18
+    },
+    {
+     "label": "2002",
+     "count": 17
+    },
+    {
+     "label": "1889",
+     "count": 16
+    },
+    {
+     "label": "1987",
+     "count": 15
+    },
+    {
+     "label": "2014",
+     "count": 15
+    },
+    {
+     "label": "1905",
+     "count": 14
+    },
+    {
+     "label": "1818",
+     "count": 13
+    },
+    {
+     "label": "1903",
+     "count": 13
+    },
+    {
+     "label": "2011",
+     "count": 11
+    },
+    {
+     "label": "1989",
+     "count": 10
+    },
+    {
+     "label": "2006",
+     "count": 10
+    },
+    {
+     "label": "1897",
+     "count": 9
+    },
+    {
+     "label": "1907",
+     "count": 9
+    },
+    {
+     "label": "1954",
+     "count": 9
+    },
+    {
+     "label": "2007",
+     "count": 9
+    },
+    {
+     "label": "1870",
+     "count": 8
+    },
+    {
+     "label": "1917",
+     "count": 8
+    },
+    {
+     "label": "1925",
+     "count": 8
+    },
+    {
+     "label": "1966",
+     "count": 8
+    },
+    {
+     "label": "2003",
+     "count": 8
+    },
+    {
+     "label": "2004",
+     "count": 8
+    },
+    {
+     "label": "2015",
+     "count": 8
+    },
+    {
+     "label": "1880",
+     "count": 7
+    },
+    {
+     "label": "1961",
+     "count": 7
+    },
+    {
+     "label": "1988",
+     "count": 7
+    },
+    {
+     "label": "1994",
+     "count": 7
+    },
+    {
+     "label": "1797",
+     "count": 6
+    },
+    {
+     "label": "1885",
+     "count": 6
+    },
+    {
+     "label": "1894",
+     "count": 6
+    },
+    {
+     "label": "1895",
+     "count": 6
+    },
+    {
+     "label": "1904",
+     "count": 6
+    },
+    {
+     "label": "2008",
+     "count": 6
+    },
+    {
+     "label": "2018",
+     "count": 6
+    },
+    {
+     "label": "1785",
+     "count": 5
+    },
+    {
+     "label": "1911",
+     "count": 5
+    },
+    {
+     "label": "1955",
+     "count": 5
+    },
+    {
+     "label": "1962",
+     "count": 5
+    },
+    {
+     "label": "1971",
+     "count": 5
+    },
+    {
+     "label": "1981",
+     "count": 5
+    }
+   ],
+   "items": [
+    {
+     "title": "Operazione Corea",
+     "year": "1953",
+     "country": "Italy",
+     "type": "IMAGE",
+     "provider": "Provincial Library Magna Capitana",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.internetculturale.it%2Fjmms%2FthumbnailProxy.jsp%3Ftype%3Dweb%26id%3Doai%253Awww.internetculturale.sbn.it%252FTeca%253A20%253ANT0000%253AFOG666138&type=IMAGE",
+     "link": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3Awww.internetculturale.sbn.it%2FTeca%3A20%3ANT0000%3AFOG666138",
+     "guid": "https://www.europeana.eu/item/446/FOG666138?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "other"
+    },
+    {
+     "title": "Corea",
+     "year": "1882",
+     "country": "Germany",
+     "type": "TEXT",
+     "provider": "Bavarian State Library",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb11613090_00035%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+     "link": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb11613090-5",
+     "guid": "https://www.europeana.eu/item/1493/item_EICTUE56MH2WT5QMTIF2TCYPB65S3FQ2?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "other"
+    },
+    {
+     "title": "Anaxagorea corea",
+     "year": "",
+     "country": "Netherlands",
+     "type": "IMAGE",
+     "provider": "Naturalis Biodiversity Center",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fmedialib.naturalis.nl%2Ffile%2Fid%2FL.3728215%2Fformat%2Flarge&type=IMAGE",
+     "link": "https://data.biodiversitydata.nl/naturalis/specimen/L.3728215",
+     "guid": "https://www.europeana.eu/item/1362/BOTANYXLX3728215?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "open"
+    },
+    {
+     "title": "Corea",
+     "year": "1894",
+     "country": "France",
+     "type": "TEXT",
+     "provider": "National Library of France",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fgallica.bnf.fr%2Fiiif%2Fark%3A%2F12148%2Fbtv1b530290718%2Ff1%2Ffull%2F512%2C%2F0%2Fnative.jpg&type=TEXT",
+     "link": "https://gallica.bnf.fr/ark:/12148/btv1b530290718",
+     "guid": "https://www.europeana.eu/item/9200517/ark__12148_btv1b530290718?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "other"
+    },
+    {
+     "title": "\"La Corea\"",
+     "year": "",
+     "country": "Spain",
+     "type": "TEXT",
+     "provider": "Documentary Repository of the University of Salamanca",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fgredos.usal.es%2Fbitstream%2F10366%2F66332%2F1%2FRTXXXI%7EN721%7EP66-67.pdf&type=TEXT",
+     "link": "http://hdl.handle.net/10366/66332",
+     "guid": "https://www.europeana.eu/item/2022712/https___hispana_mcu_es_lod_oai_gredos_usal_es_10366____66332_ent0?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "cc-by"
+    },
+    {
+     "title": "Karte von Japan & Corea",
+     "year": "",
+     "country": "Czech Republic",
+     "type": "TEXT",
+     "provider": "Map Collection UK",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.esbirky.cz%2Fimg.php%3Fid%3D12060111&type=TEXT",
+     "link": "https://www.esbirky.cz/detail/12060106",
+     "guid": "https://www.europeana.eu/item/485/https___www_esbirky_cz_detail_12060106?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "restricted"
+    },
+    {
+     "title": "Japón y Corea",
+     "year": "1890",
+     "country": "Spain",
+     "type": "IMAGE",
+     "provider": "Cartographic and Geological Institute of Catalonia",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fcartotecadigital.icgc.cat%2Fiiif%2F2%2Foceania%3A414%2Ffull%2F730%2C%2F0%2Fdefault.jpg&type=IMAGE",
+     "link": "http://cdm21055.contentdm.oclc.org/cdm/ref/collection/oceania/id/414",
+     "guid": "https://www.europeana.eu/item/991/https___catalonica_bnc_cat_catalonicahub_lod_oai_cdm21055_contentdm_oclc_org_oceania____414_ent0?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "open"
+    },
+    {
+     "title": "Life in Corea",
+     "year": "1888",
+     "country": "Germany",
+     "type": "TEXT",
+     "provider": "Bavarian State Library",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb11612985_00027%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+     "link": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb11612985-0",
+     "guid": "https://www.europeana.eu/item/368/item_UUHOYLT64TAJXZQ2T7QMNY7OKACOEPJX?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "other"
+    },
+    {
+     "title": "Carta del Seoul Restaurant Coreà",
+     "year": "2020",
+     "country": "Spain",
+     "type": "TEXT",
+     "provider": "Digital Memory of Catalonia",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fmdc.csuc.cat%2Fiiif%2F2%2Frestaurants%3A5677%2Ffull%2F730%2C%2F0%2Fdefault.jpg&type=TEXT",
+     "link": "http://mdc.csuc.cat/cdm/ref/collection/restaurants/id/5683",
+     "guid": "https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_restaurants____5683_ent0?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "restricted"
     }
    ]
   },
@@ -2775,28 +3188,6 @@
      "country": "Germany",
      "type": "IMAGE",
      "provider": "DFF – German Film Institute & Film Museum",
-     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_10.jpg&type=IMAGE",
-     "link": "https://www.filmportal.de/node/1582073",
-     "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582073?utm_source=api&utm_medium=api&utm_campaign=api2demo",
-     "rights": "restricted"
-    },
-    {
-     "title": "Photograph",
-     "year": "",
-     "country": "Germany",
-     "type": "IMAGE",
-     "provider": "DFF – German Film Institute & Film Museum",
-     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_06.jpg&type=IMAGE",
-     "link": "https://www.filmportal.de/node/1582074",
-     "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582074?utm_source=api&utm_medium=api&utm_campaign=api2demo",
-     "rights": "restricted"
-    },
-    {
-     "title": "Photograph",
-     "year": "",
-     "country": "Germany",
-     "type": "IMAGE",
-     "provider": "DFF – German Film Institute & Film Museum",
      "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_08.jpg&type=IMAGE",
      "link": "https://www.filmportal.de/node/1582060",
      "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582060?utm_source=api&utm_medium=api&utm_campaign=api2demo",
@@ -2811,6 +3202,28 @@
      "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_09.jpg&type=IMAGE",
      "link": "https://www.filmportal.de/node/1582069",
      "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582069?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "restricted"
+    },
+    {
+     "title": "Photograph",
+     "year": "",
+     "country": "Germany",
+     "type": "IMAGE",
+     "provider": "DFF – German Film Institute & Film Museum",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_02.jpg&type=IMAGE",
+     "link": "https://www.filmportal.de/node/1582083",
+     "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582083?utm_source=api&utm_medium=api&utm_campaign=api2demo",
+     "rights": "restricted"
+    },
+    {
+     "title": "Photograph",
+     "year": "",
+     "country": "Germany",
+     "type": "IMAGE",
+     "provider": "DFF – German Film Institute & Film Museum",
+     "img": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.filmportal.de%2Fsites%2Fdefault%2Ffiles%2Fimage%2F2019-07%2Ffn106830_pic_10.jpg&type=IMAGE",
+     "link": "https://www.filmportal.de/node/1582073",
+     "guid": "https://www.europeana.eu/item/08604/_filmportal_de_node_1582073?utm_source=api&utm_medium=api&utm_campaign=api2demo",
      "rights": "restricted"
     }
    ]

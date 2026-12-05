@@ -33,6 +33,7 @@ UA = "global-archive-research-monitor/1.0 (academic research)"
 PRESETS = [
     ("korea", "Korea", "Korea", "한반도 관련 유럽 소장 자료"),
     ("joseon", "Joseon", "Joseon", "조선 왕조 관련 기록"),
+    ("corea", "Corea", "Corea", "조선을 부르던 또 다른 이름 — 개화기·대한제국 유럽 표기"),
     ("seoul", "Seoul", "Seoul", "서울(경성) 사진·지도"),
     ("printing", "printing", "printing", "인쇄·활자 문화"),
     ("map", "map", "map", "지도"),

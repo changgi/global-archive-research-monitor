@@ -92,11 +92,30 @@ python -m http.server 8000 --directory docs   # → http://localhost:8000
   상위 50개 연도만 반영되므로 **전체의 시대 구성비가 아니라 대표 연도의 분포**로 읽어야 합니다.
 - 언어는 `LANGUAGE` facet의 ISO 639 코드를 한글 이름으로 풀어 표기합니다(모르는 코드는 코드 그대로).
 - API가 429(한도)·오프라인·차단으로 응답하지 않으면 같은 질의의 **실측 스냅샷**으로 자동 폴백합니다.
-  스냅샷은 프리셋 8종(Korea·Joseon·Seoul·printing·map·manuscript·photograph·newspaper)이며,
-  `python scripts/europeana_live_presets.py`(요청 16회, 약 20초)로 다시 만들 수 있습니다.
+  스냅샷은 프리셋 9종(Korea·Joseon·Corea·Seoul·printing·map·manuscript·photograph·newspaper)이며,
+  `python scripts/europeana_live_presets.py`(요청 18회, 약 25초)로 다시 만들 수 있습니다.
 - 호출 키는 기본이 데모 키(`api2demo`)이고, 화면의 `＋ API 키`에서 발급 키를 넣으면
   **그 브라우저의 localStorage에만** 저장되어 한도가 늘어납니다.
 - 재현: `python scripts/europeana_live_presets.py --out docs/data/europeana-live-presets.json`
+
+## 두 검색어 나란히 비교 (⚖️ 비교 모드)
+
+같은 섹션 아래의 **비교 카드**는 두 키워드를 각각 별도 질의로 조회해 나란히 놓습니다.
+`Joseon` vs `Corea`처럼 한 대상을 부르던 두 이름의 유통을 비교할 때 씁니다.
+
+| 단계 | 요청 (A·B 각각) | 쓰는 값 |
+|---|---|---|
+| 1 | `query=<A>&rows=0&profile=facets&facet=COUNTRY&facet=LANGUAGE&facet=TYPE&facet=YEAR` | `totalResults`, 네 facet |
+| 2 | `query=<A>&rows=6&profile=standard&media=true` | 대표 자료 6건 |
+
+- **비교표**: 총 건수·이미지 보유·소장국 수·최대 소장국·주 언어·핵심 연대·주 자료유형을 A/B 열로 놓고
+  건수 항목에는 배수(`B ×7.3`)를 붙입니다.
+- **분포 비교**: 소장국·언어·연대·자료 유형 네 블록에서 A는 금색, B는 청록색 막대로 위아래로 견줍니다.
+- **대표 자료**: 각 키워드의 대표 4건(썸네일·제목·소장국·연도·데이터 제공기관)을 나란히 보여 줍니다.
+- **비교 조사 보고서(.doc)**: 개요·비교 요약표·항목별(소장국·언어·연대·유형) 7열 대조표·
+  각 키워드 대표 자료 서지·이용 안내를 담은 Word 호환 A4 문서를 브라우저 로컬 Blob(UTF-8 BOM)으로 만듭니다.
+- 한쪽이라도 결과가 0건이면 그 열은 `—`로 두고, 두 질의 중 하나가 실패하면 비교표 대신 실패 사유와
+  `다시 시도`를 보여 줍니다. 스냅샷이 있는 프리셋끼리는 API가 막혀도 비교가 됩니다.
 
 ## 읽는 법 — 이 데이터가 말하는 것
 

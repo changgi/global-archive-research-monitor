@@ -321,6 +321,106 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
   .exp-btn small{display:none}
 }
 
+/* ── 두 검색어 나란히 비교 ───────────────────────────────── */
+.cmp-card{position:relative;overflow:hidden;margin-top:18px;padding:clamp(16px,2.4vw,26px)}
+.cmp-card::after{content:'';position:absolute;left:0;top:0;height:2px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--teal),transparent);
+  transform:translateX(-100%);opacity:0;pointer-events:none}
+.cmp-card.busy::after{opacity:1;animation:lbar 1.1s linear infinite}
+.cmp-card.busy .cmp-body{opacity:.45;transition:opacity .2s}
+.cmp-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.cmp-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);font-weight:800;white-space:nowrap}
+.cmp-head h3{font-size:15px;color:var(--cream);font-weight:900;letter-spacing:-.01em;text-transform:none}
+.cmp-head p{flex:1 1 320px;font-size:11.5px;color:var(--sub2);line-height:1.65;word-break:keep-all;min-width:0}
+.cmp-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:14px}
+.cmp-field{flex:1 1 180px;min-width:0}
+.cmp-field .lv-label{margin-bottom:6px}
+.cmp-field input{width:100%;background:#04060a;border:1px solid var(--line);color:var(--cream);
+  font-family:inherit;font-size:15px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+.cmp-field.a input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,181,103,.12)}
+.cmp-field.b input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,184,168,.12)}
+.cmp-field.a .lv-label{color:var(--gold)}
+.cmp-field.b .lv-label{color:var(--teal)}
+.cmp-swap{flex:0 0 auto;width:38px;height:42px;background:transparent;border:1px solid var(--line);
+  color:var(--sub);font-family:inherit;font-size:15px;cursor:pointer;transition:.15s}
+.cmp-swap:hover{border-color:var(--gold);color:var(--gold)}
+.cmp-go{flex:0 0 auto;height:42px;padding:0 20px;background:var(--gold);border:1px solid var(--gold);
+  color:#0b0c10;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;transition:.15s}
+.cmp-go:hover{background:var(--gold2);border-color:var(--gold2)}
+.cmp-go:disabled{opacity:.55;cursor:progress}
+@media(max-width:560px){.cmp-go{flex:1 1 100%}}
+.cmp-quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.cmp-quick .cq-lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--sub2);
+  align-self:center;text-transform:uppercase;margin-right:2px}
+.cmp-quick .chip{font-size:11px;padding:4px 9px}
+.cmp-status{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:11.5px;color:var(--sub2)}
+.cmp-status>.cs{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;overflow:hidden}
+.cmp-status>.cs-sep{color:#3f4652}
+@media(max-width:560px){.cmp-status{gap:6px 8px}.cmp-status>.cs-sep{display:none}}
+.cmp-body{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.cmp-verdict{font-size:13px;color:#c6c1b5;line-height:1.7;word-break:keep-all}
+.cmp-verdict b{font-weight:800}
+.cmp-verdict .va{color:var(--gold)}
+.cmp-verdict .vb{color:var(--teal)}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;min-width:330px}
+.cmp-tbl th,.cmp-tbl td{padding:8px 7px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.cmp-tbl th{font-size:10px;letter-spacing:.06em;color:var(--sub2);text-transform:uppercase;font-weight:800;white-space:nowrap}
+.cmp-tbl th.va{color:var(--gold)}
+.cmp-tbl th.vb{color:var(--teal)}
+.cmp-tbl td.m{color:var(--sub);font-size:11px;white-space:nowrap;width:23%}
+.cmp-tbl td.a,.cmp-tbl td.b{font-variant-numeric:tabular-nums;word-break:break-word;width:29%}
+.cmp-tbl td.a{color:var(--gold2);font-weight:700}
+.cmp-tbl td.b{color:#9fdccf;font-weight:700}
+.cmp-tbl td.x{font-family:var(--mono);font-size:10.5px;color:var(--sub2);text-align:right;white-space:nowrap;width:19%}
+@media(max-width:560px){
+  .cmp-tbl{min-width:0}
+  .cmp-tbl th,.cmp-tbl td{padding:7px 4px;font-size:11px}
+  .cmp-tbl th{font-size:9.5px;letter-spacing:0}
+  .cmp-tbl td.m{font-size:10px;white-space:normal}
+  .cmp-tbl td.x{font-size:9.5px}
+  .cmp-tbl td .sm{font-size:9.5px}
+}
+.cmp-tbl td .sm{display:block;font-weight:400;font-size:10px;color:var(--sub2);margin-top:2px}
+.cmp-tbl tr:last-child td{border-bottom:0}
+.cmp-dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:720px){.cmp-dims{grid-template-columns:minmax(0,1fr)}}
+.cmp-dim{border:1px solid var(--line2);background:#0a0c11;padding:12px 13px 14px;min-width:0}
+.cmp-dim h5{font-size:10.5px;letter-spacing:.1em;color:var(--sub2);text-transform:uppercase;font-weight:800}
+.cmp-dim h5 em{font-style:normal;color:var(--gold);letter-spacing:0;text-transform:none;font-size:10.5px;margin-left:5px}
+.cmp-side{margin-top:10px;min-width:0}
+.cmp-sd{display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+  color:var(--sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-sd i{width:7px;height:7px;display:block;flex:0 0 auto}
+.cmp-sd.a i{background:var(--gold)}
+.cmp-sd.b i{background:var(--teal)}
+.cmp-sd b{color:#c6c1b5;font-weight:800;letter-spacing:0;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.cmp-side .bars{margin-top:7px;gap:7px}
+.cmp-side .bar{font-size:11px}
+.cmp-side.b .bar .tr i{background:var(--teal)}
+.cmp-side .bar .vl{font-size:9.5px}
+.cmp-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:720px){.cmp-art{grid-template-columns:minmax(0,1fr)}}
+.cmp-art h5{font-size:10.5px;letter-spacing:.1em;color:var(--sub2);text-transform:uppercase;font-weight:800;
+  display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.cmp-art h5 em{font-style:normal;letter-spacing:0;text-transform:none;font-size:10.5px;font-weight:800}
+.cmp-art h5 em.a{color:var(--gold)}
+.cmp-art h5 em.b{color:var(--teal)}
+.cmp-list{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.cmp-it{display:flex;gap:9px;border:1px solid var(--line2);background:#0a0c11;padding:7px;min-width:0;
+  transition:border-color .15s}
+.cmp-it:hover{border-color:rgba(224,181,103,.4)}
+.cmp-it img{width:54px;height:54px;object-fit:cover;flex:0 0 auto;background:#04060a;display:block}
+.cmp-it .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.cmp-it .t{font-size:11.5px;font-weight:700;line-height:1.4;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp-it .m{font-family:var(--mono);font-size:9.5px;color:var(--sub2);word-break:break-word}
+.cmp-art .more{margin-top:8px;font-size:10.5px;color:var(--sub2)}
+.cmp-export{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line2)}
+@media(max-width:560px){.cmp-export .le-btns{margin-left:0;width:100%}}
+
 /* footer */
 footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -385,7 +485,9 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
         같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다. 결과 위의 <b>분포 요약 바</b>에서 국가·언어·연대·유형의
         지형을 한눈에 보고, 자료유형 칩으로 TEXT·IMAGE·VIDEO·SOUND만 골라 볼 수 있습니다.
         보고 있는 결과는 <b>CSV(UTF-8 BOM)</b>·<b>BibTeX</b>·<b>RIS</b>와 <b>해외 아카이브 조사 보고서(.doc)</b>로
-        바로 내려받습니다.</p>
+        바로 내려받습니다. 아래 <b>⚖️ 두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
+        한 대상을 부르던 두 이름을 나란히 놓고 소장국·언어·연대·유형을 비교한 뒤
+        <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -454,6 +556,48 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
         </div>
       </div>
       <p class="note live-foot" id="liveFoot"></p>
+    </div>
+
+    <div class="card rv cmp-card" id="cmpRoot" aria-labelledby="cmpTitle">
+      <div class="cmp-head">
+        <span class="cmp-tag">⚖️ 비교 모드</span>
+        <h3 id="cmpTitle">두 검색어 나란히 비교</h3>
+        <p>같은 자로 두 키워드를 재어 봅니다 — 건수·최대 소장국·주 언어·핵심 연대·자료 유형을 A/B로 나란히.
+          예: <b>Joseon</b> vs <b>Corea</b>(조선을 부르던 두 이름). 두 질의 모두 Europeana Search API v2에
+          직접 묻고, 응답이 없으면 같은 질의의 내장 스냅샷으로 대신합니다.</p>
+      </div>
+      <form class="cmp-form" id="cmpForm" role="search" action="#live">
+        <div class="cmp-field a">
+          <label class="lv-label" for="cmpA">비교어 A</label>
+          <input id="cmpA" name="a" type="search" value="Joseon" placeholder="Joseon"
+            autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <button type="button" class="cmp-swap" id="cmpSwap" aria-label="비교어 A와 B 바꾸기" title="A ↔ B">⇄</button>
+        <div class="cmp-field b">
+          <label class="lv-label" for="cmpB">비교어 B</label>
+          <input id="cmpB" name="b" type="search" value="Corea" placeholder="Corea"
+            autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <button type="submit" class="cmp-go" id="cmpGo">비교</button>
+      </form>
+      <div class="cmp-quick" id="cmpQuick" role="group" aria-label="비교 프리셋">
+        <span class="cq-lab">Presets</span>
+      </div>
+      <div class="cmp-status" id="cmpStatus" aria-live="polite"></div>
+      <div class="cmp-body" id="cmpBody" hidden>
+        <p class="cmp-verdict" id="cmpVerdict"></p>
+        <div class="cmp-wrap"><table class="cmp-tbl" id="cmpTable"></table></div>
+        <div class="cmp-dims" id="cmpDims"></div>
+        <div class="cmp-art" id="cmpArt"></div>
+        <div class="cmp-export">
+          <span class="le-lab">내보내기 <em id="cmpScope">—</em></span>
+          <div class="le-btns">
+            <button type="button" class="exp-btn" id="cmpDoc" disabled
+              title="두 키워드 비교 조사 보고서 — A4 Word 공문서">📝 비교 조사 보고서<small>.doc · A4</small></button>
+          </div>
+        </div>
+        <p class="note live-foot" id="cmpFoot"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -1106,6 +1250,14 @@ python scripts/europeana_collect.py \
                  { label: 'sv', count: 29 }, { label: 'fr', count: 9 }],
       type: [{ label: 'IMAGE', count: 837 }, { label: 'TEXT', count: 9 }],
       year: [], items: [] },
+    corea: { id: 'corea', label: 'Corea', query: 'Corea', total: 6168, matched: 5908,
+      country: [{ label: 'United Kingdom', count: 1689 }, { label: 'Germany', count: 1499 },
+                { label: 'Sweden', count: 905 }, { label: 'Netherlands', count: 632 }],
+      language: [{ label: 'en', count: 2284 }, { label: 'mul', count: 1684 },
+                 { label: 'de', count: 961 }, { label: 'sv', count: 287 }, { label: 'it', count: 241 }],
+      type: [{ label: 'IMAGE', count: 5180 }, { label: 'TEXT', count: 591 },
+             { label: 'VIDEO', count: 256 }, { label: 'SOUND', count: 141 }],
+      year: [], items: [] },
     seoul: { id: 'seoul', label: 'Seoul', query: 'Seoul', total: 1232, matched: 1123,
       country: [{ label: 'Sweden', count: 454 }, { label: 'Germany', count: 287 },
                 { label: 'Netherlands', count: 91 }, { label: 'Italy', count: 86 }],
@@ -1116,7 +1268,7 @@ python scripts/europeana_collect.py \
       year: [], items: [] }
   };
 
-  var CHIP_ORDER = ['korea', 'joseon', 'seoul', 'printing', 'map', 'manuscript', 'photograph', 'newspaper'];
+  var CHIP_ORDER = ['korea', 'joseon', 'corea', 'seoul', 'printing', 'map', 'manuscript', 'photograph', 'newspaper'];
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
@@ -1956,6 +2108,481 @@ python scripts/europeana_collect.py \
     if (!last || !last.d.items.length) { flash('내보낼 결과가 없습니다'); return; }
     download(exportName('csv'), csvText(), 'text/csv;charset=utf-8', 'CSV');
   });
+
+  /* ── 두 검색어 나란히 비교 ───────────────────────────────── */
+  var cRoot = document.getElementById('cmpRoot');
+  if (cRoot) {
+    var cA = document.getElementById('cmpA');
+    var cB = document.getElementById('cmpB');
+    var cFormEl = document.getElementById('cmpForm');
+    var cGo = document.getElementById('cmpGo');
+    var cSwap = document.getElementById('cmpSwap');
+    var cQuick = document.getElementById('cmpQuick');
+    var cStatus = document.getElementById('cmpStatus');
+    var cBody = document.getElementById('cmpBody');
+    var cVerdict = document.getElementById('cmpVerdict');
+    var cTable = document.getElementById('cmpTable');
+    var cDims = document.getElementById('cmpDims');
+    var cArt = document.getElementById('cmpArt');
+    var cDoc = document.getElementById('cmpDoc');
+    var cScope = document.getElementById('cmpScope');
+    var cFoot = document.getElementById('cmpFoot');
+
+    var PAIRS = [['Joseon', 'Corea'], ['Korea', 'Corea'], ['printing', 'manuscript'], ['photograph', 'newspaper']];
+    var cmpCache = {};
+    var cmpLast = null;
+    var cmpBusy = false;
+
+    function cmpUrl(kind, q) {
+      var p = new URLSearchParams();
+      p.set('wskey', getKey());
+      p.set('query', q);
+      if (kind === 'facets') {
+        p.set('rows', '0');
+        p.set('profile', 'facets');
+        ['COUNTRY', 'LANGUAGE', 'TYPE', 'YEAR'].forEach(function (f) { p.append('facet', f); });
+      } else {
+        p.set('rows', '6');
+        p.set('profile', 'standard');
+        p.set('media', 'true');
+      }
+      return ENDPOINT + '?' + p.toString();
+    }
+    function snapView(snap, q) {
+      return { id: snap.id, label: snap.label, query: q, total: snap.total, matched: snap.matched,
+        country: snap.country || [], language: snap.language || [], type: snap.type || [],
+        year: snap.year || [], items: snap.items || [] };
+    }
+    function fetchSide(q, force) {
+      var ck = q.toLowerCase();
+      var hit = cmpCache[ck];
+      if (hit && !force && Date.now() - hit.t < FIVE_MIN) return Promise.resolve(hit.r);
+      var t0 = performance.now();
+      return Promise.all([req(cmpUrl('facets', q), 12000), req(cmpUrl('items', q), 12000)]).then(function (r) {
+        var res = { q: q, d: fromApi(r[0], r[1], q), mode: 'live', ms: Math.round(performance.now() - t0) };
+        cmpCache[ck] = { t: Date.now(), r: res };
+        return res;
+      }, function (err) {
+        var snap = snapshot(q);
+        if (snap) return { q: q, d: snapView(snap, q), mode: 'snapshot', reason: reasonOf(err) };
+        return { q: q, d: null, mode: 'error', reason: reasonOf(err) };
+      });
+    }
+
+    /* ── 집계값 ─────────────────────────────────────────────── */
+    function typeRowsOf(d) {
+      return (d.type || []).map(function (t) { return { label: String(t.label).toUpperCase(), count: t.count }; });
+    }
+    function statsOf(d) {
+      var country = sumTop(d.country, 5);
+      var lang = sumTop(d.language, 5, langName);
+      var eraAll = eraBuckets(d.year);
+      var era = sumTop(eraAll, 9);
+      var type = sumTop(typeRowsOf(d), 5);
+      var dated = eraAll.reduce(function (a, b) { return a + b.count; }, 0);
+      var peak = eraAll.slice().sort(function (a, b) { return b.count - a.count; })[0] || null;
+      return {
+        total: Number(d.total) || 0, matched: Number(d.matched) || 0,
+        nCountries: (d.country || []).filter(function (x) { return Number(x.count) > 0; }).length,
+        country: country, lang: lang, era: era, type: type, eraAll: eraAll, dated: dated, peak: peak,
+        topC: country.parts[0] || null, topL: lang.parts[0] || null, topT: type.parts[0] || null
+      };
+    }
+    function partRows(st, key) {
+      var box = st[key];
+      return (box && box.parts ? box.parts : []).filter(function (r) { return !r.other && r.count > 0; })
+        .map(function (r) { return { label: r.label, count: r.count, share: r.share }; });
+    }
+    function ratioOf(a, b) {
+      if (!a || !b) return null;
+      return a >= b ? a / b : b / a;
+    }
+    function ratioLabel(a, b) {
+      var r = ratioOf(a, b);
+      if (r == null) return '—';
+      if (r < 1.08) return '≈ 같은 규모';
+      return (a > b ? 'A' : 'B') + ' ×' + (r >= 100 ? Math.round(r) : r.toFixed(1));
+    }
+    function cntTxt(s) {
+      return s.nCountries >= 10 ? '10개국+' : s.nCountries + '개국';
+    }
+
+    /* ── 비교표 ───────────────────────────────────────────── */
+    function holderCell(s) {
+      if (!s.topC) return '—';
+      return esc(s.topC.label) + '<span class="sm">' + fmt(s.topC.count) + '건 · ' + sh1(s.topC.share) + '%</span>';
+    }
+    function langCell(s) {
+      if (!s.topL) return '—';
+      return esc(s.topL.label) + '<span class="sm">' + sh1(s.topL.share) + '%</span>';
+    }
+    function peakCell(s) {
+      if (!s.peak) return '—';
+      return esc(s.peak.label) + '<span class="sm">' + fmt(s.peak.count) + '건 · 연도 확인분 ' +
+        (s.dated ? sh1(s.peak.count / s.dated) : '0.0') + '%</span>';
+    }
+    function typeCell(s) {
+      if (!s.topT) return '—';
+      return esc(s.topT.label) + '<span class="sm">' + sh1(s.topT.share) + '% · 유형 상위값 기준</span>';
+    }
+    function cmpTableHtml(A, B, sa, sb) {
+      function row(label, a, b, x) {
+        return '<tr><td class="m">' + label + '</td><td class="a">' + a + '</td><td class="b">' + b +
+          '</td><td class="x">' + (x || '—') + '</td></tr>';
+      }
+      return '<thead><tr><th>지표</th><th class="va">A · ' + esc(A) + '</th><th class="vb">B · ' + esc(B) +
+        '</th><th style="text-align:right">배수</th></tr></thead><tbody>' +
+        row('총 건수', fmt(sa.total), fmt(sb.total), ratioLabel(sa.total, sb.total)) +
+        row('이미지 보유', fmt(sa.matched), fmt(sb.matched), ratioLabel(sa.matched, sb.matched)) +
+        row('소장국 수', cntTxt(sa), cntTxt(sb), '—') +
+        row('최대 소장국', holderCell(sa), holderCell(sb), '—') +
+        row('주 언어', langCell(sa), langCell(sb), '—') +
+        row('핵심 연대', peakCell(sa), peakCell(sb), '—') +
+        row('주 자료유형', typeCell(sa), typeCell(sb), '—') +
+        '</tbody>';
+    }
+
+    /* ── 분포 비교 (A·B 막대를 한 블록 안에서 위아래로) ───────── */
+    function barList(rows) {
+      var max = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([1]));
+      return rows.map(function (r) {
+        var w = Math.max(1.5, r.count / max * 100).toFixed(2);
+        return '<div class="bar"><span class="lb" title="' + esc(r.label) + '">' + esc(r.label) +
+          '</span><span class="vl">' + fmt(r.count) + '</span><span class="tr"><i style="width:' + w + '%"></i></span></div>';
+      }).join('');
+    }
+    function dimBlock(title, note, key, sa, sb, A, B) {
+      var pa = partRows(sa, key), pb = partRows(sb, key);
+      function side(cls, name, rows) {
+        return '<div class="cmp-side ' + cls + '"><div class="cmp-sd ' + cls + '"><i></i>' +
+          '<span>' + (cls === 'a' ? 'A' : 'B') + '</span><b title="' + esc(name) + '">' + esc(name) + '</b></div>' +
+          (rows.length ? '<div class="bars">' + barList(rows) + '</div>'
+            : '<p class="empty" style="margin-top:7px">집계값이 없습니다.</p>') + '</div>';
+      }
+      return '<div class="cmp-dim"><h5>' + title + '<em>' + note + '</em></h5>' +
+        side('a', A, pa) + side('b', B, pb) + '</div>';
+    }
+
+    /* ── 대표 자료 ─────────────────────────────────────────── */
+    function artCol(res, cls, tag) {
+      var items = (res.d && res.d.items ? res.d.items : []).slice(0, 4);
+      var head = '<h5><em class="' + cls + '">' + tag + '</em> “' + esc(res.q) + '” 대표 자료 ' + items.length + '건</h5>';
+      if (!items.length) {
+        return '<div>' + head + '<p class="empty" style="margin-top:9px">미리보기 이미지가 있는 결과가 없습니다.</p></div>';
+      }
+      var list = items.map(function (it) {
+        var meta = [it.country, it.year, it.type].filter(Boolean).join(' · ');
+        return '<a class="cmp-it" href="' + esc(it.link || '#') + '" target="_blank" rel="noopener">' +
+          '<img loading="lazy" alt="" src="' + esc(it.img) + '">' +
+          '<span class="tx"><span class="t">' + esc(it.title) + '</span>' +
+          '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
+          '<span class="m">' + esc(it.provider) + '</span></span></a>';
+      }).join('');
+      return '<div>' + head + '<div class="cmp-list">' + list + '</div></div>';
+    }
+
+    /* ── 상태 · 판정 문장 ────────────────────────────────── */
+    function statusSide(res, cls, tag) {
+      var name = '<b style="color:var(--' + cls + ')">' + tag + '</b> “' + esc(res.q) + '” ';
+      var tail;
+      if (res.mode === 'live') tail = '<span class="badge live"><i></i>실시간</span> ' + fmt(res.d.total) + '건';
+      else if (res.mode === 'snapshot') tail = '<span class="badge snap"><i></i>스냅샷</span> ' + fmt(res.d.total) + '건';
+      else tail = '<span class="badge err"><i></i>조회 실패</span>';
+      return '<span class="cs">' + name + tail + '</span>';
+    }
+    function verdictText(A, B, sa, sb) {
+      var head = '<b class="va">' + esc(A) + '</b> ' + fmt(sa.total) + '건 · <b class="vb">' + esc(B) + '</b> ' +
+        fmt(sb.total) + '건';
+      var r = ratioOf(sa.total, sb.total);
+      var mid;
+      if (!sa.total && !sb.total) mid = '두 검색어 모두 결과가 없습니다.';
+      else if (!sa.total) mid = 'A는 결과가 없습니다.';
+      else if (!sb.total) mid = 'B는 결과가 없습니다.';
+      else if (r < 1.08) mid = '두 이름의 규모는 거의 같습니다.';
+      else mid = (sa.total > sb.total ? '<b class="va">' + esc(A) + '</b>' : '<b class="vb">' + esc(B) + '</b>') +
+        '가 ' + (r >= 100 ? Math.round(r) : r.toFixed(1)) + '배 더 많습니다.';
+      var out = head + ' — ' + mid;
+      var tops = [];
+      if (sa.topC) tops.push('A ' + esc(sa.topC.label) + ' ' + sh1(sa.topC.share) + '%');
+      if (sb.topC) tops.push('B ' + esc(sb.topC.label) + ' ' + sh1(sb.topC.share) + '%');
+      if (tops.length) out += ' 최대 소장국은 ' + tops.join(' · ') + '입니다.';
+      if (sa.peak && sb.peak) out += ' 핵심 연대는 A ' + esc(sa.peak.label) + ' · B ' + esc(sb.peak.label) + '입니다.';
+      return out;
+    }
+
+    function cmpRender(resA, resB, ms) {
+      var ok = !!(resA.d && resB.d);
+      var html = statusSide(resA, 'gold', 'A') + '<span class="cs-sep">|</span>' + statusSide(resB, 'teal', 'B');
+      if (ms) html += '<span>' + fmt(ms) + 'ms</span>';
+      if (!ok) {
+        html += '<span>두 검색어 중 하나가 조회되지 않아 비교표를 만들지 못했습니다 — 프리셋(Joseon·Corea·Korea·Seoul…)은 스냅샷으로도 비교됩니다.</span>' +
+          '<span class="live-retry" id="cmpRetry">다시 시도</span>';
+      }
+      cStatus.innerHTML = html;
+      var retry = document.getElementById('cmpRetry');
+      if (retry) retry.addEventListener('click', function () { runCompare({ force: true }); });
+      cBody.hidden = !ok;
+      cmpLast = null;
+      cDoc.disabled = true;
+      if (!ok) return;
+
+      var A = resA.q, B = resB.q;
+      var sa = statsOf(resA.d), sb = statsOf(resB.d);
+      cVerdict.innerHTML = verdictText(A, B, sa, sb);
+      cTable.innerHTML = cmpTableHtml(A, B, sa, sb);
+      cDims.innerHTML =
+        dimBlock('소장국', '상위 5개국', 'country', sa, sb, A, B) +
+        dimBlock('언어', '상위 5개 언어', 'lang', sa, sb, A, B) +
+        dimBlock('연대', '시대 구간', 'era', sa, sb, A, B) +
+        dimBlock('자료 유형', '상위 5유형', 'type', sa, sb, A, B);
+      cArt.innerHTML = artCol(resA, 'a', 'A') + artCol(resB, 'b', 'B');
+      Array.prototype.forEach.call(cArt.querySelectorAll('img'), function (im) {
+        im.addEventListener('error', function () { im.style.visibility = 'hidden'; });
+      });
+
+      cmpLast = { A: resA, B: resB, sa: sa, sb: sb, at: kstNow() };
+      cDoc.disabled = false;
+      cScope.textContent = 'A “' + A + '” ' + fmt(sa.total) + '건 · B “' + B + '” ' + fmt(sb.total) + '건';
+      cFoot.textContent = '건수는 Europeana totalResults, 비율은 facet에 표시된 상위 값의 합을 분모로 한 근사치입니다. ' +
+        '핵심 연대는 YEAR facet 상위 연도를 다섯 구간으로 묶은 값이고, 대표 자료는 media=true 결과에서 가져옵니다.' +
+        (resA.mode === 'snapshot' || resB.mode === 'snapshot'
+          ? ' 일부는 실시간 응답이 없어 실측 스냅샷(' + snapStamp() + ')으로 대신했습니다.' : '');
+    }
+
+    function runCompare(opt) {
+      opt = opt || {};
+      if (cmpBusy) return;
+      var a = (cA.value || '').trim();
+      var b = (cB.value || '').trim();
+      if (!a || !b) { (a ? cB : cA).focus(); flash('비교할 두 검색어를 모두 넣어 주세요'); return; }
+      if (a.toLowerCase() === b.toLowerCase()) { flash('서로 다른 두 검색어를 넣어 주세요'); cB.focus(); return; }
+      cmpBusy = true;
+      cRoot.classList.add('busy');
+      cGo.disabled = true;
+      cStatus.innerHTML = '<span class="badge live"><i></i>두 질의 조회 중</span><span>“' + esc(a) + '” · “' +
+        esc(b) + '” → Europeana API …</span>';
+      var t0 = performance.now();
+      Promise.all([fetchSide(a, opt.force), fetchSide(b, opt.force)]).then(function (rs) {
+        cmpRender(rs[0], rs[1], Math.round(performance.now() - t0));
+      }).catch(function () {
+        cStatus.innerHTML = '<span class="badge err"><i></i>비교 실패</span><span>잠시 후 다시 시도해 주세요.</span>';
+      }).then(function () {
+        cmpBusy = false;
+        cRoot.classList.remove('busy');
+        cGo.disabled = false;
+      });
+    }
+
+    /* ── 비교 조사 보고서 (.doc · Word 호환 A4) ───────────────── */
+    function cmpDocHtml() {
+      if (!cmpLast) return '';
+      var ra = cmpLast.A, rb = cmpLast.B, sa = cmpLast.sa, sb = cmpLast.sb;
+      var at = cmpLast.at, ymd = at.slice(0, 10);
+      var docNo = 'GAR-CMP-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+      var nameA = h(ra.q), nameB = h(rb.q);
+
+      function modeTxt(r) {
+        if (r.mode === 'live') return '실시간 API 조회';
+        if (r.mode === 'snapshot') return '내장 실측 스냅샷 (실시간 실패: ' + h(r.reason || '') + ')';
+        return '조회 실패';
+      }
+      var metaRows = [
+        ['비교어 A', '“' + nameA + '”'],
+        ['비교어 B', '“' + nameB + '”'],
+        ['조회 일시', at + ' (KST, UTC+9)'],
+        ['A 조회 결과', fmt(sa.total) + '건 (totalResults) · 대표 수록 ' + (ra.d.items || []).length + '건'],
+        ['B 조회 결과', fmt(sb.total) + '건 (totalResults) · 대표 수록 ' + (rb.d.items || []).length + '건'],
+        ['조회 상태', 'A — ' + modeTxt(ra) + ' / B — ' + modeTxt(rb)],
+        ['데이터 출처', 'Europeana Search API v2 · https://www.europeana.eu'],
+        ['문서번호', docNo],
+        ['생성 방식', '브라우저 로컬 생성 (Blob · UTF-8 BOM) — 서버·외부 전송 없음']
+      ];
+      var metaHtml = metaRows.map(function (r) {
+        return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+      }).join('');
+
+      function holderTxt(s) {
+        if (!s.topC) return '—';
+        return h(s.topC.label) + ' ' + fmt(s.topC.count) + '건 (' + sh1(s.topC.share) + '%)';
+      }
+      function langTxt(s) {
+        if (!s.topL) return '—';
+        return h(s.topL.label) + ' ' + sh1(s.topL.share) + '%';
+      }
+      function peakTxt(s) {
+        if (!s.peak) return '—';
+        return h(s.peak.label) + ' — ' + fmt(s.peak.count) + '건 (연도 확인분 ' +
+          (s.dated ? sh1(s.peak.count / s.dated) : '0.0') + '%)';
+      }
+      function typeTxt(s) {
+        if (!s.topT) return '—';
+        return h(s.topT.label) + ' ' + sh1(s.topT.share) + '%';
+      }
+      var sumRows = [
+        ['총 건수', fmt(sa.total), fmt(sb.total), ratioLabel(sa.total, sb.total)],
+        ['이미지 보유 (media=true)', fmt(sa.matched), fmt(sb.matched), ratioLabel(sa.matched, sb.matched)],
+        ['소장국 수 (facet)', cntTxt(sa), cntTxt(sb), '—'],
+        ['최대 소장국', holderTxt(sa), holderTxt(sb), '—'],
+        ['주 언어', langTxt(sa), langTxt(sb), '—'],
+        ['핵심 연대', peakTxt(sa), peakTxt(sb), '—'],
+        ['주 자료유형', typeTxt(sa), typeTxt(sb), '—']
+      ];
+      var sumHtml = sumRows.map(function (r) {
+        return '<tr><td class="k2">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="c">' + r[3] + '</td></tr>';
+      }).join('');
+
+      function pairTable(title, key) {
+        var pa = partRows(sa, key), pb = partRows(sb, key);
+        var n = Math.max(pa.length, pb.length, 1);
+        var body = '';
+        for (var i = 0; i < n; i++) {
+          var x = pa[i], y = pb[i];
+          body += '<tr><td class="c">' + (i + 1) + '</td>' +
+            '<td>' + (x ? h(x.label) : '—') + '</td><td class="n">' + (x ? fmt(x.count) : '—') +
+            '</td><td class="n">' + (x ? sh1(x.share) + '%' : '—') + '</td>' +
+            '<td>' + (y ? h(y.label) : '—') + '</td><td class="n">' + (y ? fmt(y.count) : '—') +
+            '</td><td class="n">' + (y ? sh1(y.share) + '%' : '—') + '</td></tr>';
+        }
+        return '<table class="grid pair"><thead>' +
+          '<tr><th colspan="4">A · ' + nameA + ' — ' + title + '</th><th colspan="3">B · ' + nameB + ' — ' + title + '</th></tr>' +
+          '<tr class="cols"><th class="c">순위</th><th>' + title + '</th><th class="n">건수</th><th class="n">비율</th>' +
+          '<th>' + title + '</th><th class="n">건수</th><th class="n">비율</th></tr></thead><tbody>' + body + '</tbody></table>';
+      }
+
+      function entries(res, tag) {
+        var items = res.d.items || [];
+        if (!items.length) return '<p class="note">수록할 항목이 없습니다.</p>';
+        return items.map(function (it, i) {
+          var line2 = [it.provider, it.type, it.country, it.year].filter(Boolean).map(h).join(' · ');
+          var third = '';
+          if (it.rights || it.guid) {
+            third = '<br><span class="meta2">' + (it.rights ? '권리: ' + h(it.rights) : '') +
+              (it.rights && it.guid ? ' · ' : '') + (it.guid ? 'Europeana ID: ' + h(it.guid) : '') + '</span>';
+          }
+          return '<p class="ent"><span class="tt">' + tag + '-' + (i + 1) + '. ' + h(it.title) + '</span><br>' +
+            '<span class="meta2">' + (line2 || '서지 정보 없음') + '</span>' +
+            (it.link ? '<br><span class="url">' + h(it.link) + '</span>' : '') + third + '</p>';
+        }).join('');
+      }
+
+      var verdict = verdictText(ra.q, rb.q, sa, sb)
+        .replace(/<b class="v[ab]">/g, '<b>').replace(/<\/b>/g, '</b>');
+
+      return '\ufeff<!DOCTYPE html>\n' +
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+        'xmlns="http://www.w3.org/TR/REC-html40" lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+        '<meta name="ProgId" content="Word.Document">\n' +
+        '<meta name="Generator" content="Global Archive Research Monitor">\n' +
+        '<title>해외 아카이브 비교 조사 보고서 — ' + nameA + ' vs ' + nameB + ' (' + ymd + ')</title>\n' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
+        '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
+        '<style>\n' +
+        '@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 56.7pt 56.7pt 56.7pt;mso-page-orientation:portrait;' +
+        'mso-header-margin:28.3pt;mso-footer-margin:28.3pt}\n' +
+        'div.WordSection1{page:WordSection1}\n' +
+        'body{font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;font-size:10.5pt;color:#111;line-height:1.6}\n' +
+        'h1{font-size:20pt;text-align:center;letter-spacing:2pt;margin:0 0 4pt;font-weight:700}\n' +
+        '.sub{text-align:center;font-size:9pt;color:#666;letter-spacing:.04em;margin:0 0 14pt}\n' +
+        '.rule{border:0;border-top:1.5pt solid #111;margin:0 0 12pt}\n' +
+        'h2{font-size:12pt;margin:18pt 0 7pt;padding-bottom:3pt;border-bottom:0.75pt solid #999}\n' +
+        'h3{font-size:10.5pt;margin:13pt 0 6pt;padding:2pt 0 2pt 7pt;border-left:3pt solid #b98b3a}\n' +
+        'h3.b{border-left-color:#2f8f80}\n' +
+        'table{border-collapse:collapse;width:100%}\n' +
+        'table.meta td{border:0.5pt solid #bbb;padding:3.5pt 6pt;font-size:9.5pt;vertical-align:top}\n' +
+        'table.meta td.k{width:24%;background:#f2f0ea;font-weight:700;color:#333}\n' +
+        'table.grid th{border:0.5pt solid #999;background:#efebe1;padding:3.5pt 5pt;font-size:9pt;font-weight:700}\n' +
+        'table.grid td{border:0.5pt solid #bbb;padding:3pt 5pt;font-size:9pt;vertical-align:top}\n' +
+        'table.grid td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n' +
+        'table.grid td.c{text-align:center;white-space:nowrap}\n' +
+        'table.sum td.k2{width:30%;background:#f7f5f0;font-weight:700;color:#333}\n' +
+        'table.sum th.va{background:#f6edd9}\n' +
+        'table.pair{margin:0 0 8pt;page-break-inside:avoid}\n' +
+        'table.pair th,table.pair td{font-size:8pt;padding:2.6pt 4pt}\n' +
+        'table.pair tr.cols th{background:#f8f6f0;font-size:7.5pt;color:#444;font-weight:700}\n' +
+        '.ent{margin:0 0 9pt;font-size:9.5pt;line-height:1.55;page-break-inside:avoid}\n' +
+        '.ent .tt{font-weight:700;font-size:10pt}\n' +
+        '.ent .meta2{color:#444;font-size:9pt}\n' +
+        '.ent .url{font-size:8.5pt;color:#1a4f8a;word-break:break-all}\n' +
+        '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
+        '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n' +
+        '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
+        '<h1>해외 아카이브 비교 조사 보고서</h1>\n' +
+        '<p class="sub">GLOBAL ARCHIVE COMPARATIVE RESEARCH REPORT · Europeana Search API v2</p>\n' +
+        '<hr class="rule">\n' +
+        '<h2>1. 조사 개요</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
+        '<h2>2. 비교 요약</h2>\n' +
+        '<p class="note">' + verdict + '</p>\n' +
+        '<table class="grid sum"><thead><tr><th>지표</th><th class="va">A · ' + nameA + '</th><th>B · ' + nameB +
+        '</th><th class="c">배수</th></tr></thead><tbody>' + sumHtml + '</tbody></table>\n' +
+        '<p class="note" style="margin-top:5pt">비율의 분모는 각 facet에 표시된 상위 값의 합계입니다 — 검색 결과 전체 대비가 아닌 근사치입니다.</p>\n' +
+        '<h2>3. 항목별 비교 — 소장국 · 언어 · 연대 · 유형</h2>\n' +
+        pairTable('소장국', 'country') + pairTable('언어', 'lang') + pairTable('연대', 'era') + pairTable('자료 유형', 'type') +
+        '<h2>4. 대표 자료</h2>\n' +
+        '<h3>A · “' + nameA + '” 대표 ' + (ra.d.items || []).length + '건</h3>\n' + entries(ra, 'A') + '\n' +
+        '<h3 class="b">B · “' + nameB + '” 대표 ' + (rb.d.items || []).length + '건</h3>\n' + entries(rb, 'B') + '\n' +
+        '<h2>5. 조사 방법 및 이용 안내</h2>\n' +
+        '<p class="note">① 두 검색어는 각각 별도 질의로 Europeana Search API v2에 조회했고, 건수는 API가 집계한 totalResults입니다.</p>\n' +
+        '<p class="note">② 소장국·언어·유형·연대 비교는 각 질의의 facet(COUNTRY·LANGUAGE·TYPE·YEAR) 상위 값이며, 비율은 화면에 표시된 값의 합을 분모로 한 근사치입니다.</p>\n' +
+        '<p class="note">③ 연대는 YEAR facet 상위 50개 연도를 다섯 구간(~1799 / 1800–1899 / 1900–1949 / 1950–1999 / 2000~)으로 묶은 값이므로 전체 시대 구성비가 아닙니다.</p>\n' +
+        '<p class="note">④ 대표 자료는 media=true(미리보기 이미지 보유) 결과에서 가져왔으며, 검색 결과 전체가 아닙니다. 전체 목록은 대시보드의 CSV·RIS·BibTeX 내보내기를 쓰십시오.</p>\n' +
+        '<p class="note">⑤ 원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 반드시 확인하십시오.</p>\n' +
+        '<p class="note">⑥ 조회 일시는 한국 표준시(KST, UTC+9) 기준입니다. 같은 질의라도 Europeana 색인이 갱신되면 건수가 달라질 수 있습니다.</p>\n' +
+        '<p class="note">⑦ 본 보고서는 브라우저에서 로컬로 생성되었고, 어떤 데이터도 외부로 전송되지 않았습니다.</p>\n' +
+        '<p class="foot">Global Archive Research Monitor · changgi.github.io/global-archive-research-monitor · ' +
+        docNo + ' · — 끝 —</p>\n</div>\n</body>\n</html>';
+    }
+
+    /* ── 이벤트 ───────────────────────────────────────────── */
+    cFormEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      runCompare({ force: true });
+    });
+    cSwap.addEventListener('click', function () {
+      var a = cA.value;
+      cA.value = cB.value;
+      cB.value = a;
+      runCompare({ force: true });
+    });
+    cDoc.addEventListener('click', function () {
+      if (!cmpLast) { flash('내보낼 비교 결과가 없습니다'); return; }
+      var name = 'europeana-compare-' + fileSlug(cmpLast.A.q) + '-vs-' + fileSlug(cmpLast.B.q) + '-' + stamp() + '.doc';
+      download(name, cmpDocHtml(), 'application/msword;charset=utf-8', '비교 조사 보고서');
+    });
+
+    (function buildQuick() {
+      PAIRS.forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.innerHTML = esc(p[0]) + ' <span style="color:#3f4652">×</span> ' + esc(p[1]);
+        b.addEventListener('click', function () {
+          cA.value = p[0];
+          cB.value = p[1];
+          Array.prototype.forEach.call(cQuick.querySelectorAll('.chip'), function (c) { c.classList.remove('on'); });
+          b.classList.add('on');
+          runCompare({});
+        });
+        cQuick.appendChild(b);
+      });
+    })();
+
+    /* 처음 한 번: 카드가 화면에 들어오면 Joseon × Corea 자동 비교 */
+    var cSeen = false;
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !cSeen) {
+            cSeen = true;
+            cio.disconnect();
+            runCompare({});
+          }
+        });
+      }, { rootMargin: '200px' });
+      cio.observe(cRoot);
+    } else {
+      runCompare({});
+    }
+  }
 
   /* ── 시작: 스냅샷 즉시 렌더 → 보이면 실시간 갱신 ─────────── */
   buildKpis();
