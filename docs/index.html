@@ -266,6 +266,29 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
   overflow:hidden;text-overflow:ellipsis}
 .live-foot{margin-top:14px}
 .live-retry{color:var(--gold);border-bottom:1px solid rgba(224,181,103,.4);cursor:pointer}
+/* ── 자료유형 필터 + 내보내기 ─────────────────────────────── */
+.live-type{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.live-type .lv-label{margin:0;flex:0 0 auto}
+.live-type .chips{margin:0}
+.live-type .chip small{font-variant-numeric:tabular-nums}
+.live-export{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line2)}
+.le-lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--sub2);
+  text-transform:uppercase;font-weight:800;min-width:0}
+.le-lab em{font-style:normal;letter-spacing:0;text-transform:none;color:var(--gold);
+  font-family:inherit;font-size:11.5px;margin-left:6px}
+.le-btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.exp-btn{display:inline-flex;align-items:center;justify-content:center;background:transparent;
+  border:1px solid var(--line);color:var(--sub);font-family:inherit;font-size:12px;font-weight:800;
+  padding:7px 12px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;white-space:nowrap}
+.exp-btn small{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--sub2);margin-left:6px}
+.exp-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:rgba(224,181,103,.07)}
+.exp-btn:hover:not(:disabled) small{color:var(--gold2)}
+.exp-btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){
+  .le-btns{margin-left:0;width:100%}
+  .exp-btn{flex:1 1 0;min-width:0;padding:8px 10px}
+}
 
 /* footer */
 footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
@@ -328,7 +351,8 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
       <h2>실시간 키워드 검색 — <span class="g">지금 Europeana에 물어보기</span></h2>
       <p>키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
         건수·소장국·시대·유형과 대표 유물이 몇 초 만에 갱신되고, API가 응답하지 않으면
-        같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다.</p>
+        같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다. 자료유형 칩으로 TEXT·IMAGE·VIDEO·SOUND만
+        골라 볼 수 있고, 보고 있는 결과는 <b>CSV(UTF-8 BOM)</b>나 <b>BibTeX</b>로 바로 내려받습니다.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -342,8 +366,13 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
           <button type="submit" id="liveGo">검색</button>
         </div>
         <div class="chips" id="livePresets" role="group" aria-label="프리셋 키워드"></div>
+        <div class="live-type">
+          <span class="lv-label" id="liveTypeLab">자료유형</span>
+          <div class="chips" id="liveTypes" role="group" aria-labelledby="liveTypeLab"></div>
+        </div>
         <p class="lv-hint" id="liveHint">프리셋을 누르거나 직접 입력하고 Enter. 결과는 위키·박물관이 아니라
-          <b>Europeana에 실제로 색인된 메타데이터</b> 그대로입니다.</p>
+          <b>Europeana에 실제로 색인된 메타데이터</b> 그대로입니다.
+          유형 칩은 같은 칩을 다시 누르면 해제되고, 선택한 유형은 API 질의(<code>qf=TYPE</code>)에 그대로 붙습니다.</p>
       </form>
 
       <div class="live-status-row">
@@ -373,6 +402,13 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
         <a id="liveSearchLink" href="https://www.europeana.eu/en/search" target="_blank" rel="noopener">Europeana에서 더 보기 ↗</a>
       </div>
       <div class="art" id="liveArt"></div>
+      <div class="live-export" id="liveExport">
+        <span class="le-lab">내보내기 <em id="liveExportScope">—</em></span>
+        <div class="le-btns">
+          <button type="button" class="exp-btn" id="liveCsv" disabled>CSV<small>UTF-8 BOM</small></button>
+          <button type="button" class="exp-btn" id="liveBib" disabled>BibTeX<small>.bib</small></button>
+        </div>
+      </div>
       <p class="note live-foot" id="liveFoot"></p>
     </div>
   </div>
@@ -1037,7 +1073,8 @@ python scripts/europeana_collect.py \
     form: $('liveForm'), input: $('liveQ'), go: $('liveGo'), chips: $('livePresets'),
     status: $('liveStatus'), kpis: $('liveKpis'), country: $('liveCountry'), type: $('liveType'),
     era: $('liveEra'), art: $('liveArt'), artCount: $('liveArtCount'), more: $('liveSearchLink'),
-    foot: $('liveFoot'), keyIn: $('liveKey'), keySave: $('liveKeySave'), keyState: $('liveKeyState')
+    foot: $('liveFoot'), keyIn: $('liveKey'), keySave: $('liveKeySave'), keyState: $('liveKeyState'),
+    types: $('liveTypes'), csv: $('liveCsv'), bib: $('liveBib'), expScope: $('liveExportScope')
   };
 
   var fmt = function (n) { return (Number(n) || 0).toLocaleString('ko-KR'); };
@@ -1099,6 +1136,7 @@ python scripts/europeana_collect.py \
     var p = new URLSearchParams();
     p.set('wskey', getKey());
     p.set('query', q);
+    if (state.type) p.append('qf', 'TYPE:"' + state.type + '"');
     if (kind === 'facets') {
       p.set('rows', '0');
       p.set('profile', 'facets');
@@ -1129,7 +1167,9 @@ python scripts/europeana_collect.py \
         type: x.type || '',
         provider: one(x.dataProvider) || one(x.provider) || '',
         img: img,
-        link: one(x.edmIsShownAt) || x.guid || ''
+        link: one(x.edmIsShownAt) || x.guid || '',
+        guid: x.guid || '',
+        rights: one(x.rights) || ''
       };
     }).filter(Boolean);
     return {
@@ -1156,6 +1196,25 @@ python scripts/europeana_collect.py \
       }
     });
     return out.filter(function (x) { return x.count > 0; });
+  }
+
+  /* ── 자료유형 필터 ─────────────────────────────────────────── */
+  var TYPE_ORDER = ['TEXT', 'IMAGE', 'VIDEO', 'SOUND'];
+
+  /* 스냅샷 폴백에는 유형별 소장국·시대 집계가 없어, 유형 건수(전체 분포)와
+     대표 카드만 걸러 낸다. 실시간 모드에서는 qf=TYPE으로 API가 직접 걸러 준다. */
+  function typeFilter(d, type) {
+    var T = String(type || '').toUpperCase();
+    var row = null;
+    (d.type || []).forEach(function (t) { if (String(t.label).toUpperCase() === T) row = t; });
+    var items = (d.items || []).filter(function (it) { return String(it.type || '').toUpperCase() === T; });
+    return {
+      id: d.id, label: d.label, query: d.query,
+      total: row ? row.count : items.length,
+      matched: items.length,
+      country: d.country || [], type: d.type || [], year: [], items: items,
+      snapshotFiltered: true
+    };
   }
 
   /* ── 렌더 ─────────────────────────────────────────────────── */
@@ -1233,7 +1292,8 @@ python scripts/europeana_collect.py \
     });
   }
 
-  var state = { q: 'Korea' };
+  var state = { q: 'Korea', type: '' };
+  var typeDist = [];
 
   function render(d, meta) {
     state.q = d.query || d.label;
@@ -1241,28 +1301,46 @@ python scripts/europeana_collect.py \
     els.more.href = 'https://www.europeana.eu/en/search?query=' + encodeURIComponent(state.q) + '&view=grid';
     els.more.textContent = 'Europeana에서 “' + state.q + '” 더 보기 ↗';
 
-    var top = d.country[0] || { label: '—', count: 0 };
-    var imageCount = 0;
-    d.type.forEach(function (t) { if (t.label === 'IMAGE') imageCount = t.count; });
-    setKpi(0, 'Matches', d.total, '', '일치하는 레코드 (totalResults)');
-    setKpi(1, 'With media', d.matched, '', '이미지·음원 보유 (media=true)');
-    setKpi(2, 'Countries', d.country.length, '개국', 'COUNTRY facet 상위값');
-    setKpi(3, 'Top holder', top.label, '', fmt(top.count) + '건 · 전체의 ' + p1(pct(top.count, d.total)) + '%', true);
-    setKpi(4, 'Images', p1(pct(imageCount, d.total)), '%', 'IMAGE 유형 비중');
+    var filteredSnap = meta.mode !== 'live' && !!state.type;
+    var view = filteredSnap ? typeFilter(d, state.type) : d;
 
-    bars(els.country, d.country, 'c');
-    bars(els.type, d.type.map(function (t) { return { label: t.label, count: t.count }; }), 't');
-    var era = eraBuckets(d.year);
+    if (!state.type && d.type && d.type.length) typeDist = d.type;
+    buildTypeChips();
+
+    var top = view.country[0] || { label: '—', count: 0 };
+    var imageCount = 0;
+    view.type.forEach(function (t) { if (String(t.label).toUpperCase() === 'IMAGE') imageCount = t.count; });
+    var total = Number(view.total) || 0;
+    var pctBase = filteredSnap ? (Number(d.total) || 0) : total;
+    var imageShare = filteredSnap ? (state.type === 'IMAGE' ? 100 : 0) : p1(pct(imageCount, total));
+    var typeNote = state.type ? state.type + ' 필터 · ' : '';
+    setKpi(0, 'Matches', total, '', typeNote + (filteredSnap ? '스냅샷 유형 집계' : '일치하는 레코드 (totalResults)'));
+    setKpi(1, 'With media', view.matched, '', filteredSnap ? '스냅샷 대표 카드 중 이 유형' : '이미지·음원 보유 (media=true)');
+    setKpi(2, 'Countries', view.country.length, '개국', filteredSnap ? '필터 미적용 스냅샷 기준' : 'COUNTRY facet 상위값');
+    setKpi(3, 'Top holder', top.label, '', fmt(top.count) + '건 · 전체의 ' + p1(pct(top.count, pctBase)) + '%' +
+      (filteredSnap ? ' (필터 미적용)' : ''), true);
+    setKpi(4, 'Images', imageShare, '%', 'IMAGE 유형 비중');
+
+    if (filteredSnap) {
+      els.country.innerHTML = '<p class="empty">스냅샷에는 유형별 소장국 집계가 없습니다. “전체”로 돌리거나 실시간 조회에서 확인하세요.</p>';
+    } else {
+      bars(els.country, view.country, 'c');
+    }
+    bars(els.type, view.type.map(function (t) { return { label: t.label, count: t.count }; }), 't');
+    var era = eraBuckets(view.year);
     bars(els.era, era, 'e');
     var eraNote = document.getElementById('liveEraNote');
     if (eraNote) {
-      eraNote.textContent = d.year.length
-        ? 'YEAR facet 상위 ' + d.year.length + '개 연도만 반영합니다 — 전체 시대 구성비가 아닙니다.'
-        : '연도 메타데이터가 있는 레코드가 없어 시대 분포를 그릴 수 없습니다.';
+      eraNote.textContent = filteredSnap
+        ? '유형 필터를 켠 스냅샷에서는 시대 분포를 그리지 않습니다.'
+        : (view.year.length
+          ? 'YEAR facet 상위 ' + view.year.length + '개 연도만 반영합니다 — 전체 시대 구성비가 아닙니다.'
+          : '연도 메타데이터가 있는 레코드가 없어 시대 분포를 그릴 수 없습니다.');
     }
 
-    cards(d.items);
-    els.artCount.textContent = d.items.length + '건 · ' + (state.q ? '질의 “' + state.q + '”' : '');
+    cards(view.items);
+    els.artCount.textContent = view.items.length + '건 · ' + (state.q ? '질의 “' + state.q + '”' : '');
+    setExportScope(view, meta.mode);
 
     /* 상태 배 */
     var badge = '', extra = '';
@@ -1299,6 +1377,107 @@ python scripts/europeana_collect.py \
     }
   }
 
+  /* ── 내보내기: UTF-8 BOM CSV · BibTeX ─────────────────────── */
+  var last = null;
+  var BIB_ESC = { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '&': '\\&', '%': '\\%',
+                     '$': '\\$', '#': '\\#', '_': '\\_', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
+
+  function isoTimestamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function stamp() { return isoTimestamp().slice(0, 10).replace(/-/g, ''); }
+  function fileSlug(s) {
+    var out = String(s || 'query').trim().toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '');
+    return out.slice(0, 40) || 'query';
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvText() {
+    var head = ['title', 'year', 'country', 'type', 'provider', 'link', 'europeana_item', 'rights', 'query', 'retrieved'];
+    var at = isoTimestamp();
+    var rows = (last ? last.d.items : []).map(function (it) {
+      return [it.title, it.year, it.country, it.type, it.provider, it.link, it.guid, it.rights, last.q, at];
+    });
+    return '\ufeff' + [head].concat(rows).map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function bibEscape(s) {
+    return String(s == null ? '' : s).replace(/[\\{}&%$#_~^]/g, function (c) { return BIB_ESC[c]; });
+  }
+  function bibKey(it, i) {
+    var m = String(it.guid || it.link || '').match(/\/item\/([^?#]+)/);
+    var base = m ? m[1] : 'r' + (i + 1);
+    return ('europeana-' + base).replace(/[^A-Za-z0-9:_-]+/g, '-').replace(/-{2,}/g, '-').replace(/-+$/, '').slice(0, 64);
+  }
+  function bibText() {
+    if (!last) return '';
+    var lines = ['% Europeana 검색 내보내기 — Global Archive Monitor',
+      '% 질의: ' + (last.q || '') + (last.type ? ' · 자료유형: ' + last.type : ' · 자료유형: 전체'),
+      '% 건수: ' + last.d.items.length + '건 (화면 대표 카드) · 내보낸 시각: ' + isoTimestamp(),
+      '% 출처: Europeana Search API v2 — https://www.europeana.eu'];
+    var used = {};
+    last.d.items.forEach(function (it, i) {
+      var key = bibKey(it, i);
+      var n = 2;
+      while (used[key]) { key = bibKey(it, i) + '-' + (n++); }
+      used[key] = true;
+      var f = ['  title = {' + bibEscape(it.title) + '}'];
+      if (it.provider) f.push('  author = {{' + bibEscape(it.provider) + '}}');
+      if (it.year) f.push('  year = {' + bibEscape(it.year) + '}');
+      if (it.link) f.push('  howpublished = {\\url{' + String(it.link).replace(/[{}]/g, '') + '}}');
+      var note = ['Europeana', it.type, it.country].filter(Boolean).join(' · ');
+      f.push('  note = {' + bibEscape(note + (it.rights ? ' · 권리: ' + it.rights : '')) + '}');
+      lines.push('@misc{' + key + ',\n' + f.join(',\n') + '\n}');
+    });
+    return lines.join('\n\n') + '\n';
+  }
+  function flash(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash.timer);
+    flash.timer = setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+  function download(name, text, mime, label) {
+    try {
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 1500);
+      flash((label || name) + ' 내려받기 시작');
+    } catch (e) {
+      flash('내보내기에 실패했습니다 — 다운로드를 막은 브라우저인지 확인하세요');
+    }
+  }
+  function exportName(ext) {
+    return 'europeana-' + fileSlug(last ? last.q : '') +
+      (last && last.type ? '-' + last.type.toLowerCase() : '') + '-' + stamp() + '.' + ext;
+  }
+  function setExportScope(view, mode) {
+    var n = (view && view.items) ? view.items.length : 0;
+    last = { q: state.q, type: state.type, d: view, mode: mode };
+    if (els.expScope) {
+      els.expScope.textContent = n
+        ? '대표 ' + n + '건 · ' + (state.type || '전체 유형') + (state.q ? ' · “' + state.q + '”' : '')
+        : '내보낼 결과 없음';
+    }
+    if (els.csv) els.csv.disabled = n === 0;
+    if (els.bib) els.bib.disabled = n === 0;
+  }
+
   /* ── 실시간 조회 ─────────────────────────────────────────── */
   var cache = {};
   var busy = false;
@@ -1316,7 +1495,8 @@ python scripts/europeana_collect.py \
     q = String(q || '').trim();
     if (!q) return;
     if (busy) return;
-    var hit = cache[q.toLowerCase()];
+    var ck = q.toLowerCase() + '|' + (state.type || '*');
+    var hit = cache[ck];
     if (hit && !opt.force && Date.now() - hit.t < FIVE_MIN) {
       render(hit.d, { mode: 'live', ms: 0, cached: true });
       return;
@@ -1330,7 +1510,7 @@ python scripts/europeana_collect.py \
 
     Promise.all([req(url('facets', q), 12000), req(url('items', q), 12000)]).then(function (r) {
       var d = fromApi(r[0], r[1], q);
-      cache[q.toLowerCase()] = { t: Date.now(), d: d };
+      cache[ck] = { t: Date.now(), d: d };
       render(d, { mode: 'live', ms: Math.round(performance.now() - t0) });
     }).catch(function (err) {
       var snap = snapshot(q);
@@ -1355,6 +1535,7 @@ python scripts/europeana_collect.py \
       busy = false;
       root.classList.remove('busy');
       els.go.disabled = false;
+      buildTypeChips();
     });
   }
 
@@ -1376,6 +1557,32 @@ python scripts/europeana_collect.py \
     });
   }
 
+  /* ── 자료유형 칩 ─────────────────────────────────────────── */
+  function buildTypeChips() {
+    var counts = {};
+    (typeDist || []).forEach(function (r) { counts[String(r.label).toUpperCase()] = r.count; });
+    var types = TYPE_ORDER.slice();
+    Object.keys(counts).forEach(function (t) { if (types.indexOf(t) < 0) types.push(t); });
+    var html = '<button type="button" class="chip' + (state.type ? '' : ' on') + '" data-type=""' +
+      ' aria-pressed="' + (state.type ? 'false' : 'true') + '">전체</button>';
+    types.forEach(function (t) {
+      var c = counts[t];
+      html += '<button type="button" class="chip' + (state.type === t ? ' on' : '') + '" data-type="' + esc(t) + '"' +
+        ' aria-pressed="' + (state.type === t ? 'true' : 'false') + '">' + esc(t) +
+        (c == null ? '' : '<small>' + short(c) + '</small>') + '</button>';
+    });
+    els.types.innerHTML = html;
+    Array.prototype.forEach.call(els.types.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () {
+        if (busy) return;
+        var t = b.getAttribute('data-type') || '';
+        state.type = (t === state.type) ? '' : t;
+        buildTypeChips();
+        live(state.q, { force: true });
+      });
+    });
+  }
+
   els.form.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = (els.input.value || '').trim();
@@ -1392,6 +1599,15 @@ python scripts/europeana_collect.py \
     cache = {};
     refreshKeyState();
     live(state.q, { force: true });
+  });
+
+  els.bib.addEventListener('click', function () {
+    if (!last || !last.d.items.length) { flash('내보낼 결과가 없습니다'); return; }
+    download(exportName('bib'), bibText(), 'application/x-bibtex;charset=utf-8', 'BibTeX');
+  });
+  els.csv.addEventListener('click', function () {
+    if (!last || !last.d.items.length) { flash('내보낼 결과가 없습니다'); return; }
+    download(exportName('csv'), csvText(), 'text/csv;charset=utf-8', 'CSV');
   });
 
   /* ── 시작: 스냅샷 즉시 렌더 → 보이면 실시간 갱신 ─────────── */
