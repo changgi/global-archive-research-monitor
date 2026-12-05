@@ -17,6 +17,8 @@ python scripts/europeana_report.py docs/data/europeana.json
 
 - **실시간 키워드 검색**: 대시보드 첫 섹션에서 키워드(Korea·Joseon·printing …)를 넣으면 브라우저가
   Europeana Search API를 직접 호출해 건수·소장국·시대·유형과 대표 유물을 즉시 보여 줍니다.
+  결과 상단의 분포 요약 바(국가·언어·연대·유형)로 지형을 한눈에 보고, 화면 결과를 CSV·BibTeX·RIS와
+  해외 아카이브 조사 보고서(.doc, Word 호환 A4)로 내려받습니다.
   API가 막히면 프리셋 8종의 실측 스냅샷으로 자동 폴백합니다(`scripts/europeana_live_presets.py`).
 - 전체 설명·데이터 사전·한계: [`docs/europeana-monitor.md`](docs/europeana-monitor.md)
 - 최신 보고서: [`docs/data/europeana-report-2026-12-05.md`](docs/data/europeana-report-2026-12-05.md)

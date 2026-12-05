@@ -79,11 +79,18 @@ python -m http.server 8000 --directory docs   # → http://localhost:8000
 
 | 단계 | 요청 | 쓰는 값 |
 |---|---|---|
-| 1 | `query=<키워드>&rows=0&profile=facets&facet=COUNTRY&facet=TYPE&facet=YEAR` | `totalResults`, 세 facet |
+| 1 | `query=<키워드>&rows=0&profile=facets&facet=COUNTRY&facet=LANGUAGE&facet=TYPE&facet=YEAR` | `totalResults`, 네 facet |
 | 2 | `query=<키워드>&rows=9&profile=standard&media=true` | 대표 유물 9건(제목·연도·소장국·썸네일·원문 링크) |
+
+- 결과 상단의 **분포 요약 바**가 국가·언어·연대·유형 네 축을 상위 5개 + 기타의 누적 막대로 보여 줍니다.
+  비율의 분모는 화면에 들어온 facet 상위값의 합이라, 전체 대비가 아니라 **보이는 범위 안의 구성비**입니다.
+- 같은 결과를 **CSV(UTF-8 BOM)**·**BibTeX**·**RIS**로 내려받고, **해외 아카이브 조사 보고서(.doc)**를
+  Word 호환 A4 공문서(개요·분포 요약표·항목별 서지·이용 안내)로 생성합니다. 모두 브라우저 로컬 Blob이라
+  서버로 아무것도 보내지 않습니다.
 
 - 시대 분포는 `YEAR` facet 상위 50개 연도를 5구간(~1799 / 1800–1899 / 1900–1949 / 1950–1999 / 2000~)으로 묶어 그립니다.
   상위 50개 연도만 반영되므로 **전체의 시대 구성비가 아니라 대표 연도의 분포**로 읽어야 합니다.
+- 언어는 `LANGUAGE` facet의 ISO 639 코드를 한글 이름으로 풀어 표기합니다(모르는 코드는 코드 그대로).
 - API가 429(한도)·오프라인·차단으로 응답하지 않으면 같은 질의의 **실측 스냅샷**으로 자동 폴백합니다.
   스냅샷은 프리셋 8종(Korea·Joseon·Seoul·printing·map·manuscript·photograph·newspaper)이며,
   `python scripts/europeana_live_presets.py`(요청 16회, 약 20초)로 다시 만들 수 있습니다.

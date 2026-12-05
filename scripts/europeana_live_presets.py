@@ -41,7 +41,7 @@ PRESETS = [
     ("newspaper", "newspaper", "newspaper", "신문"),
 ]
 
-FACETS = ["COUNTRY", "TYPE", "YEAR"]
+FACETS = ["COUNTRY", "LANGUAGE", "TYPE", "YEAR"]
 ITEM_FIELDS = [
     "title", "year", "country", "type", "dataProvider", "provider",
     "edmPreview", "edmIsShownAt", "guid", "rights", "previewNoDistribute",
@@ -161,6 +161,7 @@ def main() -> int:
             "total": facets_raw.get("totalResults", 0),
             "matched": items_raw.get("totalResults", 0),
             "country": (fm.get("COUNTRY") or [])[:10],
+            "language": (fm.get("LANGUAGE") or [])[:10],
             "type": (fm.get("TYPE") or [])[:6],
             "year": (fm.get("YEAR") or [])[:50],
             "items": pick_items(items_raw, args.rows),
@@ -175,7 +176,7 @@ def main() -> int:
             "keyKind": "custom" if os.environ.get("EUROPEANA_KEY") else "demo",
             "requests": requests,
             "note": "프리셋 키워드의 실측 스냅샷입니다. 연도 분포는 YEAR facet 상위 50개 연도 기준이며, "
-                    "유물 카드는 media=true(이미지 보유) 결과에서 가져옵니다.",
+                    "유물 카드는 media=true(이미지 보유) 결과에서 가져옵니다. 국가·언어 facet은 상위 10개까지 담습니다.",
         },
         "presets": presets,
     }

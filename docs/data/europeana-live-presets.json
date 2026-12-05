@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generatedAt": "2026-12-05T07:49:59+09:00",
+  "generatedAt": "2026-12-05T14:11:14+09:00",
   "source": "Europeana Search API v2",
   "endpoint": "https://api.europeana.eu/record/v2/search.json",
   "keyKind": "demo",
   "requests": 16,
-  "note": "프리셋 키워드의 실측 스냅샷입니다. 연도 분포는 YEAR facet 상위 50개 연도 기준이며, 유물 카드는 media=true(이미지 보유) 결과에서 가져옵니다."
+  "note": "프리셋 키워드의 실측 스냅샷입니다. 연도 분포는 YEAR facet 상위 50개 연도 기준이며, 유물 카드는 media=true(이미지 보유) 결과에서 가져옵니다. 국가·언어 facet은 상위 10개까지 담습니다."
  },
  "presets": {
   "korea": {
@@ -55,6 +55,48 @@
     {
      "label": "Spain",
      "count": 272
+    }
+   ],
+   "language": [
+    {
+     "label": "en",
+     "count": 34854
+    },
+    {
+     "label": "de",
+     "count": 4650
+    },
+    {
+     "label": "mul",
+     "count": 3758
+    },
+    {
+     "label": "sv",
+     "count": 865
+    },
+    {
+     "label": "nl",
+     "count": 801
+    },
+    {
+     "label": "fr",
+     "count": 722
+    },
+    {
+     "label": "hu",
+     "count": 356
+    },
+    {
+     "label": "ca",
+     "count": 199
+    },
+    {
+     "label": "it",
+     "count": 197
+    },
+    {
+     "label": "pl",
+     "count": 169
     }
    ],
    "type": [
@@ -424,6 +466,32 @@
      "count": 1
     }
    ],
+   "language": [
+    {
+     "label": "mul",
+     "count": 513
+    },
+    {
+     "label": "de",
+     "count": 229
+    },
+    {
+     "label": "ca",
+     "count": 65
+    },
+    {
+     "label": "sv",
+     "count": 29
+    },
+    {
+     "label": "fr",
+     "count": 9
+    },
+    {
+     "label": "fi",
+     "count": 1
+    }
+   ],
    "type": [
     {
      "label": "IMAGE",
@@ -709,6 +777,48 @@
     {
      "label": "Spain",
      "count": 21
+    }
+   ],
+   "language": [
+    {
+     "label": "mul",
+     "count": 644
+    },
+    {
+     "label": "de",
+     "count": 215
+    },
+    {
+     "label": "en",
+     "count": 92
+    },
+    {
+     "label": "it",
+     "count": 56
+    },
+    {
+     "label": "sv",
+     "count": 51
+    },
+    {
+     "label": "nl",
+     "count": 48
+    },
+    {
+     "label": "fr",
+     "count": 41
+    },
+    {
+     "label": "cs",
+     "count": 19
+    },
+    {
+     "label": "ca",
+     "count": 16
+    },
+    {
+     "label": "pl",
+     "count": 11
     }
    ],
    "type": [
@@ -1086,6 +1196,48 @@
      "count": 5520
     }
    ],
+   "language": [
+    {
+     "label": "de",
+     "count": 230962
+    },
+    {
+     "label": "es",
+     "count": 219770
+    },
+    {
+     "label": "pl",
+     "count": 199186
+    },
+    {
+     "label": "it",
+     "count": 40088
+    },
+    {
+     "label": "mul",
+     "count": 30043
+    },
+    {
+     "label": "fr",
+     "count": 21930
+    },
+    {
+     "label": "ro",
+     "count": 15753
+    },
+    {
+     "label": "en",
+     "count": 7596
+    },
+    {
+     "label": "cs",
+     "count": 7171
+    },
+    {
+     "label": "hu",
+     "count": 3048
+    }
+   ],
    "type": [
     {
      "label": "TEXT",
@@ -1459,6 +1611,48 @@
     {
      "label": "Italy",
      "count": 5158
+    }
+   ],
+   "language": [
+    {
+     "label": "mul",
+     "count": 133407
+    },
+    {
+     "label": "hu",
+     "count": 130840
+    },
+    {
+     "label": "de",
+     "count": 102422
+    },
+    {
+     "label": "fr",
+     "count": 82896
+    },
+    {
+     "label": "cs",
+     "count": 61696
+    },
+    {
+     "label": "sv",
+     "count": 44350
+    },
+    {
+     "label": "en",
+     "count": 40174
+    },
+    {
+     "label": "pl",
+     "count": 15839
+    },
+    {
+     "label": "nl",
+     "count": 5333
+    },
+    {
+     "label": "es",
+     "count": 4989
     }
    ],
    "type": [
@@ -1836,6 +2030,48 @@
      "count": 13387
     }
    ],
+   "language": [
+    {
+     "label": "fr",
+     "count": 147752
+    },
+    {
+     "label": "mul",
+     "count": 89142
+    },
+    {
+     "label": "es",
+     "count": 79201
+    },
+    {
+     "label": "it",
+     "count": 69934
+    },
+    {
+     "label": "lt",
+     "count": 63378
+    },
+    {
+     "label": "de",
+     "count": 52457
+    },
+    {
+     "label": "pl",
+     "count": 43546
+    },
+    {
+     "label": "en",
+     "count": 25172
+    },
+    {
+     "label": "et",
+     "count": 11565
+    },
+    {
+     "label": "pt",
+     "count": 9262
+    }
+   ],
    "type": [
     {
      "label": "TEXT",
@@ -2211,6 +2447,48 @@
      "count": 219116
     }
    ],
+   "language": [
+    {
+     "label": "mul",
+     "count": 2662483
+    },
+    {
+     "label": "nl",
+     "count": 1192184
+    },
+    {
+     "label": "sv",
+     "count": 1177876
+    },
+    {
+     "label": "de",
+     "count": 1117894
+    },
+    {
+     "label": "fi",
+     "count": 470558
+    },
+    {
+     "label": "et",
+     "count": 216774
+    },
+    {
+     "label": "no",
+     "count": 205151
+    },
+    {
+     "label": "cs",
+     "count": 202468
+    },
+    {
+     "label": "fr",
+     "count": 176464
+    },
+    {
+     "label": "en",
+     "count": 127293
+    }
+   ],
    "type": [
     {
      "label": "IMAGE",
@@ -2583,6 +2861,48 @@
     },
     {
      "label": "Estonia",
+     "count": 95607
+    }
+   ],
+   "language": [
+    {
+     "label": "es",
+     "count": 853495
+    },
+    {
+     "label": "de",
+     "count": 638556
+    },
+    {
+     "label": "mul",
+     "count": 569220
+    },
+    {
+     "label": "fr",
+     "count": 503712
+    },
+    {
+     "label": "pl",
+     "count": 478715
+    },
+    {
+     "label": "nl",
+     "count": 438457
+    },
+    {
+     "label": "en",
+     "count": 211378
+    },
+    {
+     "label": "it",
+     "count": 168731
+    },
+    {
+     "label": "ca",
+     "count": 120869
+    },
+    {
+     "label": "et",
      "count": 95607
     }
    ],
