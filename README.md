@@ -19,10 +19,12 @@ python scripts/europeana_report.py docs/data/europeana.json
   Europeana Search API를 직접 호출해 건수·소장국·시대·유형과 대표 유물을 즉시 보여 줍니다.
   결과 상단의 분포 요약 바(국가·언어·연대·유형)로 지형을 한눈에 보고, 화면 결과를 CSV·BibTeX·RIS와
   해외 아카이브 조사 보고서(.doc, Word 호환 A4)로 내려받습니다.
+  대표 유물 카드의 **📋 인용**에서 **KCI·BibTeX·RIS**를 한 번 눌러 그 자료의 서지(소장국·연도·Europeana URL)를
+  클립보드로 바로 복사합니다.
   API가 막히면 프리셋 9종의 실측 스냅샷으로 자동 폴백합니다(`scripts/europeana_live_presets.py`).
 - **두 검색어 나란히 비교**: 같은 섹션의 「⚖️ 비교 모드」에 비교어 A·B(예: `Joseon` vs `Corea`)를 넣으면
   건수·최대 소장국·주 언어·핵심 연대·자료 유형을 비교표와 A/B 막대로 나란히 보여 주고, 대표 자료와 함께
-  **비교 조사 보고서(.doc, Word 호환 A4)** 로 묶습니다. 두 질의 모두 실시간 조회이며 실패 시 스냅샷으로 대체합니다.
+  **비교표 CSV(UTF-8 BOM)** 와 **비교 조사 보고서(.doc, Word 호환 A4)** 로 묶습니다. 두 질의 모두 실시간 조회이며 실패 시 스냅샷으로 대체합니다.
 - 전체 설명·데이터 사전·한계: [`docs/europeana-monitor.md`](docs/europeana-monitor.md)
 - 최신 보고서: [`docs/data/europeana-report-2026-12-05.md`](docs/data/europeana-report-2026-12-05.md)
 - 키 발급(무료): <https://pro.europeana.eu/page/get-api> · 키가 없으면 데모 키로 소규모 확인만 가능

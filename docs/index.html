@@ -421,6 +421,19 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
   padding-top:14px;border-top:1px solid var(--line2)}
 @media(max-width:560px){.cmp-export .le-btns{margin-left:0;width:100%}}
 
+/* ── 인용 1클릭 복사 (KCI · BibTeX · RIS) ──────────────────── */
+.cite{display:flex;align-items:center;gap:4px 5px;flex-wrap:wrap;padding:0 11px 10px;min-width:0}
+.cite .cl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--sub2);
+  white-space:nowrap;margin-right:1px}
+.cite button{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--sub2);
+  background:transparent;border:1px solid var(--line2);padding:3px 6px;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s}
+.cite button:hover{border-color:var(--gold);color:var(--gold);background:rgba(224,181,103,.08)}
+.cite button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.cite button.ok{border-color:var(--teal);color:var(--teal);background:rgba(79,184,168,.12)}
+.cmp-row{display:flex;flex-direction:column;min-width:0}
+.cmp-row .cite{padding:5px 2px 0}
+
 /* footer */
 footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -485,9 +498,10 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
         같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다. 결과 위의 <b>분포 요약 바</b>에서 국가·언어·연대·유형의
         지형을 한눈에 보고, 자료유형 칩으로 TEXT·IMAGE·VIDEO·SOUND만 골라 볼 수 있습니다.
         보고 있는 결과는 <b>CSV(UTF-8 BOM)</b>·<b>BibTeX</b>·<b>RIS</b>와 <b>해외 아카이브 조사 보고서(.doc)</b>로
-        바로 내려받습니다. 아래 <b>⚖️ 두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
+        바로 내려받습니다. 대표 유물 카드의 <b>📋 인용</b>을 누르면 그 자료의 서지를 <b>KCI</b>·<b>BibTeX</b>·<b>RIS</b> 중
+        고른 형식으로 클립보드에 바로 복사합니다. 아래 <b>⚖️ 두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
         한 대상을 부르던 두 이름을 나란히 놓고 소장국·언어·연대·유형을 비교한 뒤
-        <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.</p>
+        <b>비교표 CSV(UTF-8 BOM)</b>나 <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -592,6 +606,8 @@ footer{padding:44px 0 60px;font-size:12.5px;color:var(--sub2)}
         <div class="cmp-export">
           <span class="le-lab">내보내기 <em id="cmpScope">—</em></span>
           <div class="le-btns">
+            <button type="button" class="exp-btn" id="cmpCsv" disabled
+              title="비교 요약과 소장국·언어·연대·유형 비교표를 엑셀에서 바로 여는 CSV(UTF-8 BOM)로 내려받기">📥 비교표 CSV<small>UTF-8 BOM</small></button>
             <button type="button" class="exp-btn" id="cmpDoc" disabled
               title="두 키워드 비교 조사 보고서 — A4 Word 공문서">📝 비교 조사 보고서<small>.doc · A4</small></button>
           </div>
@@ -1363,10 +1379,12 @@ python scripts/europeana_collect.py \
       var one = function (v) { return Array.isArray(v) ? v[0] : v; };
       var img = one(x.edmPreview) || '';
       if (!/^https:\/\//.test(img)) return null;
-      var title = String(one(x.title) || '').replace(/\s+/g, ' ').trim();
+      var full = String(one(x.title) || '').replace(/\s+/g, ' ').trim();
+      var title = full;
       if (title.length > 120) title = title.slice(0, 117) + '…';
       return {
         title: title || '(제목 없음)',
+        full: full,
         year: one(x.year) || '',
         country: one(x.country) || '',
         type: x.type || '',
@@ -1490,12 +1508,24 @@ python scripts/europeana_collect.py \
         '<span class="ph"><img loading="lazy" alt="" src="' + esc(it.img) + '"><span class="tp">' + esc(it.type || '—') + '</span></span>' +
         '<span class="bd"><span class="t">' + esc(it.title) + '</span>' +
         '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
-        '<span class="p">' + esc(it.provider) + '</span></span></a></div>';
+        '<span class="p">' + esc(it.provider) + '</span></span></a>' +
+        citeBar(it, i, '') + '</div>';
     }).join('');
     Array.prototype.forEach.call(els.art.querySelectorAll('img'), function (im) {
       im.addEventListener('load', function () { im.classList.add('ok'); });
       im.addEventListener('error', function () { im.style.display = 'none'; });
     });
+  }
+
+  /* ── 인용 1클릭 복사: 카드마다 KCI · BibTeX · RIS ───────────── */
+  function citeBar(it, i, side) {
+    return '<div class="cite"><span class="cl">📋 인용</span>' +
+      [['kci', 'KCI'], ['bibtex', 'BibTeX'], ['ris', 'RIS']].map(function (f) {
+        return '<button type="button" data-cite="' + f[0] + '" data-i="' + i + '"' +
+          (side ? ' data-side="' + side + '"' : '') +
+          ' title="' + esc(f[1]) + ' 형식으로 인용 복사 — ' + esc(it.title) + '"' +
+          ' aria-label="' + esc(it.title) + ' — ' + f[1] + ' 인용 복사">' + f[1] + '</button>';
+      }).join('') + '</div>';
   }
 
   var state = { q: 'Korea', type: '' };
@@ -1776,6 +1806,132 @@ python scripts/europeana_collect.py \
     });
     return '\ufeff' + out.join('\r\n');
   }
+
+  /* ── 인용 1클릭 복사: KCI · BibTeX · RIS ─────────────────── */
+  var CITE_TYPE_KO = { TEXT: '텍스트', IMAGE: '이미지', VIDEO: '영상', SOUND: '음원', '3D': '3D 자료' };
+
+  /* Europeana 레코드 페이지 — guid가 있으면 그것으로, 없으면 원문(edmIsShownAt) 링크로. */
+  function europeanaUrl(it) {
+    var g = String(it.guid || '').trim();
+    if (/^https?:\/\//i.test(g)) return g.replace(/[?#].*$/, '');
+    if (g) return 'https://www.europeana.eu/en/item' + (g.charAt(0) === '/' ? g : '/' + g);
+    if (/^https?:/i.test(String(it.link || ''))) return String(it.link);
+    return 'https://www.europeana.eu';
+  }
+  /* 카드에는 120자에서 줄인 제목을 쓰지만, 인용문에는 원제를 그대로 옮긴다. */
+  function citeTitle(it) {
+    return String(it.full || it.title || '').trim() || '(제목 없음)';
+  }
+  /* COUNTRY facet은 ISO 2자리 코드라 인용문에서는 한글 국가명으로 풀어 쓴다. */
+  function countryName(c) {
+    var code = String(c == null ? '' : c).trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(code)) return String(c == null ? '' : c).trim();
+    try {
+      if (Intl && Intl.DisplayNames) {
+        var n = new Intl.DisplayNames(['ko'], { type: 'region' }).of(code);
+        if (n) return n;
+      }
+    } catch (e) { /* 표시명 API가 없는 브라우저는 코드 그대로 */ }
+    return code;
+  }
+  function kstDateKo() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
+  }
+  /* KCI 등재지 참고문헌 관행 — 저자명 (발행연도). 자료명 [자료유형]. 발행지: 발행처. 출처. 검색일. URL */
+  function kciItem(it) {
+    var prov = String(it.provider || '').trim() || '[발행처불명]';
+    var year = String(it.year || '').trim();
+    var type = CITE_TYPE_KO[String(it.type || '').toUpperCase()] || '디지털 자료';
+    var place = it.country ? (countryName(it.country) || '[발행지불명]') : '[발행지불명]';
+    return prov + ' ' + (year ? '(' + year + ')' : '[발행년불명]') + '. ' +
+      citeTitle(it) + ' [' + type + ']. ' + place + ': ' + prov +
+      '. Europeana. 검색일: ' + kstDateKo() + '. ' + europeanaUrl(it);
+  }
+  function bibItem(it) {
+    var f = ['  title = {' + bibEscape(citeTitle(it)) + '}'];
+    if (it.provider) f.push('  author = {{' + bibEscape(it.provider) + '}}');
+    if (it.year) f.push('  year = {' + bibEscape(it.year) + '}');
+    f.push('  howpublished = {\\url{' + europeanaUrl(it).replace(/[{}]/g, '') + '}}');
+    f.push('  note = {' + bibEscape(['Europeana', it.type, countryName(it.country),
+      it.rights ? '권리: ' + it.rights : ''].filter(Boolean).join(' · ')) + '}');
+    return '@misc{' + bibKey(it, 0) + ',\n' + f.join(',\n') + '\n}';
+  }
+  function risItem(it) {
+    var out = [];
+    out.push(risTag('TY', RIS_TY[String(it.type || '').toUpperCase()] || 'GEN'));
+    out.push(risTag('TI', citeTitle(it)));
+    if (it.provider) { out.push(risTag('AU', it.provider)); out.push(risTag('PB', it.provider)); }
+    if (it.year) out.push(risTag('PY', it.year));
+    if (it.country) out.push(risTag('CY', countryName(it.country)));
+    out.push(risTag('UR', europeanaUrl(it)));
+    if (it.link && it.link !== europeanaUrl(it)) out.push(risTag('UR', it.link));
+    out.push(risTag('DB', 'Europeana'));
+    if (it.guid) out.push(risTag('AN', it.guid));
+    out.push(risTag('N1', ['Europeana', it.type, countryName(it.country),
+      it.rights ? '권리: ' + it.rights : ''].filter(Boolean).join(' · ')));
+    out.push(risTag('N1', '검색일: ' + kstNow() + ' KST · Europeana Search API v2'));
+    out.push('ER  - ');
+    return out.join('\r\n') + '\r\n';
+  }
+  function citeText(it, fmt) {
+    if (fmt === 'bibtex') return bibItem(it);
+    if (fmt === 'ris') return risItem(it);
+    return kciItem(it);
+  }
+  function writeClipboard(text) {
+    return new Promise(function (resolve, reject) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
+        ok ? resolve(true) : reject(new Error('copy failed'));
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else fallback();
+    });
+  }
+  function copyCite(it, fmt, btn) {
+    if (!it) return;
+    var name = fmt === 'bibtex' ? 'BibTeX' : (fmt === 'ris' ? 'RIS' : 'KCI');
+    writeClipboard(citeText(it, fmt)).then(function () {
+      flash(name + ' 인용을 복사했습니다');
+      if (!btn) return;
+      if (!btn.getAttribute('data-t')) btn.setAttribute('data-t', btn.textContent);
+      btn.classList.add('ok');
+      btn.textContent = '✓ ' + name;
+      clearTimeout(btn._ok);
+      btn._ok = setTimeout(function () {
+        btn.classList.remove('ok');
+        btn.textContent = btn.getAttribute('data-t');
+      }, 1600);
+    }, function () {
+      flash('복사하지 못했습니다 — 브라우저 클립보드 권한을 확인해 주세요');
+    });
+  }
+  /* 위임: 카드가 다시 그려져도 한 번만 붙이면 된다. */
+  function bindCite(box, getItem) {
+    box.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-cite]') : null;
+      if (!b || !box.contains(b)) return;
+      e.preventDefault();
+      var it = getItem(b);
+      if (it) copyCite(it, b.getAttribute('data-cite'), b);
+    });
+  }
+  bindCite(els.art, function (b) {
+    var items = (last && last.d && last.d.items) ? last.d.items : [];
+    return items[parseInt(b.getAttribute('data-i'), 10)];
+  });
 
   /* ── 해외 아카이브 조사 보고서 (.doc · Word 호환 A4) ─────── */
   function h(s) {
@@ -2125,6 +2281,7 @@ python scripts/europeana_collect.py \
     var cDims = document.getElementById('cmpDims');
     var cArt = document.getElementById('cmpArt');
     var cDoc = document.getElementById('cmpDoc');
+    var cCsv = document.getElementById('cmpCsv');
     var cScope = document.getElementById('cmpScope');
     var cFoot = document.getElementById('cmpFoot');
 
@@ -2270,13 +2427,14 @@ python scripts/europeana_collect.py \
       if (!items.length) {
         return '<div>' + head + '<p class="empty" style="margin-top:9px">미리보기 이미지가 있는 결과가 없습니다.</p></div>';
       }
-      var list = items.map(function (it) {
+      var list = items.map(function (it, i) {
         var meta = [it.country, it.year, it.type].filter(Boolean).join(' · ');
-        return '<a class="cmp-it" href="' + esc(it.link || '#') + '" target="_blank" rel="noopener">' +
+        return '<div class="cmp-row"><a class="cmp-it" href="' + esc(it.link || '#') + '" target="_blank" rel="noopener">' +
           '<img loading="lazy" alt="" src="' + esc(it.img) + '">' +
           '<span class="tx"><span class="t">' + esc(it.title) + '</span>' +
           '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
-          '<span class="m">' + esc(it.provider) + '</span></span></a>';
+          '<span class="m">' + esc(it.provider) + '</span></span></a>' +
+          citeBar(it, i, cls) + '</div>';
       }).join('');
       return '<div>' + head + '<div class="cmp-list">' + list + '</div></div>';
     }
@@ -2324,6 +2482,7 @@ python scripts/europeana_collect.py \
       cBody.hidden = !ok;
       cmpLast = null;
       cDoc.disabled = true;
+      if (cCsv) cCsv.disabled = true;
       if (!ok) return;
 
       var A = resA.q, B = resB.q;
@@ -2342,6 +2501,7 @@ python scripts/europeana_collect.py \
 
       cmpLast = { A: resA, B: resB, sa: sa, sb: sb, at: kstNow() };
       cDoc.disabled = false;
+      if (cCsv) cCsv.disabled = false;
       cScope.textContent = 'A “' + A + '” ' + fmt(sa.total) + '건 · B “' + B + '” ' + fmt(sb.total) + '건';
       cFoot.textContent = '건수는 Europeana totalResults, 비율은 facet에 표시된 상위 값의 합을 분모로 한 근사치입니다. ' +
         '핵심 연대는 YEAR facet 상위 연도를 다섯 구간으로 묶은 값이고, 대표 자료는 media=true 결과에서 가져옵니다.' +
@@ -2371,6 +2531,85 @@ python scripts/europeana_collect.py \
         cRoot.classList.remove('busy');
         cGo.disabled = false;
       });
+    }
+
+    /* ── 비교표 CSV (UTF-8 BOM · 엑셀 바로 열기) ──────────────── */
+    function csvHolderTxt(s) {
+      if (!s.topC) return '—';
+      return s.topC.label + ' · ' + fmt(s.topC.count) + '건 · ' + sh1(s.topC.share) + '%';
+    }
+    function csvLangTxt(s) {
+      if (!s.topL) return '—';
+      return s.topL.label + ' · ' + sh1(s.topL.share) + '%';
+    }
+    function csvPeakTxt(s) {
+      if (!s.peak) return '—';
+      return s.peak.label + ' · ' + fmt(s.peak.count) + '건 · 연도 확인분 ' +
+        (s.dated ? sh1(s.peak.count / s.dated) : '0.0') + '%';
+    }
+    function csvTypeTxt(s) {
+      if (!s.topT) return '—';
+      return s.topT.label + ' · ' + sh1(s.topT.share) + '%';
+    }
+    function cmpCsvText() {
+      if (!cmpLast) return '';
+      var ra = cmpLast.A, rb = cmpLast.B, sa = cmpLast.sa, sb = cmpLast.sb;
+      var A = ra.q, B = rb.q, at = cmpLast.at;
+      var rows = [];
+      function line(a) { rows.push(a.map(csvCell).join(',')); }
+      function blank() { rows.push(''); }
+
+      function modeTxt(r) {
+        if (r.mode === 'live') return '실시간 API 조회';
+        if (r.mode === 'snapshot') return '내장 실측 스냅샷';
+        return '조회 실패';
+      }
+
+      line(['해외 아카이브 비교표 — Global Archive Monitor']);
+      line(['항목', '값']);
+      line(['비교어 A', A]);
+      line(['비교어 B', B]);
+      line(['조회 일시', at + ' (KST, UTC+9)']);
+      line(['A 조회 결과', fmt(sa.total) + '건 (totalResults) · 대표 수록 ' + (ra.d.items || []).length + '건']);
+      line(['B 조회 결과', fmt(sb.total) + '건 (totalResults) · 대표 수록 ' + (rb.d.items || []).length + '건']);
+      line(['조회 상태', 'A — ' + modeTxt(ra) + ' / B — ' + modeTxt(rb)]);
+      line(['데이터 출처', 'Europeana Search API v2 · https://www.europeana.eu']);
+      line(['생성 방식', '브라우저 로컬 생성 (Blob · UTF-8 BOM) — 서버·외부 전송 없음']);
+
+      blank();
+      line(['1. 비교 요약']);
+      line(['지표', 'A · ' + A, 'B · ' + B, '배수']);
+      line(['총 건수', sa.total, sb.total, ratioLabel(sa.total, sb.total)]);
+      line(['이미지 보유 (media=true)', sa.matched, sb.matched, ratioLabel(sa.matched, sb.matched)]);
+      line(['소장국 수', sa.nCountries, sb.nCountries, '—']);
+      line(['최대 소장국', csvHolderTxt(sa), csvHolderTxt(sb), '—']);
+      line(['주 언어', csvLangTxt(sa), csvLangTxt(sb), '—']);
+      line(['핵심 연대', csvPeakTxt(sa), csvPeakTxt(sb), '—']);
+      line(['주 자료유형', csvTypeTxt(sa), csvTypeTxt(sb), '—']);
+
+      [['2. 소장국 비교', '소장국', 'country'], ['3. 언어 비교', '언어', 'lang'],
+       ['4. 연대 비교', '연대', 'era'], ['5. 자료 유형 비교', '자료 유형', 'type']].forEach(function (sec) {
+        var pa = partRows(sa, sec[2]), pb = partRows(sb, sec[2]);
+        var n = Math.max(pa.length, pb.length);
+        if (!n) return;
+        blank();
+        line([sec[0] + ' — 상위 ' + n + '개']);
+        line(['순위', 'A ' + sec[1], 'A 건수', 'A 비율(%)', 'B ' + sec[1], 'B 건수', 'B 비율(%)']);
+        for (var i = 0; i < n; i++) {
+          var x = pa[i], y = pb[i];
+          line([i + 1,
+            x ? x.label : '', x ? x.count : '', x ? Math.round(x.share * 1000) / 10 : '',
+            y ? y.label : '', y ? y.count : '', y ? Math.round(y.share * 1000) / 10 : '']);
+        }
+      });
+
+      blank();
+      line(['비고']);
+      line(['비율(%)', '각 질의의 facet 상위 값 합을 분모로 한 근사치입니다 (검색 결과 전체 대비가 아님).']);
+      line(['연대', 'YEAR facet 상위 50개 연도를 ~1799 / 1800–1899 / 1900–1949 / 1950–1999 / 2000~ 다섯 구간으로 묶은 값입니다.']);
+      line(['소장국·언어·유형', 'facet 상위값 기준이며, 앞의 순위는 표시된 값 안에서의 순서입니다.']);
+      line(['주의', '원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 확인하십시오.']);
+      return '\ufeff' + rows.join('\r\n') + '\r\n';
     }
 
     /* ── 비교 조사 보고서 (.doc · Word 호환 A4) ───────────────── */
@@ -2547,6 +2786,16 @@ python scripts/europeana_collect.py \
       if (!cmpLast) { flash('내보낼 비교 결과가 없습니다'); return; }
       var name = 'europeana-compare-' + fileSlug(cmpLast.A.q) + '-vs-' + fileSlug(cmpLast.B.q) + '-' + stamp() + '.doc';
       download(name, cmpDocHtml(), 'application/msword;charset=utf-8', '비교 조사 보고서');
+    });
+    if (cCsv) cCsv.addEventListener('click', function () {
+      if (!cmpLast) { flash('내보낼 비교 결과가 없습니다'); return; }
+      var name = 'europeana-compare-' + fileSlug(cmpLast.A.q) + '-vs-' + fileSlug(cmpLast.B.q) + '-' + stamp() + '.csv';
+      download(name, cmpCsvText(), 'text/csv;charset=utf-8', '비교표 CSV');
+    });
+    bindCite(cArt, function (b) {
+      if (!cmpLast) return null;
+      var res = b.getAttribute('data-side') === 'b' ? cmpLast.B : cmpLast.A;
+      return (res.d.items || [])[parseInt(b.getAttribute('data-i'), 10)];
     });
 
     (function buildQuick() {
