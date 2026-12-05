@@ -1,6 +1,6 @@
 {
   "name": "records-ai-workspace",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "AI-powered Records Management Agent Workspace - 85 tech, 20 skills, multi-model harness",
   "type": "module",
   "main": "dist/index.js",

@@ -25,6 +25,9 @@ python scripts/europeana_report.py docs/data/europeana.json
 - **두 검색어 나란히 비교**: 같은 섹션의 「⚖️ 비교 모드」에 비교어 A·B(예: `Joseon` vs `Corea`)를 넣으면
   건수·최대 소장국·주 언어·핵심 연대·자료 유형을 비교표와 A/B 막대로 나란히 보여 주고, 대표 자료와 함께
   **비교표 CSV(UTF-8 BOM)** 와 **비교 조사 보고서(.doc, Word 호환 A4)** 로 묶습니다. 두 질의 모두 실시간 조회이며 실패 시 스냅샷으로 대체합니다.
+- **해외 기록 연구 바구니 (🧺 다중 검색 큐레이션)**: 검색·비교 카드의 **🧺 담기**로 관심 기록을 여러 검색에 걸쳐
+  누적하고, 체크박스·전체 선택/해제로 고른 항목만 **BibTeX(.bib)**·**RIS(.ris)**·**서지 보고서(.doc)** 로 일괄 내려받습니다.
+  바구니는 이 브라우저의 localStorage에만 저장되고 외부로 보내는 바이트는 **0B**입니다.
 - 전체 설명·데이터 사전·한계: [`docs/europeana-monitor.md`](docs/europeana-monitor.md)
 - 최신 보고서: [`docs/data/europeana-report-2026-12-05.md`](docs/data/europeana-report-2026-12-05.md)
 - 키 발급(무료): <https://pro.europeana.eu/page/get-api> · 키가 없으면 데모 키로 소규모 확인만 가능

@@ -435,6 +435,61 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
 .cmp-row{display:flex;flex-direction:column;min-width:0}
 .cmp-row .cite{padding:5px 2px 0}
 
+/* ── 🧺 해외 기록 연구 바구니 ─────────────────────────────── */
+.bsk-card{position:relative;overflow:hidden;margin-top:18px;padding:clamp(16px,2.4vw,26px)}
+.bsk-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.bsk-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);font-weight:800;white-space:nowrap}
+.bsk-head h3{font-size:15px;color:var(--cream);font-weight:900;letter-spacing:-.01em;text-transform:none}
+.bsk-head h3 em{font-style:normal;color:var(--gold);font-size:12.5px;font-weight:800;
+  margin-left:6px;letter-spacing:0;text-transform:none}
+.bsk-head p{flex:1 1 320px;font-size:15px;color:var(--sub);line-height:1.68;word-break:keep-all;min-width:0}
+.bsk-head p b{color:var(--teal);font-weight:800}
+.bsk-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--line2)}
+.bsk-tools button{display:inline-flex;align-items:center;justify-content:center;background:transparent;
+  border:1px solid var(--line);color:var(--sub);font-family:inherit;font-size:12px;font-weight:800;
+  padding:7px 12px;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.bsk-tools button:hover{border-color:var(--gold);color:var(--gold);background:rgba(224,181,103,.07)}
+.bsk-tools button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bsk-tools button.bsk-del:hover,.bsk-tools button.bsk-arming{border-color:var(--crimson);color:var(--crimson);background:rgba(224,85,95,.09)}
+.bsk-sel{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--gold);white-space:nowrap}
+.bsk-zero{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--teal);
+  border:1px solid rgba(79,184,168,.35);background:rgba(79,184,168,.07);padding:3px 7px;white-space:nowrap}
+.bsk-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;
+  max-height:460px;overflow:auto;min-width:0;font-size:16px}
+.bsk-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 10px;align-items:start;
+  min-width:0;border:1px solid var(--line2);background:#0a0c11;padding:6px 8px}
+.bsk-chk{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;flex:0 0 auto;cursor:pointer}
+.bsk-chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bsk-chk .bsk-box{display:block;width:22px;height:22px;border:1.5px solid #59606b;background:#04060a;
+  position:relative;pointer-events:none}
+.bsk-chk input:checked+.bsk-box{border-color:var(--teal);background:rgba(79,184,168,.18)}
+.bsk-chk input:checked+.bsk-box::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:var(--teal);font-size:14px;font-weight:900;line-height:1}
+.bsk-chk input:focus-visible+.bsk-box{outline:2px solid var(--gold);outline-offset:2px}
+.bsk-tx{min-width:0;display:flex;flex-direction:column;gap:3px;padding:8px 0 6px}
+.bsk-tp{margin:0;font-size:16px;line-height:1.5;min-width:0}
+.bsk-t{font-weight:700;color:var(--cream);word-break:break-word}
+a.bsk-t:hover{color:var(--gold)}
+.bsk-m{font-family:var(--mono);font-size:12px;color:var(--sub);line-height:1.5;word-break:break-word}
+.bsk-q{font-size:12px;color:var(--sub2);line-height:1.55;word-break:break-word}
+.bsk-q b{color:var(--gold);font-weight:800}
+.bsk-rm{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  background:transparent;border:1px solid transparent;color:var(--sub2);font-size:14px;cursor:pointer}
+.bsk-rm:hover{border-color:var(--crimson);color:var(--crimson);background:rgba(224,85,95,.08)}
+.bsk-rm:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.bsk-empty{font-size:15px;color:var(--sub);line-height:1.68;margin-top:14px;padding:14px;
+  border:1px dashed var(--line);word-break:keep-all}
+.bsk-empty b{color:var(--teal)}
+.bsk-jump{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;
+  color:var(--teal)!important;border:1px solid rgba(79,184,168,.35)!important;padding:3px 9px;white-space:nowrap}
+.bsk-jump b{color:var(--gold);font-size:12px}
+.bsk-jump:hover{border-color:var(--teal)!important;background:rgba(79,184,168,.08)}
+.cite button.bsk-add.ok{border-color:var(--teal);color:var(--teal);background:rgba(79,184,168,.12)}
+@media(max-width:560px){.bsk-list{max-height:none}.bsk-row{padding:4px 6px}.bsk-sel{margin-left:0;width:100%}}
+
 /* footer */
 footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid var(--line2);
   background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.018) 100%)}
@@ -472,7 +527,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 /* ── 모바일 터치 타겟 44×44 (BeUI·Mobbin) ─────────────────── */
 @media(max-width:760px){
   .logo,.nav-gh,.hero-live,.chip,.exp-btn,.cpp,.cite button,.cmp-swap,.cmp-go,
-  .foot a,.live-art-head a,.live-key summary,.live-retry{
+  .foot a,.live-art-head a,.live-key summary,.live-retry,.bsk-tools button,.bsk-jump{
     display:inline-flex;align-items:center;justify-content:center;
     min-height:44px;min-width:44px}
   .logo{padding:0 2px}
@@ -502,7 +557,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 <nav class="nav"><div class="wrap nav-in">
   <a class="logo" href="#top"><i><b></b><b></b><b></b></i>Global Archive Monitor</a>
   <div class="nav-links">
-    <a href="#live">실시간 검색</a><a href="#countries">국가</a><a href="#eras">시대</a><a href="#topics">주제</a>
+    <a href="#live">실시간 검색</a><a href="#bskRoot">바구니</a><a href="#countries">국가</a><a href="#eras">시대</a><a href="#topics">주제</a>
     <a href="#profiles">국가 프로필</a><a href="#method">방법</a>
   </div>
   <a class="nav-gh" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub ↗</a>
@@ -549,7 +604,10 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         바로 내려받습니다. 대표 유물 카드의 <b>📋 인용</b>을 누르면 그 자료의 서지를 <b>KCI</b>·<b>BibTeX</b>·<b>RIS</b> 중
         고른 형식으로 클립보드에 바로 복사합니다. 아래 <b>⚖️ 두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
         한 대상을 부르던 두 이름을 나란히 놓고 소장국·언어·연대·유형을 비교한 뒤
-        <b>비교표 CSV(UTF-8 BOM)</b>나 <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.</p>
+        <b>비교표 CSV(UTF-8 BOM)</b>나 <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.
+        인용할 기록은 카드의 <b>🧺 담기</b>로 <b>해외 기록 연구 바구니</b>(아래 ⚖️ 비교 다음)에 쌓아 두고,
+        검색을 넘어 모은 것 중 <b>선택한 것만</b> <b>.bib</b>·<b>.ris</b>·<b>서지 보고서(.doc)</b>로 한 번에 내려받습니다 —
+        바구니는 이 브라우저 안에만 저장되고 외부로 나가는 바이트는 <b>0B</b>입니다.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -605,6 +663,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 
       <div class="live-art-head">
         <h4>대표 유물 <em id="liveArtCount"></em></h4>
+        <a class="bsk-jump" id="bskJump" href="#bskRoot" title="검색과 비교를 오가며 담은 기록 보기">🧺 바구니 <b id="bskJumpN">0</b></a>
         <a id="liveSearchLink" href="https://www.europeana.eu/en/search" target="_blank" rel="noopener">Europeana에서 더 보기 ↗</a>
       </div>
       <div class="art" id="liveArt"></div>
@@ -662,6 +721,36 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         </div>
         <p class="note live-foot" id="cmpFoot"></p>
       </div>
+    </div>
+
+    <div class="card rv bsk-card" id="bskRoot" aria-labelledby="bskTitle">
+      <div class="bsk-head">
+        <span class="bsk-tag">🧺 연구 바구니</span>
+        <h3 id="bskTitle">해외 기록 연구 바구니 <em id="bskCount">0건</em></h3>
+        <p>검색·비교를 오가며 담은 기록을 한곳에 모았습니다. 여러 검색에 걸쳐 누적되고,
+          <b>전체 선택/해제</b>로 골라 <b>.bib</b>·<b>.ris</b>·<b>서지 보고서(.doc)</b>로 일괄 내려받습니다.
+          담긴 내용은 원문이 아니라 Europeana 공개 메타데이터이며, 이 브라우저의 localStorage에만 저장됩니다 —
+          외부 전송 <b>0B</b>.</p>
+      </div>
+      <div class="bsk-tools" role="group" aria-label="바구니 전체 선택">
+        <button type="button" id="bskAll">전체 선택</button>
+        <button type="button" id="bskNone">전체 해제</button>
+        <button type="button" class="bsk-del" id="bskClear">바구니 비우기</button>
+        <span class="bsk-sel" id="bskSel" aria-live="polite">선택 0 / 전체 0건</span>
+      </div>
+      <div class="live-export bsk-export">
+        <span class="le-lab">일괄 내보내기 <em id="bskScope">내보낼 항목 없음</em></span>
+        <div class="le-btns">
+          <button type="button" class="exp-btn" id="bskBib" disabled title="선택한 항목을 BibTeX .bib로 내려받기">BibTeX<small>.bib</small></button>
+          <button type="button" class="exp-btn" id="bskRis" disabled title="선택한 항목을 RIS .ris로 내려받기 — Zotero·EndNote 호환">📖 RIS<small>.ris</small></button>
+          <button type="button" class="exp-btn" id="bskDoc" disabled title="선택한 항목의 서지 보고서 — A4 Word 공문서">📝 서지 보고서<small>.doc · A4</small></button>
+        </div>
+        <span class="bsk-zero" title="바구니 기능은 어떠한 외부 요청도 보내지 않습니다">외부 전송 0B</span>
+      </div>
+      <ul class="bsk-list" id="bskList"></ul>
+      <p class="bsk-empty" id="bskEmpty">아직 담은 기록이 없습니다. 실시간 검색의 <b>대표 유물</b> 카드나
+        <b>⚖️ 두 검색어 비교</b>의 대표 자료에서 <b>🧺 담기</b>를 누르면 여기에 쌓입니다.</p>
+      <p class="note live-foot" id="bskFoot"></p>
     </div>
   </div>
 </section>
@@ -839,7 +928,7 @@ python scripts/europeana_collect.py \
       <span>데이터 출처 Europeana · CC0 메타데이터</span>
       <span>라이선스 CC0 · 미디어는 레코드별 조건</span>
       <span>© 2026 global-archive-research-monitor</span>
-      <span>v3.2.1 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-05</span>
+      <span>v3.3.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
     </p>
   </div>
 </div></footer>
@@ -1574,23 +1663,28 @@ python scripts/europeana_collect.py \
         '<span class="bd"><span class="t">' + esc(it.title) + '</span>' +
         '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
         '<span class="p">' + esc(it.provider) + '</span></span></a>' +
-        citeBar(it, i, '') + '</div>';
+        citeBar(it, i, '', state.q) + '</div>';
     }).join('');
     Array.prototype.forEach.call(els.art.querySelectorAll('img'), function (im) {
       im.addEventListener('load', function () { im.classList.add('ok'); });
       im.addEventListener('error', function () { im.style.display = 'none'; });
     });
+    bskMarkAll();
   }
 
   /* ── 인용 1클릭 복사: 카드마다 KCI · BibTeX · RIS ───────────── */
-  function citeBar(it, i, side) {
+  function citeBar(it, i, side, q) {
     return '<div class="cite"><span class="cl">📋 인용</span>' +
       [['kci', 'KCI'], ['bibtex', 'BibTeX'], ['ris', 'RIS']].map(function (f) {
         return '<button type="button" data-cite="' + f[0] + '" data-i="' + i + '"' +
           (side ? ' data-side="' + side + '"' : '') +
           ' title="' + esc(f[1]) + ' 형식으로 인용 복사 — ' + esc(it.title) + '"' +
           ' aria-label="' + esc(it.title) + ' — ' + f[1] + ' 인용 복사">' + f[1] + '</button>';
-      }).join('') + '</div>';
+      }).join('') +
+      '<button type="button" class="bsk-add" data-basket="1" data-i="' + i + '"' +
+      (side ? ' data-side="' + side + '"' : '') + (q ? ' data-q="' + esc(q) + '"' : '') +
+      ' title="해외 기록 연구 바구니에 담기 — ' + esc(it.title) + '"' +
+      ' aria-label="' + esc(it.title) + ' — 바구니에 담기">🧺 담기</button></div>';
   }
 
   var state = { q: 'Korea', type: '' };
@@ -1999,6 +2093,375 @@ python scripts/europeana_collect.py \
     var items = (last && last.d && last.d.items) ? last.d.items : [];
     return items[parseInt(b.getAttribute('data-i'), 10)];
   });
+
+  /* ── 🧺 해외 기록 연구 바구니 ──────────────────────────────
+     여러 검색·비교에 걸쳐 담은 서지를 localStorage에 누적하고,
+     선택한 항목만 .bib / .ris / .doc로 일괄 내보낸다. 외부 전송 0B. */
+  var BSK_STORE = 'garBasketV1';
+  var BSK_MAX = 200;
+  var bsk = [];
+  var bskStoreOk = true;
+  var bskBoxes = [];
+
+  function bskKey(it) {
+    var k = String((it && (it.guid || it.link)) || '').replace(/\s+/g, ' ').trim();
+    if (!k) {
+      k = [it && it.title, it && it.provider, it && it.year].filter(Boolean).join('|').replace(/\s+/g, ' ').trim();
+    }
+    return k.slice(0, 300);
+  }
+  function bskHas(key) {
+    for (var i = 0; i < bsk.length; i++) if (bsk[i].k === key) return true;
+    return false;
+  }
+  function bskLoad() {
+    var out = [];
+    try {
+      var raw = localStorage.getItem(BSK_STORE);
+      if (!raw) return out;
+      var a = JSON.parse(raw);
+      if (!a || typeof a.length !== 'number') return out;
+      for (var i = 0; i < a.length && out.length < BSK_MAX; i++) {
+        var x = a[i];
+        if (!x || !x.k || !x.title) continue;
+        out.push({
+          k: String(x.k).slice(0, 300), title: String(x.title).slice(0, 500),
+          link: String(x.link || ''), guid: String(x.guid || ''),
+          provider: String(x.provider || ''), year: String(x.year || ''),
+          country: String(x.country || ''), type: String(x.type || ''),
+          rights: String(x.rights || ''), img: String(x.img || ''),
+          q: String(x.q || ''), at: String(x.at || ''), sel: x.sel !== false
+        });
+      }
+    } catch (e) { bskStoreOk = false; }
+    return out;
+  }
+  function bskSave() {
+    try {
+      localStorage.setItem(BSK_STORE, JSON.stringify(bsk));
+      bskStoreOk = true;
+    } catch (e) { bskStoreOk = false; }
+  }
+  function bskFrom(it, q) {
+    return {
+      k: bskKey(it),
+      title: citeTitle(it).slice(0, 500),
+      link: String(it.link || ''), guid: String(it.guid || ''),
+      provider: String(it.provider || ''), year: String(it.year || ''),
+      country: String(it.country || ''), type: String(it.type || ''),
+      rights: String(it.rights || ''), img: String(it.img || ''),
+      q: String(q || ''), at: kstNow().slice(0, 16), sel: true
+    };
+  }
+  function bskSel() {
+    return bsk.filter(function (x) { return x.sel; });
+  }
+
+  var bskB = {
+    root: $('bskRoot'), list: $('bskList'), empty: $('bskEmpty'), count: $('bskCount'),
+    sel: $('bskSel'), scope: $('bskScope'), jump: $('bskJumpN'), foot: $('bskFoot'),
+    all: $('bskAll'), none: $('bskNone'), clear: $('bskClear'),
+    bib: $('bskBib'), ris: $('bskRis'), doc: $('bskDoc')
+  };
+
+  function bskSync() {
+    if (!bskB.root) return;
+    var n = bsk.length, sel = bskSel().length;
+    if (bskB.count) bskB.count.textContent = n + '건';
+    if (bskB.sel) bskB.sel.textContent = '선택 ' + sel + ' / 전체 ' + n + '건';
+    if (bskB.scope) {
+      bskB.scope.textContent = sel ? '선택 ' + sel + '건 일괄'
+        : (n ? '선택된 항목 없음' : '내보낼 항목 없음');
+    }
+    [bskB.bib, bskB.ris, bskB.doc].forEach(function (b) { if (b) b.disabled = sel === 0; });
+    if (bskB.jump) bskB.jump.textContent = String(n);
+    if (bskB.list) bskB.list.hidden = n === 0;
+    if (bskB.empty) bskB.empty.hidden = n !== 0;
+    if (bskB.foot) {
+      bskB.foot.textContent = n
+        ? '바구니 ' + n + '건 · 선택 ' + sel + '건 — 이 브라우저의 localStorage에만 저장되고, 내보내기 파일은 Blob으로 로컬에서 만들어집니다(서버·외부 전송 0B). 인용 전에 항목별 권리(Rights)를 확인하십시오.' +
+          (bskStoreOk ? '' : ' ⚠ 저장이 막힌 브라우저라 이 탭을 닫으면 바구니가 비워집니다.')
+        : '검색 결과의 🧺 담기를 누르면 검색을 바꿔도 여기에 남습니다. 담긴 내용은 원문이 아니라 Europeana 공개 메타데이터이며 외부로 전송되지 않습니다.';
+    }
+  }
+
+  function bskRender() {
+    if (!bskB.list) return;
+    bskB.list.innerHTML = bsk.map(function (x, i) {
+      var meta = [x.provider, x.type, x.country, x.year].filter(Boolean).join(' · ');
+      return '<li class="bsk-row">' +
+        '<label class="bsk-chk"><input type="checkbox" data-i="' + i + '"' + (x.sel ? ' checked' : '') +
+          ' aria-label="' + esc('바구니 선택: ' + x.title) + '"><span class="bsk-box" aria-hidden="true"></span></label>' +
+        '<div class="bsk-tx">' +
+          '<p class="bsk-tp">' +
+          (x.link
+            ? '<a class="bsk-t" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>'
+            : '<span class="bsk-t">' + esc(x.title) + '</span>') +
+          '</p>' +
+          '<span class="bsk-m">' + esc(meta || '서지 정보 없음') + '</span>' +
+          '<span class="bsk-q">담은 검색어 <b>“' + esc(x.q || '—') + '”</b>' + (x.at ? ' · ' + esc(x.at) : '') +
+            (x.rights ? ' · 권리: ' + esc(x.rights) : '') + '</span>' +
+        '</div>' +
+        '<button type="button" class="bsk-rm" data-rm="' + i + '" title="바구니에서 빼기" aria-label="' +
+          esc(x.title + ' — 바구니에서 빼기') + '">✕</button>' +
+      '</li>';
+    }).join('');
+    bskSync();
+  }
+
+  function bskMarkBtn(b, on) {
+    if (!b) return;
+    if (!b.getAttribute('data-t')) b.setAttribute('data-t', b.textContent);
+    if (on) b.classList.add('ok'); else b.classList.remove('ok');
+    b.textContent = on ? '✓ 담김' : (b.getAttribute('data-t') || '🧺 담기');
+  }
+  function bskMarkBox(box, get) {
+    if (!box || !get) return;
+    Array.prototype.forEach.call(box.querySelectorAll('button[data-basket]'), function (b) {
+      var it = null;
+      try { it = get(b); } catch (e) { it = null; }
+      bskMarkBtn(b, !!(it && bskHas(bskKey(it))));
+    });
+  }
+  function bskMarkAll() {
+    bskBoxes.forEach(function (r) { bskMarkBox(r.box, r.get); });
+  }
+  function bindBasket(box, getItem) {
+    if (!box) return;
+    bskBoxes.push({ box: box, get: getItem });
+    box.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-basket]') : null;
+      if (!b || !box.contains(b)) return;
+      e.preventDefault();
+      var it = getItem(b);
+      if (it) bskAdd(it, b.getAttribute('data-q') || '', b);
+    });
+    bskMarkBox(box, getItem);
+  }
+  function bskAdd(it, q, btn) {
+    if (!it) return;
+    var key = bskKey(it);
+    if (!key) { flash('서지 키가 없어 바구니에 담을 수 없습니다'); return; }
+    if (bskHas(key)) { bskMarkBtn(btn, true); flash('이미 바구니에 있습니다 — ' + bsk.length + '건'); return; }
+    if (bsk.length >= BSK_MAX) { flash('바구니는 ' + BSK_MAX + '건까지 담을 수 있습니다'); return; }
+    var row = bskFrom(it, q);
+    row.k = key;
+    bsk.push(row);
+    bskSave();
+    bskRender();
+    bskMarkBtn(btn, true);
+    flash('🧺 바구니에 담았습니다 — ' + bsk.length + '건');
+  }
+  bindBasket(els.art, function (b) {
+    var items = (last && last.d && last.d.items) ? last.d.items : [];
+    return items[parseInt(b.getAttribute('data-i'), 10)];
+  });
+
+  /* 선택·해제·비우기 */
+  if (bskB.all) bskB.all.addEventListener('click', function () {
+    if (!bsk.length) { flash('바구니가 비어 있습니다 — 결과 카드에서 🧺 담기를 눌러 주세요'); return; }
+    bsk.forEach(function (x) { x.sel = true; });
+    bskSave(); bskRender(); flash('전체 ' + bsk.length + '건을 선택했습니다');
+  });
+  if (bskB.none) bskB.none.addEventListener('click', function () {
+    if (!bsk.length) { flash('바구니가 비어 있습니다'); return; }
+    bsk.forEach(function (x) { x.sel = false; });
+    bskSave(); bskRender(); flash('선택을 모두 해제했습니다 — 내보낼 항목을 다시 골라 주세요');
+  });
+  var bskArm = 0;
+  if (bskB.clear) bskB.clear.addEventListener('click', function () {
+    if (!bsk.length) { flash('바구니가 이미 비어 있습니다'); return; }
+    if (!bskArm) {
+      bskArm = setTimeout(function () {
+        bskArm = 0; bskB.clear.textContent = '바구니 비우기'; bskB.clear.classList.remove('bsk-arming');
+      }, 3000);
+      bskB.clear.textContent = '한 번 더 누르면 비웁니다';
+      bskB.clear.classList.add('bsk-arming');
+      return;
+    }
+    clearTimeout(bskArm); bskArm = 0;
+    bskB.clear.textContent = '바구니 비우기'; bskB.clear.classList.remove('bsk-arming');
+    bsk = []; bskSave(); bskRender(); bskMarkAll();
+    flash('바구니를 비웠습니다');
+  });
+
+  /* 항목 선택·빼기 (목록 위임) */
+  if (bskB.list) bskB.list.addEventListener('change', function (e) {
+    var c = e.target;
+    if (!c || c.type !== 'checkbox') return;
+    var i = parseInt(c.getAttribute('data-i'), 10);
+    if (!(i >= 0 && i < bsk.length)) return;
+    bsk[i].sel = !!c.checked;
+    bskSave(); bskSync();
+  });
+  if (bskB.list) bskB.list.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button[data-rm]') : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-rm'), 10);
+    if (!(i >= 0 && i < bsk.length)) return;
+    var t = bsk[i].title;
+    bsk.splice(i, 1);
+    bskSave(); bskRender(); bskMarkAll();
+    flash('바구니에서 뺐습니다 — ' + (t.length > 26 ? t.slice(0, 25) + '…' : t));
+  });
+
+  /* 일괄 내보내기: BibTeX (선택 항목) */
+  function bskBibText() {
+    var items = bskSel();
+    var lines = ['% Europeana — 해외 기록 연구 바구니 (Global Archive Monitor)',
+      '% 선택 ' + items.length + '건 / 담은 전체 ' + bsk.length + '건 · 내보낸 시각 ' + isoTimestamp(),
+      '% 출처: Europeana Search API v2 — https://www.europeana.eu',
+      '% 원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 확인하십시오.'];
+    var used = {};
+    items.forEach(function (it, i) {
+      var txt = bibItem(it);
+      var m = txt.match(/^@misc\{([^,\n]+),/);
+      var base = m ? m[1] : ('europeana-basket-' + (i + 1));
+      var key = base, n = 2;
+      while (used[key]) { key = base + '-' + (n++); }
+      used[key] = true;
+      if (m && key !== base) txt = '@misc{' + key + ',' + txt.slice(m[0].length);
+      lines.push('% [' + (i + 1) + '] 담은 검색어: "' + String(it.q || '—').replace(/[\r\n]+/g, ' ') + '"');
+      lines.push(txt);
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  /* 일괄 내보내기: RIS (선택 항목) */
+  function bskRisItem(it) {
+    var out = [];
+    out.push(risTag('TY', RIS_TY[String(it.type || '').toUpperCase()] || 'GEN'));
+    out.push(risTag('TI', citeTitle(it)));
+    if (it.provider) { out.push(risTag('AU', it.provider)); out.push(risTag('PB', it.provider)); }
+    if (it.year) out.push(risTag('PY', it.year));
+    if (it.country) out.push(risTag('CY', countryName(it.country)));
+    out.push(risTag('UR', europeanaUrl(it)));
+    if (it.link && it.link !== europeanaUrl(it)) out.push(risTag('UR', it.link));
+    out.push(risTag('DB', 'Europeana'));
+    if (it.guid) out.push(risTag('AN', it.guid));
+    out.push(risTag('N1', ['Europeana', it.type, countryName(it.country),
+      it.rights ? '권리: ' + it.rights : ''].filter(Boolean).join(' · ')));
+    out.push(risTag('N1', '바구니 검색어: "' + (it.q || '') + '" · 담은 시각: ' + (it.at || '') + ' KST'));
+    out.push(risTag('N1', '내보낸 시각: ' + kstNow() + ' KST · Europeana Search API v2'));
+    out.push('ER  - ');
+    return out.join('\r\n') + '\r\n';
+  }
+  function bskRisText() {
+    var items = bskSel();
+    var out = [];
+    items.forEach(function (it) { out.push(bskRisItem(it)); });
+    return '\ufeff' + out.join('\r\n');
+  }
+
+  /* 일괄 내보내기: 서지 보고서 (.doc · Word 호환 A4) */
+  function bskDocHtml() {
+    var items = bskSel();
+    var at = kstNow(), ymd = at.slice(0, 10);
+    var docNo = 'GAR-BSK-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var qs = [];
+    items.forEach(function (it) { if (it.q && qs.indexOf(it.q) < 0) qs.push(it.q); });
+    var cty = {}, typ = {};
+    items.forEach(function (it) {
+      if (it.country) cty[it.country] = (cty[it.country] || 0) + 1;
+      if (it.type) typ[it.type] = (typ[it.type] || 0) + 1;
+    });
+    function topOf(obj, n, labeler) {
+      return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, n)
+        .map(function (k) { return (labeler ? labeler(k) : k) + ' ' + obj[k] + '건'; }).join(' · ');
+    }
+    var metaRows = [
+      ['문서번호', docNo],
+      ['생성 시각', at + ' (KST, UTC+9)'],
+      ['선택 항목', fmt(items.length) + '건 / 바구니 전체 ' + fmt(bsk.length) + '건'],
+      ['담은 검색어', qs.length ? qs.map(function (q2) { return '“' + h(q2) + '”'; }).join(' · ') : '—'],
+      ['소장국 분포', topOf(cty, 5, countryName) || '—'],
+      ['자료유형 분포', topOf(typ, 5) || '—'],
+      ['데이터 출처', 'Europeana Search API v2 · https://www.europeana.eu'],
+      ['생성 방식', '브라우저 로컬 생성 (Blob · UTF-8) — 서버·외부 전송 0B']
+    ];
+    var metaHtml = metaRows.map(function (r) {
+      return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+    }).join('');
+    var bibHtml = items.map(function (it, i) {
+      return '<p class="ent">' + (i + 1) + '. ' + h(kciItem(it)) + '</p>';
+    }).join('');
+    var rowsHtml = items.map(function (it, i) {
+      return '<tr><td class="c">' + (i + 1) + '</td><td>' + h(citeTitle(it)) + '</td>' +
+        '<td>' + h(it.provider || '—') + '</td><td>' + h(it.type || '—') + '</td>' +
+        '<td>' + h(countryName(it.country) || '—') + '</td><td class="c">' + h(it.year || '—') + '</td>' +
+        '<td>' + h(it.rights || '—') + '</td></tr>';
+    }).join('');
+
+    return '\ufeff<!DOCTYPE html>\n' +
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40" lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="ProgId" content="Word.Document">\n' +
+      '<meta name="Generator" content="Global Archive Research Monitor">\n' +
+      '<title>해외 기록 연구 바구니 서지 목록 — ' + fmt(items.length) + '건 (' + ymd + ')</title>\n' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
+      '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
+      '<style>\n' +
+      '@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 56.7pt 56.7pt 56.7pt;mso-page-orientation:portrait;' +
+      'mso-header-margin:28.3pt;mso-footer-margin:28.3pt}\n' +
+      'div.WordSection1{page:WordSection1}\n' +
+      'body{font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;font-size:10.5pt;color:#111;line-height:1.6}\n' +
+      'h1{font-size:20pt;text-align:center;letter-spacing:2pt;margin:0 0 4pt;font-weight:700}\n' +
+      '.sub{text-align:center;font-size:9pt;color:#666;letter-spacing:.04em;margin:0 0 14pt}\n' +
+      '.rule{border:0;border-top:1.5pt solid #111;margin:0 0 12pt}\n' +
+      'h2{font-size:12pt;margin:18pt 0 7pt;padding-bottom:3pt;border-bottom:0.75pt solid #999;page-break-after:avoid;mso-pagination:keep-with-next}\n' +
+      'table{border-collapse:collapse;width:100%}\n' +
+      'table.meta td{border:0.5pt solid #bbb;padding:3.5pt 6pt;font-size:9.5pt;vertical-align:top}\n' +
+      'table.meta td.k{width:26%;background:#f2f0ea;font-weight:700;color:#333}\n' +
+      'table.grid th{border:0.5pt solid #999;background:#efebe1;padding:3.5pt 5pt;font-size:9pt;font-weight:700}\n' +
+      'table.grid td{border:0.5pt solid #bbb;padding:3pt 5pt;font-size:9pt;vertical-align:top}\n' +
+      'table.grid td.c{text-align:center;white-space:nowrap}\n' +
+      '.ent{margin:0 0 8pt;font-size:9.5pt;line-height:1.6;page-break-inside:avoid}\n' +
+      '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
+      '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n' +
+      '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
+      '<h1>해외 기록 연구 바구니 — 서지 목록</h1>\n' +
+      '<p class="sub">GLOBAL ARCHIVE RESEARCH BASKET · Europeana Search API v2</p>\n' +
+      '<hr class="rule">\n' +
+      '<h2>1. 바구니 개요</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
+      '<h2>2. 선택 항목 서지 (KCI 형식)</h2>\n' +
+      (bibHtml || '<p class="note">선택된 항목이 없습니다.</p>') + '\n' +
+      '<h2>3. 항목별 상세</h2>\n' +
+      (rowsHtml
+        ? '<table class="grid"><thead><tr><th style="width:6%">번호</th><th>제목</th><th style="width:16%">발행처</th>' +
+          '<th style="width:10%">유형</th><th style="width:12%">국가</th><th style="width:8%">연도</th>' +
+          '<th style="width:16%">권리</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+        : '<p class="note">선택된 항목이 없습니다.</p>') + '\n' +
+      '<h2>4. 이용 안내</h2>\n' +
+      '<p class="note">① 본 목록은 Europeana Search API v2가 돌려준 공개 메타데이터만 담았으며, 원문과 이미지는 저장하지 않았습니다.</p>\n' +
+      '<p class="note">② 바구니는 여러 검색·비교에서 고른 항목의 누적이며, 이 문서에는 그중 선택된 ' + fmt(items.length) + '건만 실었습니다.</p>\n' +
+      '<p class="note">③ 원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 반드시 확인하십시오.</p>\n' +
+      '<p class="note">④ 담기·선택·내보내기는 모두 브라우저 안에서 끝나며 서버로 보내는 바이트는 0B입니다(localStorage 저장 · Blob 다운로드).</p>\n' +
+      '<p class="note">⑤ 시각은 한국 표준시(KST, UTC+9) 기준입니다.</p>\n' +
+      '<p class="foot">Global Archive Research Monitor · changgi.github.io/global-archive-research-monitor · ' +
+      docNo + ' · — 끝 —</p>\n</div>\n</body>\n</html>';
+  }
+
+  if (bskB.bib) bskB.bib.addEventListener('click', function () {
+    var n = bskSel().length;
+    if (!n) { flash('선택한 항목이 없습니다 — 목록에서 내보낼 항목을 골라 주세요'); return; }
+    download('europeana-basket-' + n + 'items-' + stamp() + '.bib', bskBibText(),
+      'application/x-bibtex;charset=utf-8', '바구니 BibTeX ' + n + '건');
+  });
+  if (bskB.ris) bskB.ris.addEventListener('click', function () {
+    var n = bskSel().length;
+    if (!n) { flash('선택한 항목이 없습니다 — 목록에서 내보낼 항목을 골라 주세요'); return; }
+    download('europeana-basket-' + n + 'items-' + stamp() + '.ris', bskRisText(),
+      'application/x-research-info-systems;charset=utf-8', '바구니 RIS ' + n + '건');
+  });
+  if (bskB.doc) bskB.doc.addEventListener('click', function () {
+    var n = bskSel().length;
+    if (!n) { flash('선택한 항목이 없습니다 — 목록에서 내보낼 항목을 골라 주세요'); return; }
+    download('europeana-basket-' + n + 'items-' + stamp() + '.doc', bskDocHtml(),
+      'application/msword;charset=utf-8', '바구니 서지 보고서 ' + n + '건');
+  });
+
+  bsk = bskLoad();
+  bskRender();
 
   /* ── 해외 아카이브 조사 보고서 (.doc · Word 호환 A4) ─────── */
   function h(s) {
@@ -2501,7 +2964,7 @@ python scripts/europeana_collect.py \
           '<span class="tx"><span class="t">' + esc(it.title) + '</span>' +
           '<span class="m">' + esc(meta || '연도 미상') + '</span>' +
           '<span class="m">' + esc(it.provider) + '</span></span></a>' +
-          citeBar(it, i, cls) + '</div>';
+          citeBar(it, i, cls, res.q) + '</div>';
       }).join('');
       return '<div>' + head + '<div class="cmp-list">' + list + '</div></div>';
     }
@@ -2565,6 +3028,7 @@ python scripts/europeana_collect.py \
       Array.prototype.forEach.call(cArt.querySelectorAll('img'), function (im) {
         im.addEventListener('error', function () { im.style.visibility = 'hidden'; });
       });
+      bskMarkAll();
 
       cmpLast = { A: resA, B: resB, sa: sa, sb: sb, at: kstNow() };
       cDoc.disabled = false;
@@ -2860,6 +3324,11 @@ python scripts/europeana_collect.py \
       download(name, cmpCsvText(), 'text/csv;charset=utf-8', '비교표 CSV');
     });
     bindCite(cArt, function (b) {
+      if (!cmpLast) return null;
+      var res = b.getAttribute('data-side') === 'b' ? cmpLast.B : cmpLast.A;
+      return (res.d.items || [])[parseInt(b.getAttribute('data-i'), 10)];
+    });
+    bindBasket(cArt, function (b) {
       if (!cmpLast) return null;
       var res = b.getAttribute('data-side') === 'b' ? cmpLast.B : cmpLast.A;
       return (res.d.items || [])[parseInt(b.getAttribute('data-i'), 10)];
