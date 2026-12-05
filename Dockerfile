@@ -24,4 +24,5 @@ EXPOSE 3200
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
   CMD curl -f http://localhost:3200/health || exit 1
 
-CMD ["node", "--loader", "tsx", "src/index.ts"]
+# tsx 4.x는 --loader 대신 --import로 로드해야 한다 (Node 20.6+)
+CMD ["node", "--import", "tsx", "src/index.ts"]
