@@ -7,8 +7,12 @@ FROM node:22-slim
 WORKDIR /app
 
 # Dependencies
+# 주의: --ignore-scripts로 설치하면 better-sqlite3 네이티브 바이너리가 없어
+# sql.js 폴백으로 떨어지고, 폴백 어댑터가 미완성이라 서버가 기동 직후 죽는다.
+# node:22-slim에서는 prebuild-install이 미리 빌드된 바이너리를 내려받으므로
+# 설치 스크립트를 그대로 실행한다.
 COPY package*.json ./
-RUN npm install --ignore-scripts && npm install sql.js
+RUN npm install --no-audit --no-fund
 
 # Source
 COPY . .
