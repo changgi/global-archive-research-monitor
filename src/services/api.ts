@@ -2063,14 +2063,14 @@ apiRouter.post('/hub/curriculum/design', async (req, res) => {
 
 apiRouter.post('/hub/sns/carousel', async (req, res) => {
   try {
-    const { generateCarousel } = await import('../../skills/sns/content-generator.js');
+    const { generateCarousel } = await import('../../skills/sns-content/scripts/content-generator.js');
     res.json(generateCarousel(req.body.topic, req.body.points || [], req.body.style));
   } catch (err: any) { res.status(500).json({ error: err.message }); }
 });
 
 apiRouter.post('/hub/sns/thread', async (req, res) => {
   try {
-    const { generateThread } = await import('../../skills/sns/content-generator.js');
+    const { generateThread } = await import('../../skills/sns-content/scripts/content-generator.js');
     res.json(generateThread(req.body.topic, req.body.points || []));
   } catch (err: any) { res.status(500).json({ error: err.message }); }
 });

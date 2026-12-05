@@ -37,3 +37,23 @@ export function generateThread(topic: string, points: string[]): SNSContent {
   ];
   return { platform:'twitter', type:'thread', slides, caption:topic, hashtags:['#AI','#기록관리'], callToAction:'RT!' };
 }
+
+/* ── 스킬 진입점 ─────────────────────────────────────────────── */
+export interface SNSRequest {
+  action: 'carousel' | 'thread';
+  topic: string;
+  points: string[];
+  style?: 'dark' | 'light';
+}
+
+export async function execute(input: SNSRequest): Promise<SNSContent> {
+  const points = Array.isArray(input.points) ? input.points : [];
+  switch (input.action) {
+    case 'carousel':
+      return generateCarousel(input.topic, points, input.style || 'dark');
+    case 'thread':
+      return generateThread(input.topic, points);
+    default:
+      throw new Error(`알 수 없는 sns-content 액션: ${String(input.action)}`);
+  }
+}
