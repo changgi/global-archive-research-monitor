@@ -12,7 +12,9 @@ WORKDIR /app
 # node:22-slim에서는 prebuild-install이 미리 빌드된 바이너리를 내려받으므로
 # 설치 스크립트를 그대로 실행한다.
 COPY package*.json ./
-RUN npm install --no-audit --no-fund
+# postinstall(check-sqlite.js)이 의존성 설치 단계에서 돌기 때문에 먼저 복사한다.
+COPY scripts/check-sqlite.js scripts/
+RUN npm ci --no-audit --no-fund
 
 # Source
 COPY . .
