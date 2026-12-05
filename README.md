@@ -28,6 +28,12 @@ python scripts/europeana_report.py docs/data/europeana.json
 - **해외 기록 연구 바구니 (🧺 다중 검색 큐레이션)**: 검색·비교 카드의 **🧺 담기**로 관심 기록을 여러 검색에 걸쳐
   누적하고, 체크박스·전체 선택/해제로 고른 항목만 **BibTeX(.bib)**·**RIS(.ris)**·**서지 보고서(.doc)** 로 일괄 내려받습니다.
   바구니는 이 브라우저의 localStorage에만 저장되고 외부로 보내는 바이트는 **0B**입니다.
+- **소장처별 열람·복제 가이드 (🏛 8곳)**: Europeana·Gallica(BnF)·Deutsche Fotothek(SLUB)·BSB(MDZ)·British Library·
+  Library of Congress·스웨덴 세계문화박물관·덴마크 왕립도서관의 원문 열람 경로, 고해상도 복제 신청(요금·소요 기간·연락처),
+  권리 조건(CC·RightsStatements)을 카드로 정리했습니다. 바구니·검색 결과에 잠힌 소장처는 자동으로 표시됩니다.
+- **수집·활용 계획서 (.doc · A4)**: 고른 항목과 연구 목적·기간을 넣으면 수집 대상 목록, 소장처별 권리·이용하락 요약,
+  출장/원격 열람 체크리스트, 추진 일정, 예산 개요(추정), 결재란, KCI 서지 붙임을 갖춘 Word 호환 문서를 만듭니다.
+  UTF-8 BOM · 브라우저 로컬 생성(외부 전송 0B).
 - 전체 설명·데이터 사전·한계: [`docs/europeana-monitor.md`](docs/europeana-monitor.md)
 - 최신 보고서: [`docs/data/europeana-report-2026-12-05.md`](docs/data/europeana-report-2026-12-05.md)
 - 키 발급(무료): <https://pro.europeana.eu/page/get-api> · 키가 없으면 데모 키로 소규모 확인만 가능
