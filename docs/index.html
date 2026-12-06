@@ -2279,7 +2279,7 @@ python scripts/europeana_collect.py \
     var head = ['title', 'year', 'country', 'type', 'provider', 'link', 'europeana_item', 'rights', 'query', 'retrieved'];
     var at = isoTimestamp();
     var rows = (last ? last.d.items : []).map(function (it) {
-      return [it.title, it.year, it.country, it.type, it.provider, it.link, it.guid, it.rights, last.q, at];
+      return [citeTitle(it), it.year, it.country, it.type, it.provider, it.link, it.guid, it.rights, last.q, at];
     });
     return '\ufeff' + [head].concat(rows).map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
   }
@@ -2303,7 +2303,7 @@ python scripts/europeana_collect.py \
       var n = 2;
       while (used[key]) { key = bibKey(it, i) + '-' + (n++); }
       used[key] = true;
-      var f = ['  title = {' + bibEscape(it.title) + '}'];
+      var f = ['  title = {' + bibEscape(citeTitle(it)) + '}'];
       if (it.provider) f.push('  author = {{' + bibEscape(it.provider) + '}}');
       if (it.year) f.push('  year = {' + bibEscape(it.year) + '}');
       if (it.link) f.push('  howpublished = {\\url{' + String(it.link).replace(/[{}]/g, '') + '}}');
@@ -2325,7 +2325,7 @@ python scripts/europeana_collect.py \
     var out = [];
     last.d.items.forEach(function (it) {
       out.push(risTag('TY', RIS_TY[String(it.type || '').toUpperCase()] || 'GEN'));
-      out.push(risTag('TI', it.title));
+      out.push(risTag('TI', citeTitle(it)));
       if (it.provider) { out.push(risTag('AU', it.provider)); out.push(risTag('PB', it.provider)); }
       if (it.year) out.push(risTag('PY', it.year));
       if (it.country) out.push(risTag('CY', it.country));
