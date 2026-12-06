@@ -31,6 +31,10 @@ python scripts/europeana_report.py docs/data/europeana.json
 - **소장처별 열람·복제 가이드 (🏛 8곳)**: Europeana·Gallica(BnF)·Deutsche Fotothek(SLUB)·BSB(MDZ)·British Library·
   Library of Congress·스웨덴 세계문화박물관·덴마크 왕립도서관의 원문 열람 경로, 고해상도 복제 신청(요금·소요 기간·연락처),
   권리 조건(CC·RightsStatements)을 카드로 정리했습니다. 바구니·검색 결과에 잠힌 소장처는 자동으로 표시됩니다.
+- **KO / EN 전환**: 상단 토글로 화면 언어를 바꿉니다(주소 `?lang=en`으로도 고정). 소장처 가이드·비교 대시보드·
+  연구 바구니·수집 계획 폼과 조사 보고서가 영어로 표시되며, 선택은 localStorage(`garLang`)에 남습니다.
+- **📑 통합 연구 보고서 (.doc · A4)**: 화면의 두 키워드 비교(요약·소장국·언어·연대·유형 비교표·대표 자료)와
+  바구니 선택 항목을 한 편으로 묶고, **한국어 / English**를 골라 생성합니다. UTF-8 BOM · 외부 전송 0B.
 - **수집·활용 계획서 (.doc · A4)**: 고른 항목과 연구 목적·기간을 넣으면 수집 대상 목록, 소장처별 권리·이용하락 요약,
   출장/원격 열람 체크리스트, 추진 일정, 예산 개요(추정), 결재란, KCI 서지 붙임을 갖춘 Word 호환 문서를 만듭니다.
   UTF-8 BOM · 브라우저 로컬 생성(외부 전송 0B).
