@@ -2319,12 +2319,12 @@ python scripts/europeana_collect.py \
     return String(it.full || it.title || '').trim() || T('(제목 없음)', '(untitled)');
   }
   /* COUNTRY facet은 ISO 2자리 코드라 인용문에서는 한글 국가명으로 풀어 쓴다. */
-  function countryName(c) {
+  function countryName(c, lang) {
     var code = String(c == null ? '' : c).trim().toUpperCase();
     if (!/^[A-Z]{2}$/.test(code)) return String(c == null ? '' : c).trim();
     try {
       if (Intl && Intl.DisplayNames) {
-        var n = new Intl.DisplayNames([T('ko', 'en')], { type: 'region' }).of(code);
+        var n = new Intl.DisplayNames([lang || T('ko', 'en')], { type: 'region' }).of(code);
         if (n) return n;
       }
     } catch (e) { /* 표시명 API가 없는 브라우저는 코드 그대로 */ }
@@ -2332,21 +2332,21 @@ python scripts/europeana_collect.py \
   }
   var KST_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
-  function kstDateKo() {
+  function kstDateKo(lang) {
     var d = new Date(Date.now() + 9 * 3600 * 1000);
-    if (window.GAR_LANG === 'en') return d.getUTCDate() + ' ' + KST_MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    if ((lang || window.GAR_LANG) === 'en') return d.getUTCDate() + ' ' + KST_MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
     return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
   }
   /* KCI 등재지 참고문헌 관행 — 저자명 (발행연도). 자료명 [자료유형]. 발행지: 발행처. 출처. 검색일. URL */
-  function kciItem(it) {
-    var en = window.GAR_LANG === 'en';
+  function kciItem(it, lang) {
+    var en = (lang || window.GAR_LANG) === 'en';
     var prov = String(it.provider || '').trim() || (en ? '[publisher unknown]' : '[발행처불명]');
     var year = String(it.year || '').trim();
     var type = (en ? CITE_TYPE_EN : CITE_TYPE_KO)[String(it.type || '').toUpperCase()] || (en ? 'digital object' : '디지털 자료');
-    var place = it.country ? (countryName(it.country) || (en ? '[place unknown]' : '[발행지불명]')) : (en ? '[place unknown]' : '[발행지불명]');
+    var place = it.country ? (countryName(it.country, en ? 'en' : 'ko') || (en ? '[place unknown]' : '[발행지불명]')) : (en ? '[place unknown]' : '[발행지불명]');
     return prov + ' ' + (year ? '(' + year + ')' : (en ? '[n.d.]' : '[발행년불명]')) + '. ' +
       citeTitle(it) + ' [' + type + ']. ' + place + ': ' + prov +
-      '. Europeana. ' + T('검색일: ', 'accessed ') + kstDateKo() + '. ' + europeanaUrl(it);
+      '. Europeana. ' + (en ? 'accessed ' : '검색일: ') + kstDateKo(lang) + '. ' + europeanaUrl(it);
   }
   function bibItem(it) {
     var f = ['  title = {' + bibEscape(citeTitle(it)) + '}'];
@@ -3261,7 +3261,7 @@ python scripts/europeana_collect.py \
     function partRows(st, key) {
       var box = st[key];
       return (box && box.parts ? box.parts : []).filter(function (r) { return !r.other && r.count > 0; })
-        .map(function (r) { return { label: r.label, count: r.count, share: r.share }; });
+        .map(function (r) { return { label: r.label, raw: r.raw, count: r.count, share: r.share }; });
     }
     function ratioOf(a, b) {
       if (!a || !b) return null;
@@ -4149,14 +4149,15 @@ python scripts/europeana_collect.py \
     if (/other|unknown/.test(s)) return 'check the terms';
     return raw.length > 48 ? raw.slice(0, 45) + '…' : raw;
   }
-  function rightsBrief(items) {
+  function rightsBrief(items, lang) {
+    var en = (lang || window.GAR_LANG) === 'en';
     var m = {};
     items.forEach(function (it) {
-      var k = T(rightsKo(it.rights), rightsEn(it.rights));
+      var k = en ? rightsEn(it.rights) : rightsKo(it.rights);
       m[k] = (m[k] || 0) + 1;
     });
     return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; })
-      .map(function (k) { return k + ' ' + m[k] + T('건', ''); }).join(' · ');
+      .map(function (k) { return k + ' ' + m[k] + (en ? '' : '건'); }).join(' · ');
   }
 
   /* ── 가이드 렌더 ─────────────────────────────────────────── */
@@ -4512,19 +4513,24 @@ python scripts/europeana_collect.py \
   /* ── 📑 통합 연구 보고서 — 비교 + 바구니 (.doc · A4) ───────── */
   /* 비교 모듈의 지역 함수는 블록 스코프라, 통합 보고서용 사본을 둔다. */
   function intgRatio(a, b) { if (!a || !b) return null; return a >= b ? a / b : b / a; }
-  function intgRatioLabel(a, b) {
+  function intgRatioLabel(a, b, en) {
     var r = intgRatio(a, b);
     if (r == null) return '—';
-    if (r < 1.08) return T('≈ 같은 규모', '≈ same scale');
+    if (r < 1.08) return en ? '≈ same scale' : '≈ 같은 규모';
     return (a > b ? 'A' : 'B') + ' ×' + (r >= 100 ? Math.round(r) : r.toFixed(1));
   }
-  function intgCnt(x) {
-    return x.nCountries >= 10 ? T('10개국+', '10+ countries') : x.nCountries + T('개국', ' countries');
+  function intgCnt(x, en) {
+    if (en) return x.nCountries >= 10 ? '10+ countries' : x.nCountries + ' countries';
+    return x.nCountries >= 10 ? '10개국+' : x.nCountries + '개국';
+  }
+  function intgLangName(code, en) {
+    var c = String(code || '').toLowerCase();
+    return en ? (LANG_EN[c] || c.toUpperCase()) : (LANG_NAME[c] || c.toUpperCase());
   }
   function intgPartRows(st, key) {
     var box = st[key];
     return (box && box.parts ? box.parts : []).filter(function (r) { return !r.other && r.count > 0; })
-      .map(function (r) { return { label: r.label, count: r.count, share: r.share }; });
+      .map(function (r) { return { label: r.label, raw: r.raw, count: r.count, share: r.share }; });
   }
   function intgVerdict(A, B, sa, sb, en) {
     var r = intgRatio(sa.total, sb.total);
@@ -4675,13 +4681,13 @@ python scripts/europeana_collect.py \
         : '최대 소장국은 A ' + h(cmp.sa.topC.label) + ' ' + sh1(cmp.sa.topC.share) + '%, B ' + h(cmp.sb.topC.label) + ' ' + sh1(cmp.sb.topC.share) + '%입니다.');
     }
     findings.push(en
-      ? 'The basket holds ' + fmt(items.length) + ' selected records from ' + fmt(bkInstN) + ' holding institutions' +
+      ? 'The basket holds ' + fmt(items.length) + (items.length === 1 ? ' selected record from ' : ' selected records from ') + fmt(bkInstN) + (bkInstN === 1 ? ' holding institution' : ' holding institutions') +
         (items.length ? '; types: ' + (function () { var m = {}; items.forEach(function (it) { var k = it.type || '—'; m[k] = (m[k] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return k + ' ' + m[k]; }).join(', ') + '.'; })() : '.')
       : '바구니에는 ' + fmt(bkInstN) + '개 소장처의 기록 ' + fmt(items.length) + '건을 선택해 두었습니다' +
         (items.length ? '; 유형은 ' + (function () { var m = {}; items.forEach(function (it) { var k = it.type || '—'; m[k] = (m[k] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return k + ' ' + m[k]; }).join(', ') + '.'; })() : '.'));
     if (items.length) findings.push(en
-      ? 'Rights of the selected items: ' + rightsBrief(items) + '.'
-      : '선택 항목의 권리: ' + rightsBrief(items) + '.');
+      ? 'Rights of the selected items: ' + rightsBrief(items, 'en') + '.'
+      : '선택 항목의 권리: ' + rightsBrief(items, 'ko') + '.');
     var findingsHtml = findings.map(function (f) { return '<p class="note">• ' + f + '</p>'; }).join('');
 
     /* 3–5. 비교 */
@@ -4689,13 +4695,13 @@ python scripts/europeana_collect.py \
     if (cmp) {
       var sa = cmp.sa, sb = cmp.sb, nameA = h(cmp.A.q), nameB = h(cmp.B.q);
       function holderTxt(x) { return x.topC ? h(x.topC.label) + ' ' + fmt(x.topC.count) + (en ? ' (' : '건 (') + sh1(x.topC.share) + '%)' : '—'; }
-      function langTxt(x) { return x.topL ? h(x.topL.label) + ' ' + sh1(x.topL.share) + '%' : '—'; }
-      function peakTxt(x) { return x.peak ? h(x.peak.label) + ' — ' + fmt(x.peak.count) + (en ? ' records (' : '건 (') + (x.dated ? sh1(x.peak.count / x.dated) : '0.0') + (en ? '% of dated)' : '% of dated)') : '—'; }
+      function langTxt(x) { return x.topL ? h(intgLangName(x.topL.raw || x.topL.label, en)) + ' ' + sh1(x.topL.share) + '%' : '—'; }
+      function peakTxt(x) { return x.peak ? h(x.peak.label) + ' — ' + fmt(x.peak.count) + (en ? ' records (' + (x.dated ? sh1(x.peak.count / x.dated) : '0.0') + '% of dated)' : '건 (연도 확인분 ' + (x.dated ? sh1(x.peak.count / x.dated) : '0.0') + '%)') : '—'; }
       function typeTxt(x) { return x.topT ? h(x.topT.label) + ' ' + sh1(x.topT.share) + '%' : '—'; }
       var vals = [
-        [fmt(sa.total), fmt(sb.total), intgRatioLabel(sa.total, sb.total)],
-        [fmt(sa.matched), fmt(sb.matched), intgRatioLabel(sa.matched, sb.matched)],
-        [intgCnt(sa), intgCnt(sb), '—'],
+        [fmt(sa.total), fmt(sb.total), intgRatioLabel(sa.total, sb.total, en)],
+        [fmt(sa.matched), fmt(sb.matched), intgRatioLabel(sa.matched, sb.matched, en)],
+        [intgCnt(sa, en), intgCnt(sb, en), '—'],
         [holderTxt(sa), holderTxt(sb), '—'],
         [langTxt(sa), langTxt(sb), '—'],
         [peakTxt(sa), peakTxt(sb), '—'],
@@ -4710,8 +4716,10 @@ python scripts/europeana_collect.py \
         var n = Math.max(pa.length, pb.length, 1), body = '';
         for (var i = 0; i < n; i++) {
           var x = pa[i], y = pb[i];
-          body += '<tr><td class="c">' + (i + 1) + '</td><td>' + (x ? h(x.label) : '—') + '</td><td class="n">' + (x ? fmt(x.count) : '—') +
-            '</td><td class="n">' + (x ? sh1(x.share) + '%' : '—') + '</td><td>' + (y ? h(y.label) : '—') +
+          var xl = x ? (key === 'lang' ? intgLangName(x.raw || x.label, en) : x.label) : '—';
+          var yl = y ? (key === 'lang' ? intgLangName(y.raw || y.label, en) : y.label) : '—';
+          body += '<tr><td class="c">' + (i + 1) + '</td><td>' + h(xl) + '</td><td class="n">' + (x ? fmt(x.count) : '—') +
+            '</td><td class="n">' + (x ? sh1(x.share) + '%' : '—') + '</td><td>' + h(yl) +
             '</td><td class="n">' + (y ? fmt(y.count) : '—') + '</td><td class="n">' + (y ? sh1(y.share) + '%' : '—') + '</td></tr>';
         }
         return '<table class="grid pair"><thead><tr><th colspan="4">A · ' + nameA + ' — ' + title + '</th><th colspan="3">B · ' + nameB + ' — ' + title + '</th></tr>' +
@@ -4741,11 +4749,11 @@ python scripts/europeana_collect.py \
 
     /* 6. 바구니 서지 */
     var bibHtml = items.map(function (it, i) {
-      return '<p class="ent">' + (i + 1) + '. ' + h(kciItem(it)) + '</p>';
+      return '<p class="ent">' + (i + 1) + '. ' + h(kciItem(it, en ? 'en' : 'ko')) + '</p>';
     }).join('') || '<p class="note">' + L.noItems + '</p>';
     var rowsHtml = items.map(function (it, i) {
       return '<tr><td class="c">' + (i + 1) + '</td><td>' + h(citeTitle(it)) + '</td><td>' + h(it.provider || '—') + '</td>' +
-        '<td>' + h(it.type || '—') + '</td><td>' + h(countryName(it.country) || '—') + '</td><td class="c">' + h(it.year || '—') + '</td>' +
+        '<td>' + h(it.type || '—') + '</td><td>' + h(countryName(it.country, en ? 'en' : 'ko') || '—') + '</td><td class="c">' + h(it.year || '—') + '</td>' +
         '<td>' + h(it.rights || '—') + '</td></tr>';
     }).join('');
 
@@ -4756,7 +4764,7 @@ python scripts/europeana_collect.py \
       var v = (en && INST_EN[id]) ? INST_EN[id] : x;
       var mine = inst.ids[id].items;
       return '<p class="note"><b>' + h(v.name) + '</b> — ' + h(v.short) + '<br>' +
-        L.rights + ': ' + h(rightsBrief(mine)) + '<br>' +
+        L.rights + ': ' + h(rightsBrief(mine, en ? 'en' : 'ko')) + '<br>' +
         L.lead + ': ' + h(v.lead) + (x.contact ? ' · ' + L.contact + ': ' + h(x.contact) : '') + '<br>' +
         '<span class="url">' + h(x.links[1] ? x.links[1][1] : x.links[0][1]) + '</span></p>';
     }).join('') || '<p class="note">—</p>';
