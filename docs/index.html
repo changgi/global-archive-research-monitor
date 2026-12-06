@@ -488,6 +488,19 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
 @media(max-width:640px){.intg-go{margin-left:0;width:100%}.intg-scope{flex:1 1 100%}}
 .intg-locked{opacity:.55}
 @media(max-width:760px){.intg-seg button{min-height:44px;padding:9px 14px}}
+/* 📦 research package (.zip) */
+.pkg-bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;
+  padding-top:12px;border-top:1px dashed var(--line)}
+.pkg-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);font-weight:800;white-space:nowrap}
+.pkg-scope{font-size:13px;color:var(--sub);flex:1 1 240px;min-width:0;line-height:1.55;word-break:keep-all}
+.pkg-scope b{color:var(--cream);font-weight:800}
+.pkg-go{margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
+.pkg-go small{display:block;font-size:9.5px;letter-spacing:.02em;opacity:.8;font-weight:700}
+.pkg-man{font-family:var(--mono);font-size:10.5px;letter-spacing:.01em;color:var(--sub2);
+  line-height:1.75;margin-top:8px;word-break:keep-all}
+.pkg-man b{color:var(--gold);font-weight:700}
+@media(max-width:640px){.pkg-go{margin-left:0;width:100%}.pkg-scope{flex:1 1 100%}}
 .bsk-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;
   max-height:460px;overflow:auto;min-width:0;font-size:16px}
 .bsk-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 10px;align-items:start;
@@ -740,7 +753,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
     <div class="head rv">
       <span class="num">01</span>
       <h2 data-en="Live keyword search — <span class=&quot;g&quot;>ask Europeana right now</span>">실시간 키워드 검색 — <span class="g">지금 Europeana에 물어보기</span></h2>
-      <p data-en="Type a keyword and this browser calls the Europeana Search API v2 directly. Counts, holding countries, periods, media types and featured objects update within seconds; if the API does not answer, the same query falls back to a measured snapshot built into the page. The <b>distribution summary</b> above the results shows the lay of the land — countries, languages, periods and types — and the media-type chips narrow the query to TEXT, IMAGE, VIDEO or SOUND only. What you see can be downloaded as <b>CSV (UTF-8 BOM)</b>, <b>BibTeX</b>, <b>RIS</b> or an <b>overseas archive research report (.doc)</b>. On a featured record, <b>📋 Cite</b> copies its reference in <b>KCI</b>, <b>BibTeX</b> or <b>RIS</b>. In <b>⚖️ Two keywords side by side</b> below, two names for one subject — <b>Joseon</b> and <b>Corea</b>, say — are measured with the same ruler and can be exported as a <b>comparison CSV (UTF-8 BOM)</b> or a <b>comparison report (.doc)</b>. Records you want to cite go into the <b>overseas records research basket</b> (below ⚖️) with <b>🧺 Add</b>, and only the <b>selected</b> ones are downloaded together as <b>.bib</b>, <b>.ris</b> or a <b>bibliography report (.doc)</b> — the basket lives only in this browser and sends <b>0B</b> outside.">키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
+      <p data-en="Type a keyword and this browser calls the Europeana Search API v2 directly. Counts, holding countries, periods, media types and featured objects update within seconds; if the API does not answer, the same query falls back to a measured snapshot built into the page. The <b>distribution summary</b> above the results shows the lay of the land — countries, languages, periods and types — and the media-type chips narrow the query to TEXT, IMAGE, VIDEO or SOUND only. What you see can be downloaded as <b>CSV (UTF-8 BOM)</b>, <b>BibTeX</b>, <b>RIS</b> or an <b>overseas archive research report (.doc)</b>. On a featured record, <b>📋 Cite</b> copies its reference in <b>KCI</b>, <b>BibTeX</b> or <b>RIS</b>. In <b>⚖️ Two keywords side by side</b> below, two names for one subject — <b>Joseon</b> and <b>Corea</b>, say — are measured with the same ruler and can be exported as a <b>comparison CSV (UTF-8 BOM)</b> or a <b>comparison report (.doc)</b>. Records you want to cite go into the <b>overseas records research basket</b> (below ⚖️) with <b>🧺 Add</b>, and only the <b>selected</b> ones are downloaded together as <b>.bib</b>, <b>.ris</b> or a <b>bibliography report (.doc)</b> — the basket lives only in this browser and sends <b>0B</b> outside. Everything gathered — the comparison, the basket, the bilingual report and the eight holding guides — also comes as one <b>📦 research package (six files, .zip)</b>.">키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
         건수·소장국·시대·유형과 대표 유물이 몇 초 만에 갱신되고, API가 응답하지 않으면
         같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다. 결과 위의 <b>분포 요약 바</b>에서 국가·언어·연대·유형의
         지형을 한눈에 보고, 자료유형 칩으로 TEXT·IMAGE·VIDEO·SOUND만 골라 볼 수 있습니다.
@@ -751,7 +764,8 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <b>비교표 CSV(UTF-8 BOM)</b>나 <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.
         인용할 기록은 카드의 <b>🧺 담기</b>로 <b>해외 기록 연구 바구니</b>(아래 ⚖️ 비교 다음)에 쌓아 두고,
         검색을 넘어 모은 것 중 <b>선택한 것만</b> <b>.bib</b>·<b>.ris</b>·<b>서지 보고서(.doc)</b>로 한 번에 내려받습니다 —
-        바구니는 이 브라우저 안에만 저장되고 외부로 나가는 바이트는 <b>0B</b>입니다.</p>
+        바구니는 이 브라우저 안에만 저장되고 외부로 나가는 바이트는 <b>0B</b>입니다.
+        비교·바구니·한영 보고서·소장처 가이드를 한 폴더로 받으려면 <b>📦 연구 패키지(.zip)</b>를 누르세요.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -888,6 +902,10 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
           <button type="button" class="exp-btn" id="bskBib" disabled title="선택한 항목을 BibTeX .bib로 내려받기" data-en-title="Download the selected items as a BibTeX .bib file">BibTeX<small>.bib</small></button>
           <button type="button" class="exp-btn" id="bskRis" disabled title="선택한 항목을 RIS .ris로 내려받기 — Zotero·EndNote 호환" data-en-title="Download the selected items as RIS .ris — Zotero / EndNote compatible">📖 RIS<small>.ris</small></button>
           <button type="button" class="exp-btn" id="bskDoc" disabled title="선택한 항목의 서지 보고서 — A4 Word 공문서" data-en-title="Bibliography report for the selected items — A4 Word document" data-en="📝 Bibliography report<small>.doc · A4</small>">📝 서지 보고서<small>.doc · A4</small></button>
+          <button type="button" class="exp-btn" id="bskPkg" data-pkg disabled
+            title="바구니 선택과 비교 결과를 6개 파일 ZIP 하나로 — 이 브라우저에서 조립, 외부 전송 0B"
+            data-en-title="Selected basket items and the comparison as one six-file ZIP — built in this browser, 0B sent outside"
+            data-en="📦 Package<small>.zip · 6 files</small>">📦 패키지<small>.zip · 6 files</small></button>
         </div>
         <span class="bsk-zero" title="바구니 기능은 어떠한 외부 요청도 보내지 않습니다" data-en-title="The basket sends no external requests" data-en="0B sent outside">외부 전송 0B</span>
       </div>
@@ -911,6 +929,15 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <span class="intg-scope" id="intgScope" aria-live="polite"></span>
         <button type="button" class="exp-btn intg-go" id="intgDoc" disabled>📄 <span id="intgGoLab" data-en="Download consolidated report">통합 보고서 내려받기</span><small>.doc · A4 · UTF-8 BOM</small></button>
       </div>
+      <div class="pkg-bar">
+        <span class="pkg-tag" data-en="📦 Research package">📦 연구 패키지</span>
+        <span class="pkg-scope" id="pkgScope" aria-live="polite">—</span>
+        <button type="button" class="exp-btn pkg-go" id="pkgZip" data-pkg disabled
+          title="비교표·서지·통합 보고서·소장처 가이드를 6개 파일 ZIP 하나로 (무압축 · 외부 전송 0B)"
+          data-en-title="Comparison table, bibliography, consolidated report and holding guides as one six-file ZIP (stored · 0B sent outside)"
+          data-en="📦 Download package<small>6 files · .zip</small>">📦 패키지 내려받기<small>6 files · .zip</small></button>
+      </div>
+      <p class="pkg-man" data-en="<b>00</b> read-me · <b>01</b> comparison CSV · <b>02</b> BibTeX · <b>03</b> RIS · <b>04</b> report (KO + EN) · <b>05</b> eight holding guides — stored ZIP · UTF-8 names (0x0800) · built in this browser"><b>00</b> 안내 · <b>01</b> 비교표 CSV · <b>02</b> BibTeX · <b>03</b> RIS · <b>04</b> 한영 통합 보고서 · <b>05</b> 소장처 가이드 8곳 — 무압축 ZIP · 파일명 UTF-8(0x0800) · 이 브라우저에서 조립</p>
       <p class="note live-foot" id="intgFoot"></p>
     </div>
   </div>
@@ -1170,7 +1197,7 @@ python scripts/europeana_collect.py \
       <span data-en="Data source Europeana · CC0 metadata">데이터 출처 Europeana · CC0 메타데이터</span>
       <span data-en="Licence CC0 · media per record">라이선스 CC0 · 미디어는 레코드별 조건</span>
       <span>© 2026 global-archive-research-monitor</span>
-      <span data-en="v3.5.0 · collected 2026-12-05 00:02 KST · updated 2026-12-06">v3.5.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
+      <span data-en="v3.6.0 · collected 2026-12-05 00:02 KST · updated 2026-12-06">v3.6.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
     </p>
   </div>
 </div></footer>
@@ -2997,9 +3024,8 @@ python scripts/europeana_collect.py \
     clearTimeout(flash.timer);
     flash.timer = setTimeout(function () { t.classList.remove('on'); }, 1900);
   }
-  function download(name, text, mime, label) {
+  function saveBlob(name, blob, label) {
     try {
-      var blob = new Blob([text], { type: mime });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -3015,6 +3041,9 @@ python scripts/europeana_collect.py \
     } catch (e) {
       flash(T('내보내기에 실패했습니다 — 다운로드를 막은 브라우저인지 확인하세요', 'Export failed — check whether the browser blocks downloads'));
     }
+  }
+  function download(name, text, mime, label) {
+    saveBlob(name, new Blob([text], { type: mime }), label);
   }
   function exportName(ext) {
     return 'europeana-' + fileSlug(last ? last.q : '') +
@@ -3179,6 +3208,7 @@ python scripts/europeana_collect.py \
 
   /* ── 두 검색어 나란히 비교 ───────────────────────────────── */
   var cmpState = null;   /* 마지막 비교 결과 — 통합 보고서가 읽는다 */
+  var cmpCsvForPackage = null;   /* 비교표 CSV 생성기 — 연구 패키지(.zip)가 쓴다 */
   var cRoot = document.getElementById('cmpRoot');
   if (cRoot) {
     var cA = document.getElementById('cmpA');
@@ -3530,6 +3560,7 @@ python scripts/europeana_collect.py \
       line([T('주의', 'Caution'), T('원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 확인하십시오.', 'Check the rights statement of each item before citing or reproducing the original.')]);
       return '\ufeff' + rows.join('\r\n') + '\r\n';
     }
+    cmpCsvForPackage = cmpCsvText;
 
     /* ── 비교 조사 보고서 (.doc · Word 호환 A4) ───────────────── */
     function cmpDocHtml() {
@@ -4547,6 +4578,7 @@ python scripts/europeana_collect.py \
   var intgLang = (window.GAR_LANG === 'en') ? 'en' : 'ko';
 
   function intgSync() {
+    pkgSync();
     if (!intgE || !intgE.root) return;
     var n = bskSel().length;
     var cmp = cmpState;
@@ -4588,7 +4620,8 @@ python scripts/europeana_collect.py \
     return { ids: ids, order: order, items: items, cmp: cmp };
   }
 
-  function intgDocHtml(lang) {
+  function intgDocHtml(lang, opts) {
+    opts = opts || {};
     var en = lang === 'en';
     var L = en ? {
       h1: 'Overseas archives — consolidated research report',
@@ -4650,7 +4683,7 @@ python scripts/europeana_collect.py \
       end: '끝'
     };
     var at = kstNow(), ymd = at.slice(0, 10);
-    var docNo = 'GAR-INT-' + (en ? 'EN' : 'KO') + '-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var docNo = opts.docNo || ('GAR-INT-' + (en ? 'EN' : 'KO') + '-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', ''));
     var items = bskSel();
     var cmp = cmpState;
     var inst = intgCounts();
@@ -4806,7 +4839,7 @@ python scripts/europeana_collect.py \
       '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
       '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n' +
       '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
-      '<h1>' + L.h1 + '</h1>\n<p class="sub">' + L.sub + '</p>\n<hr class="rule">\n' +
+      '<h1>' + L.h1 + '</h1>\n<p class="sub">' + L.sub + '</p>\n<hr class="rule">\n' + (opts.banner || '') +
       '<h2>' + L.s1 + '</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
       '<h2>' + L.s2 + '</h2>\n' + findingsHtml +
       (cmp ? cmpHtml : '<h2>' + L.s3 + '</h2>\n<p class="note">' + L.cmpNone + '</p>') +
@@ -4817,6 +4850,408 @@ python scripts/europeana_collect.py \
       '<p class="foot">Global Archive Research Monitor · global-archive.archives.ai.kr · ' + docNo + ' · — ' + L.end + ' —</p>\n' +
       '</div>\n</body>\n</html>';
   }
+
+  /* ── 📦 해외 기록 연구 패키지 (.zip) ────────────────────────
+     바구니 선택과 화면의 비교 결과를 6개 파일로 묶어 한 번에 내려받는다.
+     ZIP은 브라우저 안에서 직접 조립한다 — 무압축(store, method 0)이고
+     파일명은 UTF-8(general purpose flag 0x0800)이라 Windows·macOS에서 한글 이름이 깨지지 않는다.
+     서버로 나가는 요청도 바이트도 없다(외부 전송 0B). */
+  var PKG_CRC = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function pkgCrc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = PKG_CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  /* store(무압축) ZIP — 로컬 헤더 + 중앙 디렉터리 + EOCD. */
+  function pkgZip(files) {
+    var enc = new TextEncoder();
+    var now = new Date();
+    var dtime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    var ddate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    var list = files.map(function (f) {
+      var data = (f.data instanceof Uint8Array) ? f.data : enc.encode(String(f.data));
+      return { name: enc.encode(f.name), data: data, crc: pkgCrc32(data), off: 0 };
+    });
+    var n = list.length, i, local = 0, cd = 0;
+    for (i = 0; i < n; i++) { local += 30 + list[i].name.length + list[i].data.length; cd += 46 + list[i].name.length; }
+    var buf = new ArrayBuffer(local + cd + 22), u8 = new Uint8Array(buf), dv = new DataView(buf), p = 0;
+    function w2(v) { dv.setUint16(p, v & 0xFFFF, true); p += 2; }
+    function w4(v) { dv.setUint32(p, v >>> 0, true); p += 4; }
+    function put(b) { u8.set(b, p); p += b.length; }
+    for (i = 0; i < n; i++) {
+      var e = list[i];
+      e.off = p;
+      w4(0x04034b50); w2(20); w2(0x0800); w2(0); w2(dtime); w2(ddate);
+      w4(e.crc); w4(e.data.length); w4(e.data.length); w2(e.name.length); w2(0);
+      put(e.name); put(e.data);
+    }
+    var cdStart = p;
+    for (i = 0; i < n; i++) {
+      var c2 = list[i];
+      w4(0x02014b50); w2(20); w2(20); w2(0x0800); w2(0); w2(dtime); w2(ddate);
+      w4(c2.crc); w4(c2.data.length); w4(c2.data.length);
+      w2(c2.name.length); w2(0); w2(0); w2(0); w2(0); w4(0); w4(c2.off);
+      put(c2.name);
+    }
+    var cdSize = p - cdStart;
+    w4(0x06054b50); w2(0); w2(0); w2(n); w2(n); w4(cdSize); w4(cdStart); w2(0);
+    return u8;
+  }
+
+  /* 패키지 서지 = 바구니 선택 + 화면의 비교 대표 자료(중복 제외) */
+  function pkgItemKey(it) {
+    return String(it.guid || it.link || ((it.provider || '') + '|' + (it.full || it.title || ''))).trim().toLowerCase();
+  }
+  function pkgItems() {
+    var out = [], seen = {};
+    bskSel().forEach(function (it) {
+      var k = pkgItemKey(it);
+      if (k) { if (seen[k]) return; seen[k] = true; }
+      out.push(it);
+    });
+    var cmp = cmpState;
+    if (cmp) {
+      [['A', cmp.A], ['B', cmp.B]].forEach(function (pair) {
+        var tag = pair[0], side = pair[1];
+        ((side.d && side.d.items) ? side.d.items : []).forEach(function (it) {
+          var k = pkgItemKey(it);
+          if (k) { if (seen[k]) return; seen[k] = true; }
+          out.push({
+            title: it.title, full: it.full, link: it.link, guid: it.guid, provider: it.provider,
+            year: it.year, country: it.country, type: it.type, rights: it.rights, img: it.img,
+            q: (tag === 'A' ? 'A “' : 'B “') + side.q + '”', at: cmp.at
+          });
+        });
+      });
+    }
+    return out;
+  }
+
+  function pkgBibText(items) {
+    var lines = [T('% Europeana — 해외 기록 연구 패키지 서지 (Global Archive Monitor)',
+        '% Europeana — overseas records research package bibliography (Global Archive Monitor)'),
+      T('% 항목 ', '% items ') + items.length + T('건 · 바구니 선택 ', ' · basket selected ') + bskSel().length +
+        T('건 · 내보낸 시각 ', ' · exported ') + kstNow() + ' KST',
+      '% source: Europeana Search API v2 — https://www.europeana.eu',
+      T('% 원문을 인용·게재하기 전에 항목별 권리(Rights) 표기를 확인하십시오.',
+        '% Check the rights statement of each item before citing or reproducing the original.')];
+    var used = {};
+    items.forEach(function (it, i) {
+      var txt = bibItem(it);
+      var m = txt.match(/^@misc\{([^,\n]+),/);
+      var base = m ? m[1] : ('europeana-package-' + (i + 1));
+      var key = base, n = 2;
+      while (used[key]) { key = base + '-' + (n++); }
+      used[key] = true;
+      if (m && key !== base) txt = '@misc{' + key + ',' + txt.slice(m[0].length);
+      if (it.q) lines.push('% [' + (i + 1) + '] ' + T('출처 질의: "', 'query: "') + String(it.q).replace(/[\r\n]+/g, ' ') + '"');
+      lines.push(txt);
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  function pkgRisText(items) {
+    var out = [];
+    items.forEach(function (it) {
+      var row = {}, k;
+      for (k in it) { if (Object.prototype.hasOwnProperty.call(it, k)) row[k] = it[k]; }
+      if (!row.at) row.at = kstNow().slice(0, 16);
+      out.push(bskRisItem(row));
+    });
+    return '\ufeff' + out.join('\r\n');
+  }
+
+  /* 비교를 하지 않고 만든 패키지 — 01 파일에 조건만 남긴다. */
+  function pkgCsvFallback() {
+    var en = window.GAR_LANG === 'en';
+    var rows = [
+      [T('해외 아카이브 비교표 — Global Archive Monitor', 'Overseas archive comparison — Global Archive Monitor')],
+      [T('항목', 'Field'), T('값', 'Value')],
+      [T('비교 결과', 'Comparison'), T('없음 — 이 패키지는 두 검색어 비교 없이 만들어졌습니다.', 'none — this package was built without a two-keyword comparison.')],
+      [T('검색어', 'Keyword'), state.q || '—'],
+      [T('자료유형 필터', 'Media type filter'), state.type || T('전체', 'all')],
+      [T('연구 바구니', 'Basket'), T('선택 ', 'selected ') + bskSel().length + ' / ' + bsk.length],
+      [T('생성 시각', 'Generated'), kstNow() + ' (KST, UTC+9)'],
+      [T('데이터 출처', 'Data source'), 'Europeana Search API v2 · https://www.europeana.eu'],
+      [T('다시 만들기', 'Rebuild'), T('비교 모드에서 두 검색어를 비교한 뒤 패키지를 다시 내려받으면 이 파일이 비교표로 바뀝니다.', 'Run a two-keyword comparison and download the package again to replace this file with the comparison table.')]
+    ];
+    return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  var PKG_DOC_CSS = '@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 56.7pt 56.7pt 56.7pt;mso-page-orientation:portrait;' +
+    'mso-header-margin:28.3pt;mso-footer-margin:28.3pt}\n' +
+    'div.WordSection1{page:WordSection1}\n' +
+    "body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;font-size:10.5pt;color:#111;line-height:1.6}\n" +
+    'h1{font-size:20pt;text-align:center;letter-spacing:2pt;margin:0 0 4pt;font-weight:700}\n' +
+    '.sub{text-align:center;font-size:9pt;color:#666;letter-spacing:.04em;margin:0 0 14pt}\n' +
+    '.rule{border:0;border-top:1.5pt solid #111;margin:0 0 12pt}\n' +
+    'h2{font-size:12pt;margin:18pt 0 7pt;padding-bottom:3pt;border-bottom:0.75pt solid #999;page-break-after:avoid;mso-pagination:keep-with-next}\n' +
+    'h3{font-size:11pt;margin:14pt 0 6pt;padding:3pt 0 3pt 7pt;border-left:3pt solid #4a6f66;page-break-after:avoid;mso-pagination:keep-with-next}\n' +
+    'h3 .sh{font-size:8.5pt;color:#666;font-weight:400;letter-spacing:0}\n' +
+    'table{border-collapse:collapse;width:100%}\n' +
+    'table.meta td{border:0.5pt solid #bbb;padding:3.5pt 6pt;font-size:9.5pt;vertical-align:top}\n' +
+    'table.meta td.k{width:24%;background:#f2f0ea;font-weight:700;color:#333}\n' +
+    'table.grid th{border:0.5pt solid #999;background:#efebe1;padding:3.5pt 5pt;font-size:9pt;font-weight:700}\n' +
+    'table.grid td{border:0.5pt solid #bbb;padding:3pt 5pt;font-size:9pt;vertical-align:top}\n' +
+    '.en2{color:#4b4b4b;font-size:8.8pt}\n' +
+    '.ent{margin:0 0 6pt;font-size:9.5pt;line-height:1.55}\n' +
+    '.urls{margin:4pt 0 0;font-size:8.5pt;color:#1a4f8a;line-height:1.6}\n' +
+    '.url{color:#1a4f8a;word-break:break-all}\n' +
+    '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
+    '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n';
+
+  function pkgDocWrap(title, sub, body, docNo) {
+    return '\ufeff<!DOCTYPE html>\n' +
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40" lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="ProgId" content="Word.Document">\n' +
+      '<meta name="Generator" content="Global Archive Research Monitor">\n' +
+      '<title>' + h(title) + ' — ' + docNo + '</title>\n' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
+      '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
+      '<style>\n' + PKG_DOC_CSS + '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
+      '<h1>' + h(title) + '</h1>\n<p class="sub">' + sub + '</p>\n<hr class="rule">\n' +
+      body +
+      '<p class="foot">Global Archive Research Monitor · global-archive.archives.ai.kr · ' + docNo +
+      ' · — ' + T('끝', 'end') + ' —</p>\n</div>\n</body>\n</html>';
+  }
+
+  /* 05 — 8개 소장처 열람·복제 가이드 (한국어 + English) */
+  function pkgGuideDoc() {
+    var at = kstNow(), ymd = at.slice(0, 10);
+    var docNo = 'GAR-GD-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var meta = [
+      ['문서번호 / Document no.', docNo],
+      ['생성 시각 / Generated', at + ' (KST, UTC+9)'],
+      ['소장처 / Institutions', INST.length + '곳 — Europeana 연합 검색 포함 / ' + INST.length + ' places incl. the Europeana aggregator'],
+      ['안내 확인 / Checked', '2026-12 · 기관의 요금·절차는 바뀔 수 있으므로 주문 전에 링크의 최신 안내를 다시 확인하십시오. / Fees and procedures change — re-check the links before ordering.'],
+      ['데이터 출처 / Source', 'Europeana Search API v2 · https://www.europeana.eu'],
+      ['생성 방식 / Built', '브라우저 로컬 (Blob · UTF-8 BOM) — 서버·외부 전송 0B / built locally, 0B sent outside']
+    ].map(function (r) { return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+
+    var list = INST.map(function (x, i) {
+      var en = INST_EN[x.id] || x;
+      function row(k, a, b) {
+        return '<tr><td class="k">' + k + '</td><td>' + a + (b ? '<br><span class="en2">' + b + '</span>' : '') + '</td></tr>';
+      }
+      function chk(arr) {
+        return (arr || []).map(function (c) { return '☐ ' + c; }).join('<br>');
+      }
+      var links = (x.links || []).map(function (l) {
+        return '<span class="url">' + h(l[0]) + ' — ' + h(l[1]) + '</span>';
+      }).join('<br>');
+      return '<h3>' + (i + 1) + '. ' + h(x.name) + ' <span class="sh">' + h(x.short) + '</span></h3>\n' +
+        '<p class="ent"><b>' + h(x.en) + '</b></p>\n' +
+        '<table class="meta">' +
+        row('열람 / Access', x.read, en.read) +
+        row('고해상도 복제 / High resolution', x.hi, en.hi) +
+        row('권리 / Rights', x.rights, en.rights) +
+        row('비용·기간 / Cost · time', '<b>' + h(x.cost) + '</b> · ' + h(x.lead), '<b>' + h(en.cost) + '</b> · ' + h(en.lead)) +
+        (x.contact ? row('연락 / Contact', h(x.contact), '') : '') +
+        row('확인 순서 / Checklist', chk(x.chk), chk(en.chk)) +
+        '</table>\n<p class="urls">' + T('링크 / Links', 'Links') + '<br>' + links + '</p>\n';
+    }).join('');
+
+    var legend = [
+      ['open · cc0 · pdm', '자유 이용 · 출처 표기 권장', 'free to use · credit recommended'],
+      ['cc-by', '저작자·출처 표기 필수', 'author and source credit required'],
+      ['cc-by-sa', '동일조건변경허락 — 2차 저작물도 같은 라이선스', 'share-alike — derivatives carry the same licence'],
+      ['cc-by-nc*', '비상업 한정 — 전시·교육 사용은 기관 확인', 'non-commercial only — ask the institution for exhibitions and teaching'],
+      ['restricted', '제한 — 소장기관의 서면 허락 필요', 'restricted — written permission from the holder'],
+      ['other · 미표기 / unlabelled', '조건 확인 — 제공기관에 문의', 'check the terms — ask the data provider']
+    ].map(function (r) {
+      return '<tr><td><code>' + h(r[0]) + '</code></td><td>' + h(r[1]) + '<br><span class="en2">' + h(r[2]) + '</span></td></tr>';
+    }).join('');
+
+    var body =
+      '<h2>1. 이 문서의 쓰임 / How to use this guide</h2>\n' +
+      '<table class="meta">' + meta + '</table>\n' +
+      '<p class="note">Europeana에서 찾은 레코드는 원문이 아니라 서지입니다. 원문을 열거나 고해상도를 받으려면 그 자료를 소장한 기관의 절차를 따라야 하고, 기관마다 열람 경로·주문 방식·권리 조건이 다릅니다. 이 문서는 주요 소장처 8곳의 그 차이를 한자리에 모은 것입니다.</p>\n' +
+      '<p class="note en2">A Europeana record is a description, not the object. To open the original or order a high-resolution copy you follow the procedure of the institution that holds it, and each institution differs in access route, ordering and rights. This guide gathers those differences for eight major holders.</p>\n' +
+      '<h2>2. 소장처 8곳 / Eight holding institutions</h2>\n' + list +
+      '<h2>3. 권리 표기 빠른 판독 / Reading rights labels</h2>\n' +
+      '<table class="grid"><thead><tr><th style="width:26%">' + T('표기', 'Label') + '</th><th>' +
+      T('뜻 · 이용 조건', 'Meaning · terms') + '</th></tr></thead><tbody>' + legend + '</tbody></table>\n' +
+      '<p class="note">' + T('권리 표기가 없는 레코드는 자유 이용으로 단정하지 말고 제공기관에 확인하십시오. Europeana는 메타데이터(대체로 CC0)만 보관하고 미디어는 레코드별 조건입니다.',
+        'Do not treat a record without a rights statement as free to use — ask the provider. Europeana holds metadata (mostly CC0); media terms are per record.') + '</p>\n' +
+      '<h2>4. 유의사항 / Notes</h2>\n' +
+      '<p class="note">① ' + T('목록에 없는 제공기관은 Europeana 레코드의 권리 배지 → ‘View at’ 링크 → 제공기관의 복제·열람 안내 순서로 확인하십시오.',
+        'For a provider not listed here, follow the record’s rights badge → “View at” → the provider’s own reproduction and access guidance.') + '</p>\n' +
+      '<p class="note">② ' + T('요금·소요 기간은 2026-12에 확인한 값이며 환율·기관 정책에 따라 달라질 수 있습니다. 주문 전에 링크의 최신 안내를 확인하십시오.',
+        'Fees and turnaround were checked in December 2026 and change with exchange rates and institutional policy — re-check the links before ordering.') + '</p>\n' +
+      '<p class="note">③ ' + T('이 문서는 브라우저에서 로컬로 생성되었고 어떤 데이터도 외부로 전송되지 않았습니다.',
+        'This document was generated locally in the browser; no data was sent outside.') + '</p>\n';
+
+    return pkgDocWrap('해외 소장처 8곳 열람·복제 가이드',
+      'ACCESS AND REPRODUCTION GUIDE — EIGHT HOLDING INSTITUTIONS · GLOBAL ARCHIVE RESEARCH PACKAGE · ' + docNo, body, docNo);
+  }
+
+  /* 04 — 한영 통합 보고서: 기존 생성기(intgDocHtml)를 두 언어로 돌려 한 문서에 싣는다. */
+  function pkgIntgDoc() {
+    var at = kstNow();
+    var docNo = 'GAR-PKG-' + at.slice(0, 10).replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var ko = intgDocHtml('ko', { docNo: docNo, banner: '<p class="note"><b>이 문서는 한국어판과 English edition을 한 파일에 담았습니다. 영문판은 다음 장부터 시작합니다.</b></p>\n' });
+    var en = intgDocHtml('en', { docNo: docNo, banner: '<p class="note"><b>This file holds the Korean edition and the English edition; the English edition starts here and the Korean edition precedes it.</b></p>\n' });
+    function inner(s, brk) {
+      var a = s.indexOf('<body>'), b = s.lastIndexOf('</body>');
+      var html = (a >= 0 && b > a) ? s.slice(a + 6, b) : s;
+      if (brk) html = html.replace('<div class="WordSection1">', '<div class="WordSection1" style="page-break-before:always">');
+      return html;
+    }
+    return ko.slice(0, ko.indexOf('<body>')) + '<body>\n' + inner(ko, false) +
+      '\n' + inner(en, true) + '\n</body>\n</html>';
+  }
+
+  function pkgModeTxt(m, en) {
+    if (m === 'live') return en ? 'live API query' : '실시간 API 조회';
+    if (m === 'snapshot') return (en ? 'built-in measured snapshot (' : '내장 실측 스냅샷 (') + snapStamp() + ')';
+    return en ? 'query failed' : '조회 실패';
+  }
+
+  /* 00 — 안내문 (한국어 + English) */
+  function pkgReadme() {
+    var at = kstNow();
+    var items = pkgItems();
+    var cmp = cmpState;
+    var feat = (last && last.d) ? (last.d.items || []).length : 0;
+    var total = (last && last.d) ? (Number(last.d.total) || 0) : 0;
+    var matched = (last && last.d) ? (Number(last.d.matched) || 0) : 0;
+    var mode = last ? last.mode : 'live';
+    var sel = bskSel().length, all = bsk.length;
+    var qs = [];
+    bskSel().forEach(function (it) { if (it.q && qs.indexOf(it.q) < 0) qs.push(it.q); });
+    var cmpN = cmp ? ((cmp.A.d.items || []).length + (cmp.B.d.items || []).length) : 0;
+    var head = [
+      '====================================================================',
+      ' 🌍 해외 기록 연구 패키지 / Global archive research package',
+      '====================================================================',
+      '생성 시각 (KST)       : ' + at + '  (UTC+9)',
+      '화면 언어 (Interface) : ' + (window.GAR_LANG === 'en' ? 'English' : '한국어 (Korean)'),
+      'ZIP                   : 무압축 store · 파일명 UTF-8(0x0800) · 6개 파일 / stored ZIP, UTF-8 names',
+      '생성 방식 (Build)     : 브라우저 로컬 조립(Blob) — 외부 전송 0B / built in the browser, 0B sent',
+      ''
+    ];
+    var ko = [
+      '[1] 현재 검색·필터 조건',
+      '  검색어            ' + (state.q || '—'),
+      '  자료유형          ' + (state.type || '전체'),
+      '  대표 카드 / 총계  ' + fmt(feat) + '건 / ' + fmt(total) + '건 (이미지 보유 ' + fmt(matched) + '건)',
+      '  조회 방식         ' + pkgModeTxt(mode, false),
+      '  비교 A            ' + (cmp ? '“' + cmp.A.q + '” ' + fmt(cmp.sa.total) + '건 · ' + pkgModeTxt(cmp.A.mode, false) : '없음 (화면에 비교 결과 없음)'),
+      '  비교 B            ' + (cmp ? '“' + cmp.B.q + '” ' + fmt(cmp.sb.total) + '건 · ' + pkgModeTxt(cmp.B.mode, false) : '—'),
+      '  연구 바구니       선택 ' + fmt(sel) + '건 / 전체 ' + fmt(all) + '건',
+      '  담은 검색어       ' + (qs.length ? qs.map(function (q2) { return '“' + q2 + '”'; }).join(', ') : '—'),
+      '',
+      '[2] 들어 있는 파일 (6)',
+      '  00-안내.txt                   이 안내문 — 현재 조건·출처·주의 (한국어 + English)',
+      '  01-비교표.csv                 ' + (cmp ? '비교 요약·소장국·언어·연대·유형 · UTF-8 BOM · 엑셀' : '비교하지 않아 조건만 적었습니다 — 비교 후 다시 받으면 비교표로 바뀝니다 · UTF-8 BOM'),
+      '  02-서지.bib                   BibTeX — 바구니 선택 ' + fmt(sel) + '건 + 비교 대표 ' + fmt(cmpN) + '건 (중복 제외) = ' + fmt(items.length) + '건',
+      '  03-서지.ris                   RIS (Zotero · EndNote) — 같은 ' + fmt(items.length) + '건',
+      '  04-한영-통합-보고서.doc        A4 Word — 한국어판 + English version',
+      '  05-8개-소장처-열람가이드.doc   A4 Word — ' + INST.length + '곳 열람·복제·권리·비용·연락',
+      '',
+      '[3] 출처',
+      '  데이터        Europeana Search API v2 — https://www.europeana.eu',
+      '  사이트        https://global-archive.archives.ai.kr/',
+      '  저장소        https://github.com/changgi/global-archive-research-monitor',
+      '  소장처 안내   2026-12 확인 (기관별 요금·절차는 바뀔 수 있음)',
+      '',
+      '[4] 주의',
+      '  ① 바구니·비교 항목은 Europeana가 공개한 메타데이터이며 원문·이미지는 들어 있지 않습니다.',
+      '  ② 인용·게재 전에 항목별 권리(Rights) 표기를 확인하십시오.',
+      '  ③ ZIP은 브라우저 안에서만 만들어졌고 어디로도 전송되지 않았습니다 (외부 전송 0B).',
+      '  ④ .csv·.txt·.doc는 UTF-8 BOM, ZIP 안 파일명은 UTF-8(플래그 0x0800)입니다.',
+      '     Windows·macOS에서 한글 이름과 내용이 깨지지 않습니다.',
+      '  ⑤ 시각은 KST(UTC+9)이며, 건수는 Europeana 색인 갱신에 따라 달라질 수 있습니다.',
+      '  ⑥ ZIP은 무압축(store)입니다 — 파일이 작아 압축 이득보다 바로 열리는 쪽을 택했습니다.'
+    ];
+    var en = [
+      '[1] Current search and filters',
+      '  Keyword            ' + (state.q || '—'),
+      '  Media type         ' + (state.type || 'all'),
+      '  Featured / total   ' + fmt(feat) + ' / ' + fmt(total) + ' records (with media ' + fmt(matched) + ')',
+      '  Query mode         ' + pkgModeTxt(mode, true),
+      '  Comparison A       ' + (cmp ? '“' + cmp.A.q + '” ' + fmt(cmp.sa.total) + ' · ' + pkgModeTxt(cmp.A.mode, true) : 'none (no comparison on screen)'),
+      '  Comparison B       ' + (cmp ? '“' + cmp.B.q + '” ' + fmt(cmp.sb.total) + ' · ' + pkgModeTxt(cmp.B.mode, true) : '—'),
+      '  Basket             ' + fmt(sel) + ' selected of ' + fmt(all) + ' items',
+      '  Basket queries     ' + (qs.length ? qs.map(function (q2) { return '“' + q2 + '”'; }).join(', ') : '—'),
+      '',
+      '[2] Files (6)',
+      '  00-안내.txt                   this read-me — current conditions, sources, notes (Korean + English)',
+      '  01-비교표.csv                 ' + (cmp ? 'comparison summary, countries, languages, periods, media types · UTF-8 BOM · Excel' : 'no comparison, so only the conditions are noted — run a comparison and download again · UTF-8 BOM'),
+      '  02-서지.bib                   BibTeX — ' + fmt(sel) + ' basket + ' + fmt(cmpN) + ' comparison items (deduplicated) = ' + fmt(items.length),
+      '  03-서지.ris                   RIS (Zotero · EndNote) — the same ' + fmt(items.length) + ' items',
+      '  04-한영-통합-보고서.doc        A4 Word — Korean edition + English version',
+      '  05-8개-소장처-열람가이드.doc   A4 Word — access, reproduction, rights, cost and contact for ' + INST.length + ' holders',
+      '',
+      '[3] Sources',
+      '  Data       Europeana Search API v2 — https://www.europeana.eu',
+      '  Site       https://global-archive.archives.ai.kr/',
+      '  Repository https://github.com/changgi/global-archive-research-monitor',
+      '  Guides     checked December 2026 (fees and procedures change)',
+      '',
+      '[4] Notes',
+      '  1. The basket and comparison hold public Europeana metadata; no originals or images are included.',
+      '  2. Check each item\'s rights statement before citing or reproducing it.',
+      '  3. The ZIP was assembled in this browser only; nothing was sent anywhere (0B).',
+      '  4. CSV, TXT and DOC are UTF-8 with BOM and the file names inside the ZIP are UTF-8 (flag 0x0800),',
+      '     so Korean opens correctly on Windows and macOS.',
+      '  5. Times are KST (UTC+9); counts change as the Europeana index updates.',
+      '  6. The ZIP is stored (uncompressed) — the files are small and open immediately.'
+    ];
+    return '\ufeff' + head.concat(ko, [''], ['--------------------------------------------------------------------'], [' English'], ['--------------------------------------------------------------------'], en).join('\r\n') + '\r\n';
+  }
+
+  function pkgBuild() {
+    var items = pkgItems();
+    var csv = cmpCsvForPackage ? cmpCsvForPackage() : '';
+    if (!csv) csv = pkgCsvFallback();
+    var files = [
+      { name: '00-안내.txt', data: pkgReadme() },
+      { name: '01-비교표.csv', data: csv },
+      { name: '02-서지.bib', data: pkgBibText(items) },
+      { name: '03-서지.ris', data: pkgRisText(items) },
+      { name: '04-한영-통합-보고서.doc', data: pkgIntgDoc() },
+      { name: '05-8개-소장처-열람가이드.doc', data: pkgGuideDoc() }
+    ];
+    var bytes = pkgZip(files);
+    var at = kstNow();
+    var slug = fileSlug(cmpState ? (cmpState.A.q + '-' + cmpState.B.q) : state.q);
+    var name = 'global-archive-package-' + slug + '-' + at.slice(0, 10).replace(/-/g, '') +
+      '-' + at.slice(11, 16).replace(':', '') + '.zip';
+    saveBlob(name, new Blob([bytes], { type: 'application/zip' }),
+      T('연구 패키지 ', 'Research package ') + files.length + T('개 파일', ' files'));
+  }
+
+  var pkgE = { btns: [], scope: $('pkgScope') };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pkg]'), function (b) { pkgE.btns.push(b); });
+  function pkgSync() {
+    if (!pkgE) return;
+    var sel = bskSel().length;
+    var ready = !!(cmpState || sel);
+    pkgE.btns.forEach(function (b) { b.disabled = !ready; });
+    if (pkgE.scope) {
+      var parts = [];
+      parts.push(cmpState ? 'A “' + h(cmpState.A.q) + '” × B “' + h(cmpState.B.q) + '”' : T('비교 없음', 'no comparison'));
+      parts.push(T('바구니 <b>', 'basket <b>') + sel + T('</b>건', '</b>'));
+      parts.push(T('서지 <b>', 'refs <b>') + pkgItems().length + T('</b>건 → 6개 파일', '</b> → 6 files'));
+      pkgE.scope.innerHTML = parts.join(' · ');
+    }
+  }
+  pkgE.btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      pkgBuild();
+    });
+  });
 
   if (intgE && intgE.root) {
     intgE.doc.addEventListener('click', function () {
