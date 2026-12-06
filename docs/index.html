@@ -4360,8 +4360,8 @@ python scripts/europeana_collect.py \
       var P = en ? {
         titleFb: 'Overseas Korean-studies archive collection and use plan',
         tUndef: 'not set',
-        modeB: 'items selected in the research basket',
-        modeR: 'featured cards of the current search results',
+        modeB: 'research basket selection',
+        modeR: 'current search results',
         mNo: 'Document no.', mTitle: 'Plan title', mWrote: 'Prepared', mOrg: 'Unit · department',
         mWho: 'Prepared by', mPeriod: 'Collection period', mTarget: 'Targets', mSrc: 'Data source',
         mBuild: 'Generation', mVer: 'Edition',
@@ -4597,8 +4597,10 @@ python scripts/europeana_collect.py \
         '<hr class="rule">\n' +
         '<h2>' + P.s1 + '</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
         '<p class="note"><b>' + P.pPurpose + '</b> — ' + h(purpose) + '</p>\n' +
-        '<p class="note"><b>' + P.pScope + '</b> — ' + h(mode) + ' ' + fmt(items.length) + P.unit + (en ? ', ' : ', 소장처 ') + st.order.length +
-          P.holders + (en ? ' (' : '(') + st.order.map(function (id) { return h((en && INST_EN[id]) ? INST_EN[id].short : INST_BY[id].short); }).join(en ? ', ' : '·') + '). ' + P.scopeTail + '</p>\n' +
+        '<p class="note"><b>' + P.pScope + '</b> — ' + (en
+          ? fmt(items.length) + ' records · ' + st.order.length + ' holders · ' + h(mode)
+          : h(mode) + ' ' + fmt(items.length) + P.unit + ', 소장처 ' + st.order.length + P.holders) +
+          (en ? ' (' : '(') + st.order.map(function (id) { return h((en && INST_EN[id]) ? INST_EN[id].short : INST_BY[id].short); }).join(en ? ', ' : '·') + '). ' + P.scopeTail + '</p>\n' +
         '<p class="note"><b>' + P.pEffect + '</b> — ' + P.effect + '</p>\n' +
         '<h2>' + P.s2 + ' (' + fmt(items.length) + P.unit + ')</h2>\n' +
         '<table class="grid"><thead><tr><th style="width:5%">' + P.thNo + '</th><th style="width:34%">' + P.thTitle + '</th>' +
