@@ -640,7 +640,11 @@ a.bsk-t:hover{color:var(--gold)}
 .pl-go small{color:#42351a}
 .pl-go:hover:not(:disabled){background:var(--gold2);border-color:var(--gold2);color:#0b0c10}
 .exp-btn.pl-go:hover:not(:disabled) small{color:#42351a}
-@media(max-width:560px){.pl-go{width:100%}}
+.pl-brief{border-color:rgba(79,184,168,.55);color:var(--teal)}
+.pl-brief small{color:rgba(79,184,168,.75)}
+.pl-brief:hover:not(:disabled){border-color:var(--teal);color:#7fd6c8;background:rgba(79,184,168,.08)}
+.pl-brief:hover:not(:disabled) small{color:#7fd6c8}
+@media(max-width:560px){.pl-go{width:100%}.pl-brief{width:100%}}
 
 /* footer */
 footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid var(--line2);
@@ -714,7 +718,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
     <a href="#countries" data-en="Countries">국가</a><a href="#eras" data-en="Periods">시대</a><a href="#topics" data-en="Topics">주제</a>
     <a href="#profiles" data-en="Country profiles">국가 프로필</a><a href="#method" data-en="Method">방법</a>
   </div>
-  <div class="lang-tog" role="group" aria-label="언어 / Language">
+  <div class="lang-tog" role="group" aria-label="언어 / Language" data-en-aria-label="Language">
     <button type="button" data-lang-set="ko" aria-pressed="false" lang="ko">KO</button><button type="button" data-lang-set="en" aria-pressed="false" lang="en">EN</button>
   </div>
   <a class="nav-gh" href="https://github.com/changgi/global-archive-research-monitor" target="_blank" rel="noopener">GitHub ↗</a>
@@ -801,7 +805,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         </details>
       </div>
 
-      <div class="live-sum" id="liveSum" aria-label="검색 결과 분포 요약">
+      <div class="live-sum" id="liveSum" aria-label="검색 결과 분포 요약" data-en-aria-label="Result distribution summary">
         <div class="ls-head">
           <span class="t" data-en="Distribution summary<b>Country · Language · Period · Type</b>">분포 요약 · Distribution<b>국가 · 언어 · 연대 · 유형</b></span>
           <span class="ls-cap" id="liveSumCap">—</span>
@@ -986,8 +990,9 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
       <div class="pl-head">
         <span class="pl-tag" data-en="📝 Collection plan">📝 수집·활용 계획서</span>
         <h3 id="plTitleH" data-en="Overseas Korean-studies archive collection and use plan <em>.doc · A4</em>">해외 한국학 아카이브 자료 수집·활용 계획서 <em>.doc · A4</em></h3>
-        <p data-en="Take the items picked in the basket (or the current search results) and add your research purpose and dates; the page builds a Word plan with a target list, rights by institution, a travel / remote-access checklist, a schedule, a budget and a sign-off block. The form follows the Korean public-document A4 format, so it is generated in Korean.">바구니에서 고른 항목(또는 지금 검색 결과)과 연구 목적·기간을 넣으면, 수집 대상 목록·기관별
-          권리·출장/원격 체크리스트·추진 일정·예산·결재란을 갖춘 Word 문서를 만듭니다.</p>
+        <p data-en="Take the items picked in the basket (or the current search results) and add your research purpose and dates; the page builds a Word plan with a target list, rights by institution, a travel / remote-access checklist, a schedule, a budget and a sign-off block. For a one-page brief to attach to a report or send to a colleague, press <b>📋 Summary brief</b> — the eight institutions, their access and cost terms, your selected records and the key dates on a single A4 page.">바구니에서 고른 항목(또는 지금 검색 결과)과 연구 목적·기간을 넣으면, 수집 대상 목록·기관별
+          권리·출장/원격 체크리스트·추진 일정·예산·결재란을 갖춘 Word 문서를 만듭니다. 보고에 붙이거나
+          동료에게 보낼 <b>📋 요약 브리핑</b>은 소장처 8곳의 열람·비용 조건과 선택한 기록, 주요 기일을 A4 한 장에 담습니다.</p>
       </div>
       <form class="pl-form" id="plForm">
         <label class="pl-f wide"><span data-en="Plan title">계획 제목</span>
@@ -1007,7 +1012,8 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <div class="live-export pl-export">
           <span class="le-lab" data-en="Export <em id=&quot;plScopeLab&quot;>no target</em>">내보내기 <em id="plScopeLab">대상 없음</em></span>
           <div class="le-btns">
-            <button type="button" class="exp-btn pl-go" id="plDoc" disabled data-en="📄 Download plan (.doc · Korean form)<small>A4 · UTF-8 BOM</small>">📄 계획서 .doc 내려받기<small>A4 · UTF-8 BOM</small></button>
+            <button type="button" class="exp-btn pl-go" id="plDoc" disabled data-en="📄 Download plan (.doc)<small>A4 · UTF-8 BOM</small>">📄 계획서 .doc 내려받기<small>A4 · UTF-8 BOM</small></button>
+            <button type="button" class="exp-btn pl-brief" id="plBrief" disabled title="대상 자료와 소장처 8곳의 열람·복제 조건을 A4 한 장으로 정리합니다 — 브라우저 안에서만 생성(외부 전송 0B)" data-en-title="Summarises the selected records and the access and reproduction terms of the eight holding institutions on one A4 page — built in the browser (0B sent)" data-en="📋 Summary brief<small>A4 · 1 page</small>">📋 요약 브리핑<small>A4 · 1쪽</small></button>
           </div>
           <span class="bsk-zero" title="계획서는 브라우저 안에서만 만들어지고 어디로도 전송되지 않습니다" data-en-title="The plan is built entirely in the browser and sent nowhere" data-en="0B sent outside">외부 전송 0B</span>
         </div>
@@ -1197,7 +1203,7 @@ python scripts/europeana_collect.py \
       <span data-en="Data source Europeana · CC0 metadata">데이터 출처 Europeana · CC0 메타데이터</span>
       <span data-en="Licence CC0 · media per record">라이선스 CC0 · 미디어는 레코드별 조건</span>
       <span>© 2026 global-archive-research-monitor</span>
-      <span data-en="v3.6.0 · collected 2026-12-05 00:02 KST · updated 2026-12-06">v3.6.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
+      <span data-en="v3.7.0 · collected 2026-12-05 00:02 KST · updated 2026-12-06">v3.7.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
     </p>
   </div>
 </div></footer>
@@ -3483,7 +3489,7 @@ python scripts/europeana_collect.py \
     /* ── 비교표 CSV (UTF-8 BOM · 엑셀 바로 열기) ──────────────── */
     function csvHolderTxt(s) {
       if (!s.topC) return '—';
-      return s.topC.label + ' · ' + fmt(s.topC.count) + '건 · ' + sh1(s.topC.share) + '%';
+      return s.topC.label + ' · ' + fmt(s.topC.count) + T('건 · ', ' records · ') + sh1(s.topC.share) + '%';
     }
     function csvLangTxt(s) {
       if (!s.topL) return '—';
@@ -3491,8 +3497,8 @@ python scripts/europeana_collect.py \
     }
     function csvPeakTxt(s) {
       if (!s.peak) return '—';
-      return s.peak.label + ' · ' + fmt(s.peak.count) + '건 · 연도 확인분 ' +
-        (s.dated ? sh1(s.peak.count / s.dated) : '0.0') + '%';
+      return s.peak.label + ' · ' + fmt(s.peak.count) + T('건 · 연도 확인분 ', ' records · ') +
+        (s.dated ? sh1(s.peak.count / s.dated) : '0.0') + (window.GAR_LANG === 'en' ? '% of dated' : '%');
     }
     function csvTypeTxt(s) {
       if (!s.topT) return '—';
@@ -3850,7 +3856,7 @@ python scripts/europeana_collect.py \
       read: 'europeana.eu에서 검색한 뒤 레코드의 <b>‘View at …’</b>(제공기관 원문) 링크로 이동합니다. Europeana는 메타데이터와 미리보기만 보관하고 원문 파일은 제공기관 서버에 있습니다.',
       hi: '고해상도는 <b>제공기관(dataProvider)</b>에 직접 신청합니다. 레코드의 권리 배지와 제공기관 페이지의 복제 조건을 함께 확인하세요.',
       rights: '메타데이터는 <b>CC0</b>(출처 표기 권장). 디지털 객체는 레코드마다 다른 rights(CC·RightsStatements)가 적용되며, 표시가 없으면 제공기관에 문의합니다.',
-      cost: '무료(검색·메타데이터·미리보기)',
+      cost: '무료(검색·메타데이터·미리보기)', bk: '무료 검색 · 원문은 제공기관',
       lead: '즉시(웹) — 원문 복제비는 제공기관 규정', costMode: 'quote', free: false, remote: true, trip: '✕',
       need: '제공기관 링크·권리 배지 확인 후 기관 절차로 이동',
       chk: ['레코드 권리 배지(rights) 확인', '‘View at’ 링크로 제공기관 확인', '제공기관 복제·열람 절차 확인'],
@@ -3865,7 +3871,7 @@ python scripts/europeana_collect.py \
       read: 'gallica.bnf.fr에서 원문을 무료로 열람합니다. 일반 카탈로그(Catalogue général) 레코드에서도 열람·복제 주문이 가능합니다.',
       hi: 'Gallica 문서의 <b>장바구니 아이콘</b>으로 HD·Premium 이미지를 온라인 구매하고, 미디지털·미소장 자료는 Catalogue général의 <b>‘Acheter une reproduction’</b>으로 주문합니다. 이미 디지털화된 이미지 HD 7€·Premium 12€, 원본 촬영 HD 25€·Premium 50€(부가세 별도, 최소 주문 3€). IIIF API로 직접 받을 수도 있습니다.',
       rights: '대부분 퍼블릭 도메인 — <b>비상업 재사용 무료</b>(출처 “Source gallica.bnf.fr / BnF”), 상업 재사용은 유료 라이선스이며 <b>학술·연구 출판은 이용료 면제</b>. 보호 저작물은 ‘Reproduction sous conditions’(사서 검토).',
-      cost: 'HD 7€ · Premium 12€(기 디지털화) / 원본 촬영 25€·50€ · 상업 이용료 별도',
+      cost: 'HD 7€ · Premium 12€(기 디지털화) / 원본 촬영 25€·50€ · 상업 이용료 별도', bk: 'HD 7€ · Premium 12€ · 촬영 25/50€',
       lead: '기 디지털화 즉시 · 원본 촬영 1~3주', costMode: 'perItem', unit: 10500,
       free: false, remote: true, trip: '△', contact: 'reproduction@bnf.fr',
       need: 'Gallica 계정·장바구니 주문, 상업 이용 시 신고서·이용료',
@@ -3882,7 +3888,7 @@ python scripts/europeana_collect.py \
       read: 'deutschefotothek.de에서 검색·미리보기합니다. 원본 대조가 필요하면 SLUB 드레스덴 열람실에서 사전 신청해 열람합니다.',
       hi: '이미지 DB의 <b>장바구니</b> 또는 주문서(DDZ-Bestellformular)로 TIFF 300dpi를 주문합니다. 크기별 <b>4~60€</b>(9×13 4€ · 13×18 6€ · 18×24 9€ · 24×30 12€ · 30×40 20€ · 50×60 40€ · 70×100 60€), 24시간 급행은 100% 할증. PDF 복사는 최소 주문료(10장 포함) 후 장당 0.30€.',
       rights: '이미지 구매와 <b>이용허락은 별개</b> — 게재 전 서면 사용 승인(용도·부수·크기 신고)이 필요합니다. 연구·교육(1,000부 미만 인쇄물·비영리 웹)은 출처 표기 시 무료, Wikimedia Commons 제공분은 CC BY-SA 3.0 DE.',
-      cost: 'TIFF 4~60€/장 · 급행 +100% · 게재 사용료 별도',
+      cost: 'TIFF 4~60€/장 · 급행 +100% · 게재 사용료 별도', bk: 'TIFF 4~60€ · 급행 +100%',
       lead: '주문 순서·보존 상태에 따라 수일~수주', costMode: 'perItem', unit: 13500,
       free: false, remote: true, trip: '△', contact: 'deutsche.fotothek@slub-dresden.de · +49 351 4677-601',
       need: '이미지 주문서 제출 + 게재 사용 승인',
@@ -3898,7 +3904,7 @@ python scripts/europeana_collect.py \
       read: 'digitale-sammlungen.de(MDZ)와 OPAC에서 열람하고, 원본은 뮌헨 열람실에 사전 주문해 대조합니다.',
       hi: '이미 디지털화된 자료는 <b>DaFo</b>(Daten für die Forschung)로 300ppi JPEG를 무료로 받습니다(비상업·연구용, 24시간~4주, 1인 1일 한도). 미디지털·유료 복제는 <b>ERaTo</b> 주문서를 작성·서명해 제출합니다.',
       rights: '비상업·학술·사적 이용만 허용하고 출처 “Bayerische Staatsbibliothek”를 표기합니다. <b>상업 이용은 사전 허가·요금</b>이 필요하며, 다른 출판물로의 재사용도 별도 허가 대상입니다.',
-      cost: 'DaFo 무료(비상업) · ERaTo 유료(요금표)',
+      cost: 'DaFo 무료(비상업) · ERaTo 유료(요금표)', bk: 'DaFo 무료(비상업) · ERaTo 유료',
       lead: 'DaFo 24시간~4주 · ERaTo 주문 순서', costMode: 'free', unit: 0,
       free: true, remote: true, trip: '△', contact: '+49 89 28638-2322',
       need: 'DaFo 신청(비상업) 또는 ERaTo 주문서 제출',
@@ -3914,7 +3920,7 @@ python scripts/europeana_collect.py \
       read: '무료 <b>Reader Pass</b>(2024-03-21 이후 발급·갱신분)로 런던 11개 열람실과 웨스트요크셔(Boston Spa)에서 열람합니다. 2023년 사이버 공격 이후 일부 서비스가 제한 중이며 <b>인쇄는 2026년 새 시스템 도입까지 불가</b>입니다.',
       hi: '<b>Imaging Services</b> 온라인 주문(베타) — 청구기호(shelfmark), 제목, 페이지/폴리오(recto·verso), 형식(reference/reproduction), 결제 정보가 필요합니다. 원본 필사본은 스캔 불가·촬영만 가능. 표준 처리 <b>30영업일</b>(결제 후), 결제는 주문확인 후 7일 내.',
       rights: '권리 조사·허락은 신청자 책임입니다. 게재 허락은 <b>permissions@bl.uk</b>, 이미지 라이선스는 licensing@bl.uk. 허락 없이 공급 자료를 복제·게재할 수 없습니다.',
-      cost: '상품·페이지 수에 따라 다름(가격표 PDF)',
+      cost: '상품·페이지 수에 따라 다름(가격표 PDF)', bk: '상품별 요금 · 30영업일',
       lead: '30영업일(결제 후)', costMode: 'perItem', unit: null,
       free: false, remote: true, trip: '○', contact: 'customerservicesimaging@bl.uk',
       need: 'Reader Pass 또는 이미징 온라인 주문 + 게재 허락',
@@ -3931,7 +3937,7 @@ python scripts/europeana_collect.py \
       read: 'loc.gov에서 무료로 열람하고, ‘No known restrictions’ 항목은 JPEG·TIFF로 바로 내려받습니다. 열람실 원본은 Reader ID로 신청합니다.',
       hi: '<b>Duplication Services</b>로 디지털 스캔·PDF·인쇄·마이크로필름을 주문합니다(2024-10-01부터 <b>Pay.gov</b> 결제만). 주문 처리비 약 $25(1~5건)~$75(21건 이상), 조사원 서비스 $40~75/시간, 표준 약 4주. 음성·영상·멀티미디어는 제외.',
       rights: '항목별 <b>Rights Advisory</b>를 확인합니다. LoC는 권리를 소유·허락하지 않으므로 게재 판단은 이용자 몫입니다. 미국 연방정부 저작물은 퍼블릭 도메인, 기증·민간 저작물은 별도입니다.',
-      cost: '주문 처리비 약 $25~75 + 항목별 · 조사 $40~75/시간',
+      cost: '주문 처리비 약 $25~75 + 항목별 · 조사 $40~75/시간', bk: '처리 $25~75 · 약 4주',
       lead: '약 4주', costMode: 'perOrder', unit: 35000,
       free: false, remote: true, trip: '△', contact: 'DuplicationServices@loc.gov · +1 202-707-5640',
       need: 'Duplication Services 주문 + Pay.gov 결제',
@@ -3947,7 +3953,7 @@ python scripts/europeana_collect.py \
       read: '<b>Carlotta</b>(세계문화박물관 컬렉션 DB)에서 검색하고 저해상도 이미지를 무료로 봅니다. 컬렉션 검색 페이지에서 각 박물관의 Carlotta로 들어가며, 원본은 스톡홀름 박물관에서 사전 예약해 열람합니다.',
       hi: '<b>image-request@varldskulturmuseerna.se</b> 또는 이미지 주문 양식으로 고해상도 TIFF를 신청합니다. 9장까지 무료, 10번째 50 SEK·이후 장당 2 SEK. 미디지털 TIFF(약 50MB) 500 SEK(개인)·1,000 SEK(기업), 100MB 이상 1,000·2,000 SEK. <b>연구·비영리 학술 출판은 5장까지 무료</b>이고 게재료가 없습니다.',
       rights: '이미지별 라이선스(Carlotta 레코드 하단 CC 링크) — CC BY·퍼블릭 도메인 다수. 출처 “FÖREMÅL CC BY, Inventarienummer xxxx. Källa: Statens museer för världskultur”와 사진가명을 적습니다.',
-      cost: '9장 무료 · 10번째 50 SEK · 이후 2 SEK/장 · 미디지털 TIFF 500~2,000 SEK',
+      cost: '9장 무료 · 10번째 50 SEK · 이후 2 SEK/장 · 미디지털 TIFF 500~2,000 SEK', bk: '9장 무료 · 이후 2 SEK/장',
       lead: '문의·견적 후 제작(수일~수주)', costMode: 'perItem', unit: 0,
       free: true, remote: true, trip: '△', contact: 'image-request@varldskulturmuseerna.se',
       need: 'image-request 메일·주문 양식, 라이선스 확인',
@@ -3963,7 +3969,7 @@ python scripts/europeana_collect.py \
       read: 'kb.dk에서 검색하고, 코펜하겐 ‘검은 다이아몬드(Den Sorte Diamant)’ 연구열람실에서 <b>사전 주문 후</b> 열람합니다.',
       hi: '디지털화 서비스로 TIFF 300dpi를 주문합니다 — 낱장 A2 이하 325 DKK·A2 초과 650 DKK, 제본 자료 425·850 DKK, 기존 디지털화 제공 300 DKK/파일. 웹용 JPEG 30 DKK/파일(최소 600 DKK), 해외 이용자 저해상도 PDF 10 DKK/쪽. <b>10영업일 내 회신</b>.',
       rights: '도서관이 저작권을 보유하지 않는 경우가 대부분입니다. 보호 자료는 디지털 복사로 제공되지 않으며, 출처·저작자 표기가 필요합니다.',
-      cost: 'TIFF 325~850 DKK · PDF 10 DKK/쪽',
+      cost: 'TIFF 325~850 DKK · PDF 10 DKK/쪽', bk: 'TIFF 325~850 DKK · 회신 10영업일',
       lead: '회신 10영업일 + 제작 기간', costMode: 'perItem', unit: 65000,
       free: false, remote: true, trip: '△', contact: 'kb.dk ‘Ask the Library’',
       need: '사전 주문 또는 디지털화 서비스 신청',
@@ -3984,7 +3990,7 @@ python scripts/europeana_collect.py \
       read: 'Search on europeana.eu, then follow the record\'s <b>“View at …”</b> link to the provider. Europeana holds metadata and previews only; the original files sit on the provider\'s server.',
       hi: 'Order high-resolution copies directly from the <b>data provider</b>. Check the record\'s rights badge together with the provider page\'s reproduction terms.',
       rights: 'Metadata is <b>CC0</b> (credit recommended). Digital objects carry their own rights per record (CC · RightsStatements); if nothing is shown, ask the provider.',
-      cost: 'Free (search, metadata, preview)',
+      cost: 'Free (search, metadata, preview)', bk: 'free search · originals via provider',
       lead: 'Immediate (web) — reproduction cost per provider',
       need: 'Check the provider link and rights badge, then follow the institution\'s procedure',
       chk: ['Check the record’s rights badge', 'Follow “View at” to the provider', 'Check the provider’s reproduction and access procedure'],
@@ -3996,7 +4002,7 @@ python scripts/europeana_collect.py \
       read: 'Read the original free on gallica.bnf.fr. Reproductions can also be ordered from Catalogue général records.',
       hi: 'Buy HD or Premium images online with the <b>basket icon</b> on a Gallica document; for undigitised or off-site material use <b>“Acheter une reproduction”</b> in the Catalogue général. HD €7 · Premium €12 for already-digitised images; new photography HD €25 · Premium €50 (excl. VAT, minimum order €3). The IIIF API can serve images directly.',
       rights: 'Mostly public domain — <b>free for non-commercial reuse</b> (credit “Source gallica.bnf.fr / BnF”); commercial reuse needs a paid licence, while <b>academic and research publication is fee-exempt</b>. Protected works: “Reproduction sous conditions” (reviewed by a curator).',
-      cost: 'HD €7 · Premium €12 (digitised) / new photography €25 · €50 · commercial fee separate',
+      cost: 'HD €7 · Premium €12 (digitised) / new photography €25 · €50 · commercial fee separate', bk: 'HD €7 · Premium €12 · new photo €25/50',
       lead: 'Digitised: immediate · new photography: 1–3 weeks',
       need: 'Gallica account and basket order; declaration and fee for commercial use',
       chk: ['Check the Gallica record and rights', 'Choose HD or Premium in the basket', 'File the commercial-use declaration and pay the fee', 'Credit “Source gallica.bnf.fr / BnF”'],
@@ -4008,7 +4014,7 @@ python scripts/europeana_collect.py \
       read: 'Search and preview on deutschefotothek.de. To compare against the original, request it in advance for the SLUB Dresden reading room.',
       hi: 'Order 300 dpi TIFFs through the image database <b>basket</b> or the order form (DDZ-Bestellformular). Prices <b>€4–60</b> by size (9×13 €4 · 13×18 €6 · 18×24 €9 · 24×30 €12 · 30×40 €20 · 50×60 €40 · 70×100 €60); 24-hour express costs +100%. PDF copies carry a minimum order (10 pages included), then €0.30 per page.',
       rights: 'Buying an image and <b>permission to use it are separate</b> — written approval (purpose, print run, size) is needed before publication. Research and teaching (print runs under 1,000, non-commercial web) are free with credit; material released on Wikimedia Commons is CC BY-SA 3.0 DE.',
-      cost: 'TIFF €4–60 per image · express +100% · publication fee separate',
+      cost: 'TIFF €4–60 per image · express +100% · publication fee separate', bk: 'TIFF €4–60 · express +100%',
       lead: 'Days to weeks, depending on the order queue and condition',
       need: 'Submit the image order form and obtain publication approval',
       chk: ['Note the image number and holding', 'Choose size and use in the basket', 'Request use approval (medium, print run)', 'Credit “SLUB/Deutsche Fotothek, photographer”'],
@@ -4020,7 +4026,7 @@ python scripts/europeana_collect.py \
       read: 'Read on digitale-sammlungen.de (MDZ) and in the OPAC; order originals to the Munich reading room in advance for comparison.',
       hi: 'Already-digitised material is free as 300 ppi JPEG through <b>DaFo</b> (Daten für die Forschung; non-commercial research, 24 hours to 4 weeks, daily limit per person). Undigitised or paid reproductions use the signed <b>ERaTo</b> order form.',
       rights: 'Non-commercial, academic and private use only, with the credit “Bayerische Staatsbibliothek”. <b>Commercial use needs prior permission and a fee</b>, and reuse in another publication is a separate permission.',
-      cost: 'DaFo free (non-commercial) · ERaTo paid (price list)',
+      cost: 'DaFo free (non-commercial) · ERaTo paid (price list)', bk: 'DaFo free (non-commercial) · ERaTo paid',
       lead: 'DaFo 24 hours – 4 weeks · ERaTo by order queue',
       need: 'DaFo request (non-commercial) or the ERaTo order form',
       chk: ['Check whether the MDZ record is digitised', 'Use DaFo for non-commercial purposes', 'Sign and submit ERaTo for commercial or paid copies', 'Credit “Bayerische Staatsbibliothek”'],
@@ -4032,7 +4038,7 @@ python scripts/europeana_collect.py \
       read: 'Use a free <b>Reader Pass</b> (issued or renewed since 21 March 2024) for the 11 London reading rooms and Boston Spa in West Yorkshire. Some services remain limited after the 2023 cyber attack, and <b>printing is unavailable until a new system arrives in 2026</b>.',
       hi: '<b>Imaging Services</b> online ordering (beta) — shelfmark, title, page or folio (recto/verso), format (reference/reproduction) and payment details are required. Original manuscripts cannot be scanned, only photographed. Standard turnaround <b>30 working days</b> after payment; payment is due within 7 days of the order confirmation.',
       rights: 'Rights clearance and permission are the applicant\'s responsibility. Publication permission: <b>permissions@bl.uk</b>; image licensing: licensing@bl.uk. Supplied material may not be reproduced or published without permission.',
-      cost: 'Depends on product and page count (price-list PDF)',
+      cost: 'Depends on product and page count (price-list PDF)', bk: 'per product · 30 working days',
       lead: '30 working days after payment',
       need: 'Reader Pass or online imaging order + publication permission',
       chk: ['Collect shelfmark and folio (recto/verso)', 'Get a Reader Pass (for a visit)', 'Place and pay for the imaging order', 'Clear rights with permissions@bl.uk', 'Check current service status (no printing)'],
@@ -4044,7 +4050,7 @@ python scripts/europeana_collect.py \
       read: 'Read free on loc.gov; items marked “No known restrictions” can be downloaded as JPEG or TIFF. Reading-room originals are requested with a Reader ID.',
       hi: 'Order digital scans, PDFs, prints or microfilm through <b>Duplication Services</b> (Pay.gov only since 1 October 2024). Order handling about $25 (1–5 items) to $75 (21+), researcher service $40–75/hour, standard turnaround about 4 weeks. Audio, video and multimedia are excluded.',
       rights: 'Check the item\'s <b>Rights Advisory</b>. LoC neither owns nor clears rights, so publication is the user\'s judgement. US federal works are public domain; donated and private works differ.',
-      cost: 'Handling about $25–75 + per item · research $40–75/hour',
+      cost: 'Handling about $25–75 + per item · research $40–75/hour', bk: 'handling $25–75 · ~4 weeks',
       lead: 'About 4 weeks',
       need: 'Duplication Services order + Pay.gov payment',
       chk: ['Check the Rights Advisory', 'Note the Reproduction and Call Number', 'Complete the Duplication Services order', 'Pay via Pay.gov and wait about 4 weeks'],
@@ -4056,7 +4062,7 @@ python scripts/europeana_collect.py \
       read: 'Search <b>Carlotta</b> (the museums\' collection database) and view low-resolution images free. Enter each museum\'s Carlotta from the collection search page; originals are seen by appointment at the Stockholm museums.',
       hi: 'Request high-resolution TIFFs from <b>image-request@varldskulturmuseerna.se</b> or with the image order form. Up to 9 images free, the 10th SEK 50 and SEK 2 each after that. Undigitised TIFFs (about 50 MB) SEK 500 (individual) / 1,000 (company); over 100 MB SEK 1,000 / 2,000. <b>Research and non-profit academic publication is free for up to 5 images</b> with no publication fee.',
       rights: 'Licence per image (CC link at the foot of the Carlotta record) — many CC BY or public domain. Credit “FÖREMÅL CC BY, Inventarienummer xxxx. Källa: Statens museer för världskultur” plus the photographer.',
-      cost: '9 free · 10th SEK 50 · SEK 2 each after · undigitised TIFF SEK 500–2,000',
+      cost: '9 free · 10th SEK 50 · SEK 2 each after · undigitised TIFF SEK 500–2,000', bk: '9 free · then SEK 2 each',
       lead: 'Quote and production after enquiry (days to weeks)',
       need: 'image-request email or order form, licence check',
       chk: ['Check the Carlotta record and licence', 'Send the order form or email', 'Receive the high-resolution file (9 free)', 'Credit the source and photographer'],
@@ -4068,7 +4074,7 @@ python scripts/europeana_collect.py \
       read: 'Search on kb.dk and use the “Black Diamond” (Den Sorte Diamant) research reading room in Copenhagen <b>by prior order</b>.',
       hi: 'Order 300 dpi TIFFs through the digitisation service — single sheets up to A2 DKK 325, over A2 DKK 650; bound material DKK 425 / 850; existing digitisation DKK 300 per file. Web JPEG DKK 30 per file (minimum DKK 600); low-resolution PDF for overseas users DKK 10 per page. <b>Reply within 10 working days</b>.',
       rights: 'The library usually does not own the copyright. Protected material is not supplied as a digital copy, and source and author credits are required.',
-      cost: 'TIFF DKK 325–850 · PDF DKK 10 per page',
+      cost: 'TIFF DKK 325–850 · PDF DKK 10 per page', bk: 'TIFF DKK 325–850 · reply 10 working days',
       lead: 'Reply in 10 working days + production time',
       need: 'Prior order or digitisation request',
       chk: ['Check the kb.dk record', 'Order in advance for the reading room (for a visit)', 'Digitisation order and reply (10 working days)', 'Credit source and author'],
@@ -4267,7 +4273,7 @@ python scripts/europeana_collect.py \
   var plE = {
     form: $('plForm'), name: $('plName'), purpose: $('plPurpose'), from: $('plFrom'), to: $('plTo'),
     org: $('plOrg'), who: $('plWho'), preview: $('plPreview'), scope: $('plScopeLab'),
-    doc: $('plDoc'), rbB: $('plRbBasket'), rbR: $('plRbResult')
+    doc: $('plDoc'), brief: $('plBrief'), rbB: $('plRbBasket'), rbR: $('plRbResult')
   };
 
   function kstDay(off) {
@@ -4315,6 +4321,7 @@ python scripts/europeana_collect.py \
         : T('대상 없음 — 바구니에서 고르거나 검색하세요', 'No target — choose items in the basket or run a search');
     }
     if (plE.doc) plE.doc.disabled = items.length === 0;
+    if (plE.brief) plE.brief.disabled = !(items.length || ((last && last.d && last.d.items) || []).length);
     if (!plE.preview) return;
     if (!items.length) {
       plE.preview.innerHTML = '<p class="empty">' +
@@ -4348,197 +4355,577 @@ python scripts/europeana_collect.py \
   }
 
   /* ── 계획서(.doc · Word 호환 A4) ─────────────────────────── */
-  function plDocHtml() {
-    var items = plTargets();
+    function plDocHtml() {
+      var en = window.GAR_LANG === 'en';
+      var P = en ? {
+        titleFb: 'Overseas Korean-studies archive collection and use plan',
+        tUndef: 'not set',
+        modeB: 'items selected in the research basket',
+        modeR: 'featured cards of the current search results',
+        mNo: 'Document no.', mTitle: 'Plan title', mWrote: 'Prepared', mOrg: 'Unit · department',
+        mWho: 'Prepared by', mPeriod: 'Collection period', mTarget: 'Targets', mSrc: 'Data source',
+        mBuild: 'Generation', mVer: 'Edition',
+        build: 'Built locally in the browser (Blob · UTF-8 BOM) — 0B sent to a server',
+        h1: 'Overseas Korean-studies archive collection and use plan',
+        s1: '1. Overview', s2: '2. Records in scope', s3: '3. Rights and permission summary by holder',
+        s4: '4. Travel and remote-access checklist', s5: '5. Schedule', s6: '6. Budget outline (estimated)',
+        s7: '7. Approval block', s8: '8. Notes', s9: 'Appendix. Selected bibliography (KCI format)',
+        pPurpose: '1) Purpose', pScope: '2) Scope', pEffect: '3) Expected benefit',
+        scopeTail: 'Based on public Europeana metadata; no original files are included.',
+        effect: 'Confirming rights, cost and turnaround by holder in advance reduces rework on reproduction orders and rights disputes, and links the collected material to institutional records for reuse in exhibitions, teaching and research.',
+        thNo: 'No.', thTitle: 'Title', thPub: 'Publisher', thHolder: 'Holder', thCountry: 'Country',
+        thYear: 'Year', thType: 'Type', thRights: 'Rights',
+        thRecords: 'Records', thRightsRec: 'Rights (records)', thNeed: 'Procedure',
+        thCostPub: 'Cost (published rate)', thLead: 'Turnaround · contact',
+        thRemote: 'Remote', thTrip: 'Travel', thChk: 'Checks',
+        legend: 'Remote ○ / travel ○ (recommended) · △ (to compare originals) · ✕ (not needed). Reading-room visits need an appointment and identification.',
+        thStep: 'Step', thSpan: 'Period', thTask: 'Task', thOut: 'Output',
+        schNote: 'The periods divide the collection period you entered ({from} ~ {to}) into six steps. Order in step 3 first from institutions with long lead times, such as the British Library (30 working days).',
+        thUnit: 'Unit (ref.)', thAmt: 'Estimate', thNote: 'Note',
+        bQuote: 'institution quote', bFree: 'free', bWon: ' KRW', bPerOrder: 'per order ',
+        bNeedQuote: 'quote needed', bNonComm: 'non-commercial research', bExtra: 'use fees and VAT separate',
+        bTotal: 'Total (estimated)', bQuotes: 'quotes needed for {q}', bNoQuote: 'no quotes needed',
+        budNote: 'Estimates are for planning, based on published rates. They depend on the assumed exchange rates (EUR 1 = KRW 1,500 · USD 1 = KRW 1,400 · SEK 1 = KRW 140 · DKK 1 = KRW 200) and on institutional quotes, and exclude use fees, VAT, shipping and research charges. Check the current price list before ordering.',
+        signHead: ['Staff', 'Team lead', 'Division head', 'Head of institution'], sign: 'Signature', date: 'Date',
+        n1: 'The target list in this plan is public metadata returned by the Europeana Search API v2; no originals or images are stored.',
+        n2: 'Rights labels summarise the record value and the holder\'s guidance. Re-check the latest terms and permission before publishing or exhibiting.',
+        n3: 'Reproduction costs are planning estimates, not quotations. Orders and payment follow the institution\'s procedure and your own accounting rules.',
+        n4: 'The British Library still has services limited after the 2023 cyber attack and offers no printing. Check its current service status before ordering.',
+        n5: 'Use the credit line the institution requires; where a record came through Europeana, credit both Europeana and the data provider.',
+        n6: 'For personal or sensitive material, check the holder\'s access conditions together with data-protection rules.',
+        n7: 'This document was generated locally in the browser; no data was sent outside.',
+        rest: 'The remaining {n} records are left out for space — use the BibTeX · RIS export on the dashboard.',
+        more80: 'Only the first 80 records are listed. Export all {n} from the dashboard (CSV · BibTeX · RIS).',
+        empty: 'No items selected.',
+        rightsNote: 'Rights values are copied from the Europeana record. <b>open · cc0 · pdm</b> free to use (credit recommended), <b>cc-by</b> credit the author and source, <b>cc-by-nc</b> non-commercial only, <b>restricted</b> written permission from the holder. Where the value is missing or “other”, ask the provider.',
+        unit: ' records', holders: ' holders', foot: 'end',
+        phases: [
+          ['1. Fix targets and rights', 0, 0.10, 'Check the target list and rights; separate commercial from non-commercial use', 'Target list (2–3 pages)'],
+          ['2. Accounts and appointments', 0.10, 0.20, 'Register institution accounts, Reader Pass and reading-room bookings', 'Account and booking confirmations'],
+          ['3. Reproduction orders and quotes', 0.20, 0.45, 'Order high-resolution copies and quotes, longest lead times first', 'Order forms and quotes'],
+          ['4. Receipt and comparison', 0.45, 0.70, 'Receive remotely; travel to compare originals where needed', 'Files received, reading record'],
+          ['5. Rights and credits', 0.70, 0.90, 'Confirm permissions and credit lines, register the metadata', 'Rights register, metadata'],
+          ['6. Use and reporting', 0.90, 1.00, 'Use in exhibitions, teaching and research; report the results', 'Use report']
+        ]
+      } : {
+        titleFb: '해외 한국학 아카이브 자료 수집·활용 계획',
+        tUndef: '미정',
+        modeB: '연구 바구니에서 선택한 항목',
+        modeR: '현재 검색 결과의 대표 카드',
+        mNo: '문서번호', mTitle: '계획 제목', mWrote: '작성일', mOrg: '소속·부서',
+        mWho: '담당자', mPeriod: '수집 기간', mTarget: '수집 대상', mSrc: '데이터 출처',
+        mBuild: '생성 방식', mVer: '판본',
+        build: '브라우저 로컬 생성 (Blob · UTF-8 BOM) — 서버·외부 전송 0B',
+        h1: '해외 한국학 아카이브 자료 수집·활용 계획서',
+        s1: '1. 추진 개요', s2: '2. 수집 대상 목록', s3: '3. 소장처별 권리·이용허락 요약',
+        s4: '4. 출장·원격 열람 체크리스트', s5: '5. 추진 일정', s6: '6. 예산 개요 (추정)',
+        s7: '7. 결재란', s8: '8. 유의사항', s9: '붙임. 선택 항목 서지 (KCI 형식)',
+        pPurpose: '1) 목적', pScope: '2) 범위', pEffect: '3) 기대 효과',
+        scopeTail: 'Europeana 공개 메타데이터를 기준으로 하며 원문 파일은 포함하지 않습니다.',
+        effect: '소장처별 권리·비용·소요 기간을 미리 확정해 복제 주문의 재작업과 권리 분쟁을 줄이고, 수집 자료를 기관 기록과 연결해 전시·교육·연구에 재사용합니다.',
+        thNo: '번호', thTitle: '제목', thPub: '발행처', thHolder: '소장기관', thCountry: '국가',
+        thYear: '연도', thType: '유형', thRights: '권리',
+        thRecords: '건수', thRightsRec: '권리 상태(레코드)', thNeed: '필요 절차',
+        thCostPub: '비용(공개 단가)', thLead: '소요·연락',
+        thRemote: '원격 열람', thTrip: '출장', thChk: '확인·준비 사항',
+        legend: '원격 ○ / 출장 ○(권장) · △(원본 대조 시) · ✕(불필요). 방문 열람은 기관별 사전 예약과 신분 확인이 필요합니다.',
+        thStep: '단계', thSpan: '기간', thTask: '할 일', thOut: '산출물',
+        schNote: '기간은 입력한 수집 기간({from} ~ {to})을 6단계로 나눈 계획값입니다. British Library 표준 30영업일처럼 처리 기간이 긴 기관은 3단계에서 먼저 주문하십시오.',
+        thUnit: '단가(참고)', thAmt: '예상액', thNote: '비고',
+        bQuote: '기관 견적', bFree: '무료', bWon: '원', bPerOrder: '주문당 ',
+        bNeedQuote: '기관 견적 필요', bNonComm: '비상업·연구 조건', bExtra: '사용료·부가세 별도',
+        bTotal: '합계(추정)', bQuotes: '별도 견적 {q}곳', bNoQuote: '견적 대상 없음',
+        budNote: '예상액은 각 기관이 공개한 단가를 기준으로 한 <b>계획용 추정치</b>입니다. 환율 가정(1 EUR 1,500원 · 1 USD 1,400원 · 1 SEK 140원 · 1 DKK 200원)과 기관 견적에 따라 달라지며, 사용료·부가세·송료·조사 수수료는 포함하지 않았습니다. 주문 전에 기관의 최신 요금표로 확인하십시오.',
+        signHead: ['담당', '팀장', '과장', '기관장'], sign: '서명', date: '일자',
+        n1: '본 계획서의 대상 목록은 Europeana Search API v2가 돌려준 공개 메타데이터이며, 원문과 이미지는 저장하지 않았습니다.',
+        n2: '권리 표기는 레코드 값과 소장기관 안내를 요약한 것입니다. 게재·전시 전에 기관의 최신 조건과 이용허락을 다시 확인하십시오.',
+        n3: '복제비는 계획용 추정치이며 확정 견적이 아닙니다. 주문·결제는 기관의 절차와 회계 규정에 따릅니다.',
+        n4: 'British Library는 2023년 사이버 공격 이후 일부 서비스가 제한 중이고 인쇄가 제공되지 않습니다. 주문 전 현재 서비스 상태를 확인하십시오.',
+        n5: '출처 표기는 기관이 요구하는 문구를 그대로 쓰고, Europeana를 경유한 경우 Europeana와 제공기관을 함께 적습니다.',
+        n6: '개인정보·민감 자료는 소장기관의 공개 조건과 개인정보 보호 규정을 함께 확인합니다.',
+        n7: '이 문서는 브라우저에서 로컬로 생성되었고, 어떤 데이터도 외부로 전송되지 않았습니다.',
+        rest: '이하 {n}건은 지면 관계로 생략했습니다 — 대시보드의 BibTeX·RIS 내보내기를 쓰십시오.',
+        more80: '목록은 앞 80건만 실었습니다. 전체 {n}건은 대시보드의 CSV·BibTeX·RIS 내보내기로 받으십시오.',
+        empty: '선택된 항목이 없습니다.',
+        rightsNote: '권리 값은 Europeana 레코드의 rights 표기를 그대로 옮긴 것입니다. <b>open·cc0·pdm</b>은 자유 이용(출처 표기 권장), <b>cc-by</b>는 저작자·출처 표기, <b>cc-by-nc</b>는 비상업 한정, <b>restricted</b>는 소장기관의 서면 허락이 필요합니다. 표기가 없거나 other이면 제공기관에 직접 문의하십시오.',
+        unit: '건', holders: '곳', foot: '끝',
+        phases: [
+          ['1. 대상·권리 확정', 0, 0.10, '대상 목록과 권리 상태를 점검하고 상업·비상업 이용을 구분', '대상 목록(2~3장)'],
+          ['2. 이용자·계정 준비', 0.10, 0.20, '기관 계정·Reader Pass·열람 예약 등 사전 등록', '계정·예약 확인서'],
+          ['3. 복제 주문·견적', 0.20, 0.45, '고해상도 주문과 견적 요청 — 처리 기간이 긴 기관을 먼저', '주문서·견적서'],
+          ['4. 수령·원본 대조', 0.45, 0.70, '원격 수령, 필요한 기관은 출장해 원본 대조', '수령 파일·열람 기록'],
+          ['5. 권리·출처 정리', 0.70, 0.90, '이용허락서·출처 표기 확정, 메타데이터 등록', '권리 대장·메타데이터'],
+          ['6. 활용·보고', 0.90, 1.00, '전시·교육·연구 활용과 결과 보고', '활용 결과 보고서']
+        ]
+      };
+      var items = plTargets();
+      var st = plStats(items);
+      var at = kstNow(), ymd = at.slice(0, 10);
+      var docNo = 'GAR-PLAN-' + (en ? 'EN-' : '') + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+      var title = (plE.name && plE.name.value.trim()) || P.titleFb;
+      var purpose = (plE.purpose && plE.purpose.value.trim()) || '—';
+      var from = (plE.from && plE.from.value) || P.tUndef;
+      var to = (plE.to && plE.to.value) || P.tUndef;
+      var org = (plE.org && plE.org.value.trim()) || '—';
+      var who = (plE.who && plE.who.value.trim()) || '—';
+      var mode = plMode() === 'result' ? P.modeR : P.modeB;
+      var table = items.slice(0, 80);
+  
+      var metaRows = [
+        [P.mNo, h(docNo)],
+        [P.mTitle, h(title)],
+        [P.mWrote, h(at) + ' (KST, UTC+9)'],
+        [P.mOrg, h(org)],
+        [P.mWho, h(who)],
+        [P.mPeriod, h(from) + ' ~ ' + h(to)],
+        [P.mTarget, fmt(items.length) + P.unit + ' · ' + (en ? '' : '소장처 ') + st.order.length + P.holders + ' (' + h(mode) + ')'],
+        [P.mSrc, 'Europeana Search API v2 · https://www.europeana.eu'],
+        [P.mBuild, P.build],
+        [P.mVer, 'Global Archive Research Monitor v3.7.0 · ' + h(ymd)]
+      ];
+      var metaHtml = metaRows.map(function (r) {
+        return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+      }).join('');
+  
+      var TYPE = en ? CITE_TYPE_EN : CITE_TYPE_KO;
+      var itemRows = table.map(function (it, i) {
+        return '<tr><td class="c">' + (i + 1) + '</td>' +
+          '<td>' + h(String(citeTitle(it)).slice(0, 120)) + '</td>' +
+          '<td>' + h(it.provider || '—') + '</td>' +
+          '<td>' + h(instLabel(it)) + '</td>' +
+          '<td class="c">' + h(countryName(it.country, en ? 'en' : 'ko') || '—') + '</td>' +
+          '<td class="c">' + h(it.year || '—') + '</td>' +
+          '<td class="c">' + h(TYPE[String(it.type || '').toUpperCase()] || it.type || '—') + '</td>' +
+          '<td>' + h(en ? rightsEn(it.rights) : rightsKo(it.rights)) + '</td></tr>';
+      }).join('');
+  
+      var instRows = st.order.map(function (id) {
+        var x = INST_BY[id], n = st.counts[id];
+        var v = (en && INST_EN[id]) ? INST_EN[id] : x;
+        var mine = items.filter(function (it) { return instOf(it) === id; });
+        return '<tr><td>' + h(v.name) + '<br><span class="sm">' + h(x.en) + '</span></td>' +
+          '<td class="c">' + n + '</td><td>' + h(rightsBrief(mine, en ? 'en' : 'ko')) + '</td>' +
+          '<td>' + h(v.need) + '</td><td>' + h(v.cost) + '</td>' +
+          '<td>' + h(v.lead) + (x.contact ? '<br>' + h(x.contact) : '') + '</td></tr>';
+      }).join('');
+  
+      var instRows2 = '<table class="grid"><thead><tr><th style="width:22%">' + P.thHolder + '</th><th style="width:6%">' + P.thRecords + '</th>' +
+        '<th style="width:17%">' + P.thRightsRec + '</th><th style="width:20%">' + P.thNeed + '</th>' +
+        '<th style="width:17%">' + P.thCostPub + '</th><th style="width:18%">' + P.thLead + '</th></tr></thead><tbody>' +
+        instRows + '</tbody></table>';
+  
+      var chkRows = st.order.map(function (id) {
+        var x = INST_BY[id];
+        var v = (en && INST_EN[id]) ? INST_EN[id] : x;
+        return '<tr><td>' + h(v.short) + '</td><td class="c">' + (x.remote ? '○' : '—') + '</td>' +
+          '<td class="c">' + h(x.trip) + '</td><td>' + v.chk.map(function (s) { return '☐ ' + h(s); }).join('<br>') + '</td></tr>';
+      }).join('');
+  
+      function dayNum(s) {
+        var m = /(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+        return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : null;
+      }
+      function fmtDay(n) {
+        if (n == null) return P.tUndef;
+        var d = new Date(n * 86400000);
+        function p(v) { return (v < 10 ? '0' : '') + v; }
+        return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+      }
+      var d0 = dayNum(from), d1 = dayNum(to);
+      var span = (d0 != null && d1 != null && d1 > d0) ? (d1 - d0) : 90;
+      function at_(f) { return d0 == null ? P.tUndef : fmtDay(d0 + Math.round(span * f)); }
+      var phaseRows = P.phases.map(function (p) {
+        return '<tr><td>' + p[0] + '</td><td class="c">' + at_(p[1]) + ' ~ ' + at_(p[2]) + '</td><td>' +
+          p[3] + '</td><td>' + p[4] + '</td></tr>';
+      }).join('');
+  
+      var budgetRows = st.order.map(function (id) {
+        var x = INST_BY[id], n = st.counts[id];
+        var unit = x.costMode === 'perItem' ? (x.unit == null ? P.bQuote : (x.unit ? krw(x.unit) + P.bWon : P.bFree))
+          : (x.costMode === 'perOrder' ? P.bPerOrder + krw(x.unit) + P.bWon : P.bFree);
+        var amt = x.costMode === 'perItem' ? (x.unit == null ? '—' : krw(x.unit * n) + P.bWon)
+          : (x.costMode === 'perOrder' ? krw(x.unit) + P.bWon : (x.costMode === 'free' ? '0' + P.bWon : '—'));
+        var note = x.unit == null ? P.bNeedQuote : (x.costMode === 'free' ? P.bNonComm : P.bExtra);
+        var v = (en && INST_EN[id]) ? INST_EN[id] : x;
+      return '<tr><td>' + h(v.short) + '</td><td class="c">' + n + '</td><td class="c">' + unit +
+          '</td><td class="c">' + amt + '</td><td>' + note + '</td></tr>';
+      }).join('') +
+        '<tr><td class="k">' + P.bTotal + '</td><td class="c">' + items.length + '</td><td class="c">—</td>' +
+        '<td class="c">' + krw(st.cost) + P.bWon + '</td><td>' + (st.quote ? P.bQuotes.split('{q}').join(st.quote) : P.bNoQuote) + '</td></tr>';
+  
+      var bibHtml = items.slice(0, 40).map(function (it, i) {
+        return '<p class="ent">' + (i + 1) + '. ' + h(kciItem(it, en ? 'en' : 'ko')) + '</p>';
+      }).join('');
+      var rest = items.length > 40 ? '<p class="note">' + h(P.rest.split('{n}').join(fmt(items.length - 40))) + '</p>' : '';
+  
+      return '\ufeff<!DOCTYPE html>\n' +
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+        'xmlns="http://www.w3.org/TR/REC-html40" lang="' + (en ? 'en' : 'ko') + '">\n<head>\n<meta charset="utf-8">\n' +
+        '<meta name="ProgId" content="Word.Document">\n' +
+        '<meta name="Generator" content="Global Archive Research Monitor">\n' +
+        '<title>' + h(title) + ' (' + h(ymd) + ')</title>\n' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
+        '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
+        '<style>\n' +
+        '@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 56.7pt 56.7pt 56.7pt;mso-page-orientation:portrait;' +
+        'mso-header-margin:28.3pt;mso-footer-margin:28.3pt}\n' +
+        'div.WordSection1{page:WordSection1}\n' +
+        'body{font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;font-size:10.5pt;color:#111;line-height:1.6}\n' +
+        'h1{font-size:20pt;text-align:center;letter-spacing:2pt;margin:0 0 4pt;font-weight:700}\n' +
+        '.sub{text-align:center;font-size:9pt;color:#666;letter-spacing:.04em;margin:0 0 14pt}\n' +
+        '.rule{border:0;border-top:1.5pt solid #111;margin:0 0 12pt}\n' +
+        'h2{font-size:12pt;margin:18pt 0 7pt;padding-bottom:3pt;border-bottom:0.75pt solid #999;page-break-after:avoid;mso-pagination:keep-with-next}\n' +
+        'h3{font-size:10.5pt;margin:10pt 0 4pt;page-break-after:avoid}\n' +
+        'table{border-collapse:collapse;width:100%}\n' +
+        'table.meta td{border:0.5pt solid #bbb;padding:3.5pt 6pt;font-size:9.5pt;vertical-align:top}\n' +
+        'table.meta td.k{width:26%;background:#f2f0ea;font-weight:700;color:#333}\n' +
+        'table.grid th{border:0.5pt solid #999;background:#efebe1;padding:3.5pt 4pt;font-size:8.5pt;font-weight:700}\n' +
+        'table.grid td{border:0.5pt solid #bbb;padding:3pt 4pt;font-size:8.5pt;vertical-align:top}\n' +
+        'table.grid td.c{text-align:center;white-space:nowrap}\n' +
+        'table.grid td.k{background:#f2f0ea;font-weight:700}\n' +
+        'table.grid tr{page-break-inside:avoid}\n' +
+        'table.sign th{border:0.75pt solid #666;background:#efebe1;padding:5pt;font-size:9.5pt;font-weight:700}\n' +
+        'table.sign td{border:0.75pt solid #666;height:46pt;text-align:center;vertical-align:middle;font-size:9pt;color:#333}\n' +
+        'table.sign td.lb{height:auto;background:#f7f5ef;font-size:8.5pt;color:#444}\n' +
+        '.sm{font-size:8pt;color:#666}\n' +
+        '.ent{margin:0 0 8pt;font-size:9pt;line-height:1.6;page-break-inside:avoid}\n' +
+        '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
+        '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n' +
+        '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
+        '<h1>' + P.h1 + '</h1>\n' +
+        '<p class="sub">' + h(title) + ' · GLOBAL ARCHIVE RESEARCH MONITOR</p>\n' +
+        '<hr class="rule">\n' +
+        '<h2>' + P.s1 + '</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
+        '<p class="note"><b>' + P.pPurpose + '</b> — ' + h(purpose) + '</p>\n' +
+        '<p class="note"><b>' + P.pScope + '</b> — ' + h(mode) + ' ' + fmt(items.length) + P.unit + (en ? ', ' : ', 소장처 ') + st.order.length +
+          P.holders + (en ? ' (' : '(') + st.order.map(function (id) { return h((en && INST_EN[id]) ? INST_EN[id].short : INST_BY[id].short); }).join(en ? ', ' : '·') + '). ' + P.scopeTail + '</p>\n' +
+        '<p class="note"><b>' + P.pEffect + '</b> — ' + P.effect + '</p>\n' +
+        '<h2>' + P.s2 + ' (' + fmt(items.length) + P.unit + ')</h2>\n' +
+        '<table class="grid"><thead><tr><th style="width:5%">' + P.thNo + '</th><th style="width:34%">' + P.thTitle + '</th>' +
+        '<th style="width:14%">' + P.thPub + '</th><th style="width:11%">' + P.thHolder + '</th><th style="width:7%">' + P.thCountry + '</th>' +
+        '<th style="width:6%">' + P.thYear + '</th><th style="width:6%">' + P.thType + '</th><th style="width:17%">' + P.thRights + '</th></tr></thead><tbody>' +
+        itemRows + '</tbody></table>\n' +
+        (items.length > 80 ? '<p class="note">' + h(P.more80.split('{n}').join(fmt(items.length))) + '</p>\n' : '') +
+        '<h2>' + P.s3 + '</h2>\n' + instRows2 + '\n' +
+        '<p class="note">' + P.rightsNote + '</p>\n' +
+        '<h2>' + P.s4 + '</h2>\n' +
+        '<table class="grid"><thead><tr><th style="width:20%">' + P.thHolder + '</th><th style="width:8%">' + P.thRemote + '</th>' +
+        '<th style="width:8%">' + P.thTrip + '</th><th>' + P.thChk + '</th></tr></thead><tbody>' + chkRows + '</tbody></table>\n' +
+        '<p class="note">' + P.legend + '</p>\n' +
+        '<h2>' + P.s5 + '</h2>\n' +
+        '<table class="grid"><thead><tr><th style="width:20%">' + P.thStep + '</th><th style="width:24%">' + P.thSpan + '</th>' +
+        '<th style="width:38%">' + P.thTask + '</th><th style="width:18%">' + P.thOut + '</th></tr></thead><tbody>' + phaseRows + '</tbody></table>\n' +
+        '<p class="note">' + h(P.schNote.split('{from}').join(from).split('{to}').join(to)) + '</p>\n' +
+        '<h2>' + P.s6 + '</h2>\n' +
+        '<table class="grid"><thead><tr><th style="width:22%">' + P.thHolder + '</th><th style="width:8%">' + P.thRecords + '</th>' +
+        '<th style="width:18%">' + P.thUnit + '</th><th style="width:18%">' + P.thAmt + '</th><th>' + P.thNote + '</th></tr></thead><tbody>' +
+        budgetRows + '</tbody></table>\n' +
+        '<p class="note">' + P.budNote + '</p>\n' +
+        '<h2>' + P.s7 + '</h2>\n' +
+        '<table class="sign"><thead><tr><th>' + P.signHead.join('</th><th>') + '</th></tr></thead><tbody>' +
+        '<tr><td class="lb">' + P.sign + '</td><td class="lb">' + P.sign + '</td><td class="lb">' + P.sign + '</td><td class="lb">' + P.sign + '</td></tr>' +
+        '<tr><td></td><td></td><td></td><td></td></tr>' +
+        '<tr><td class="lb">' + P.date + '</td><td class="lb">' + P.date + '</td><td class="lb">' + P.date + '</td><td class="lb">' + P.date + '</td></tr>' +
+        '</tbody></table>\n' +
+        '<h2>' + P.s8 + '</h2>\n' +
+        [P.n1, P.n2, P.n3, P.n4, P.n5, P.n6, P.n7].map(function (n, i) {
+          return '<p class="note">' + (en ? '(' + (i + 1) + ') ' : '①②③④⑤⑥⑦'.charAt(i) + ' ') + h(n) + '</p>\n';
+        }).join('') +
+        '<h2>' + P.s9 + '</h2>\n' +
+        (bibHtml || '<p class="note">' + P.empty + '</p>') + rest + '\n' +
+        '<p class="foot">Global Archive Research Monitor · changgi.github.io/global-archive-research-monitor · ' +
+        h(docNo) + ' · — ' + P.foot + ' —</p>\n</div>\n</body>\n</html>';
+    }
+
+  /* ── 📋 A4 1장 해외 기록 조사 요약 브리핑 (.doc · Word 호환) ─────────
+     대상 기록(연구 바구니 선택 또는 현재 검색 결과)과 소장처 8곳의
+     열람·복제 조건을 A4 한 장으로 압축한다. Word·한글에서 열리도록
+     HTML-doc + UTF-8 BOM으로 만들고, Chromium A4 인쇄에서 KO/EN 모두
+     1쪽이 되도록 @page 여백·본문 8.2pt·표 7.1pt로 고정하고 항목 수를 제한한다.
+     브라우저 안에서만 생성되며 외부로 나가는 바이트는 0B다. */
+  var BRF = {
+    ko: {
+      kicker: 'GLOBAL ARCHIVE RESEARCH MONITOR · 해외 기록 조사 브리핑',
+      title: '해외 기록 조사 요약 브리핑',
+      sub: '{n}건 · 소장처 {m}곳 · 참고 소장처 {all}곳 · {from} ~ {to}',
+      docNo: '문서번호', stamp: '작성일시', langL: '출력 언어', langVal: '한국어',
+      srcL: '대상', srcBasket: '연구 바구니 선택', srcResult: '현재 검색 결과',
+      basis: '자료 기준', basisVal: 'Europeana Search API v2 · {date} 조회',
+      sN: '대상 건수', sM: '소장처', sFree: '무료 복제', sCost: '추정 복제비',
+      uN: '건', uM: '곳', uFree: '건', uCost: '원', uCostSp: '원', quote: '외 {q}곳 별도 견적', quoteOne: '외 1곳 별도 견적',
+      s1: '1. 대상 요약', s2: '2. 소장처별 열람·복제 계획 (8곳)', s3: '3. 대상 자료',
+      s4: '4. 수집 절차·일정', s5: '5. 인용·출처', s6: '6. 확인 사항',
+      thHolder: '소장처', thAccess: '열람·권리', thCost: '비용·기간', thN: '대상', thAmt: '예상액',
+      thNo: '번호', thTitle: '제목', thYear: '연도', thRights: '권리',
+      lCountries: '소장국', lTypes: '유형', lRights: '권리', lQueries: '담은 검색어',
+      lNone: '—', lAll: '전체 소장처', lQuote: '견적',
+      proc: '① 대상·권리 확정 → ② 계정·예약 → ③ 복제 주문(처리 기간이 긴 기관 먼저) → ④ 수령·원본 대조 → ⑤ 권리·출처 정리 → ⑥ 활용·보고.',
+      procNote: ' 입력한 수집 기간({from} ~ {to})을 6단계로 나눈 계획값입니다. British Library(30영업일)·kb.dk(회신 10영업일)처럼 오래 걸리는 기관은 ③에서 먼저 주문하십시오.',
+      keys: '주요 기일 — 대상·권리 확정 {k1} · 복제 주문 {k3} · 수령·원본 대조 {k4} · 완료 {k6}',
+      moreItems: '이하 {n}건은 서지 보고서(.doc)와 바구니 내보내기(BibTeX · RIS)로 받으십시오.',
+      tblNote: '음영은 이번 대상에 해당 소장처의 기록이 있다는 뜻입니다. 열람·주문 절차와 공식 링크는 화면의 소장처별 가이드(02)에 있습니다.',
+      citeLabel: '인용', citeNote: '자료 전체를 인용할 때 — 항목별 인용(KCI · BibTeX · RIS)은 화면의 ❝ 버튼에서 복사합니다.',
+      notes: [
+        '① 공개 메타데이터만 담았으며 원문·이미지는 포함하지 않습니다.',
+        '② 권리 표기는 레코드 값과 기관 안내를 요약한 것입니다. 게재·전시 전에 기관의 최신 조건과 이용허락을 확인하십시오.',
+        '③ 추정 복제비는 공개 단가 기준 계획용 값입니다 — 환율 가정(1 EUR 1,500원 · 1 USD 1,400원 · 1 SEK 140원 · 1 DKK 200원)에 따라 달라지며 사용료·부가세·송료는 별도입니다.',
+        '④ British Library는 2023년 사이버 공격 이후 인쇄가 제공되지 않습니다. 주문 전 현재 서비스 상태를 확인하십시오.'
+      ],
+      foot: 'Global Archive Research Monitor · global-archive.archives.ai.kr · {docNo} · 브라우저 로컬 생성(외부 전송 0B) · — 끝 —',
+      file: 'global-archive-brief',
+      empty: '대상 자료가 없습니다. 바구니에 담거나 검색한 뒤 다시 눌러 주세요.'
+    },
+    en: {
+      kicker: 'GLOBAL ARCHIVE RESEARCH MONITOR · OVERSEAS RECORDS BRIEF',
+      title: 'Overseas records — one-page research brief',
+      sub: '{n} records · {m} holders · {all} institutions compared · {from} ~ {to}',
+      docNo: 'Document no.', stamp: 'Prepared', langL: 'Language', langVal: 'English',
+      srcL: 'Selection', srcBasket: 'basket selection', srcResult: 'current search results',
+      basis: 'Basis', basisVal: 'Europeana Search API v2 · queried {date}',
+      sN: 'Records', sM: 'Holders', sFree: 'Free copies', sCost: 'Est. reproduction cost',
+      uN: '', uM: '', uFree: '', uCost: 'KRW', uCostSp: ' KRW', quote: '{q} quotes needed', quoteOne: '1 quote needed',
+      s1: '1. What is in scope', s2: '2. Access and reproduction by institution (8)', s3: '3. Selected records',
+      s4: '4. Process and schedule', s5: '5. Citation and source', s6: '6. Before you order',
+      thHolder: 'Institution', thAccess: 'Access · rights', thCost: 'Cost · time', thN: 'Records', thAmt: 'Estimate',
+      thNo: 'No.', thTitle: 'Title', thYear: 'Year', thRights: 'Rights',
+      lCountries: 'Countries', lTypes: 'Types', lRights: 'Rights', lQueries: 'Basket queries',
+      lNone: '—', lAll: 'all institutions', lQuote: 'quote',
+      proc: '① fix targets and rights → ② accounts and appointments → ③ order reproductions (slowest institutions first) → ④ receive and compare with originals → ⑤ clear rights and credits → ⑥ use and report.',
+      procNote: ' The six steps divide the collection period ({from} ~ {to}). Order first from institutions with long lead times, such as the British Library (30 working days).',
+      keys: 'Key dates — targets and rights {k1} · reproduction orders {k3} · receipt and comparison {k4} · completion {k6}',
+      moreItems: 'The remaining {n} records come with the bibliography report (.doc) and the basket exports (BibTeX · RIS).',
+      tblNote: 'A shaded row means the selection includes records held there. Access steps and links are in the institution guides (02).',
+      citeLabel: 'Cite', citeNote: 'For the dataset as a whole — per-record citations (KCI · BibTeX · RIS) copy from the ❝ button on the dashboard.',
+      notes: [
+        '1. Public metadata only; no originals or images are included.',
+        '2. Rights labels summarise the record value and the institution\'s guidance — re-check the latest terms and permissions before publishing.',
+        '3. Estimated cost is a planning figure from published rates and assumed exchange rates (EUR 1,500 · USD 1,400 · SEK 140 · DKK 200 KRW); use fees, VAT and shipping are separate.',
+        '4. The British Library has offered no printing since the 2023 cyber attack — check its current service status before ordering.'
+      ],
+      foot: 'Global Archive Research Monitor · global-archive.archives.ai.kr · {docNo} · built in the browser (0B sent) · — end —',
+      file: 'global-archive-brief-en',
+      empty: 'No records in scope. Add items to the basket or run a search, then press again.'
+    }
+  };
+
+  /* 브리핑 대상 — 바구니 선택을 먼저, 없으면 지금 검색 결과를 쓴다. */
+  function briefItems() {
+    var t = plTargets();
+    if (t.length) return { items: t, src: plMode() === 'result' ? 'result' : 'basket' };
+    var r = (last && last.d && last.d.items) || [];
+    if (r.length) return { items: r.slice(), src: 'result' };
+    return { items: [], src: 'basket' };
+  }
+
+  function briefHtml() {
+    var en = window.GAR_LANG === 'en';
+    var S = BRF[en ? 'en' : 'ko'];
+    var pick = briefItems();
+    var items = pick.items;
     var st = plStats(items);
     var at = kstNow(), ymd = at.slice(0, 10);
-    var docNo = 'GAR-PLAN-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
-    var title = (plE.name && plE.name.value.trim()) || '해외 한국학 아카이브 자료 수집·활용 계획';
-    var purpose = (plE.purpose && plE.purpose.value.trim()) || '—';
-    var from = (plE.from && plE.from.value) || '미정';
-    var to = (plE.to && plE.to.value) || '미정';
-    var org = (plE.org && plE.org.value.trim()) || '—';
-    var who = (plE.who && plE.who.value.trim()) || '—';
-    var mode = plMode() === 'result' ? '현재 검색 결과의 대표 카드' : '연구 바구니에서 선택한 항목';
-    var table = items.slice(0, 80);
+    var docNo = 'GAR-BRF-' + (en ? 'EN-' : '') + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var from = (plE.from && plE.from.value) || S.lNone;
+    var to = (plE.to && plE.to.value) || S.lNone;
+    function n1(v) { return fmt(v); }
+    function pctTxt(a, b) { return b ? sh1(a / b) + '%' : '0.0%'; }
 
-    var metaRows = [
-      ['문서번호', h(docNo)],
-      ['계획 제목', h(title)],
-      ['작성일', h(at) + ' (KST, UTC+9)'],
-      ['소속·부서', h(org)],
-      ['담당자', h(who)],
-      ['수집 기간', h(from) + ' ~ ' + h(to)],
-      ['수집 대상', fmt(items.length) + '건 · 소장처 ' + st.order.length + '곳 (' + h(mode) + ')'],
-      ['데이터 출처', 'Europeana Search API v2 · https://www.europeana.eu'],
-      ['생성 방식', '브라우저 로컬 생성 (Blob · UTF-8 BOM) — 서버·외부 전송 0B'],
-      ['판본', 'Global Archive Research Monitor v3.4.0 · ' + h(ymd)]
-    ];
-    var metaHtml = metaRows.map(function (r) {
-      return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+    /* 소장국·유형·권리·검색어 요약 */
+    var cty = {}, typ = {}, qs = [];
+    items.forEach(function (it) {
+      if (it.country) { var cn = countryName(it.country, en ? 'en' : 'ko'); cty[cn] = (cty[cn] || 0) + 1; }
+      var tk = en ? (CITE_TYPE_EN[String(it.type || '').toUpperCase()] || it.type || S.lNone)
+                  : (CITE_TYPE_KO[String(it.type || '').toUpperCase()] || it.type || S.lNone);
+      typ[tk] = (typ[tk] || 0) + 1;
+      if (it.q && qs.indexOf(it.q) < 0) qs.push(it.q);
+    });
+    function top3(o) {
+      var ks = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, 3);
+      return ks.length ? ks.map(function (k) { return esc(k) + ' ' + o[k]; }).join(' · ') : S.lNone;
+    }
+    var freeN = items.filter(function (it) { var x = INST_BY[instOf(it)]; return x && x.free; }).length;
+    /* 한 장 브리핑용 짧은 권리 표기 — 화면의 권리 판독표(02)와 같은 기준을 줄여 쓴다. */
+    function rightsShort(r) {
+      var s2 = String(r == null ? '' : r).trim().toLowerCase();
+      if (!s2) return en ? 'unlabelled' : '미표기';
+      if (/publicdomain\/zero|(^|[^a-z])cc0/.test(s2)) return 'CC0';
+      if (/publicdomain\/mark|(^|[^a-z])pdm/.test(s2)) return 'PD';
+      if (/by-nc-nd|by[ -]nc[ -]nd/.test(s2)) return 'CC BY-NC-ND';
+      if (/by-nc-sa|by[ -]nc[ -]sa/.test(s2)) return 'CC BY-NC-SA';
+      if (/by-nc|by[ -]nc/.test(s2)) return 'CC BY-NC';
+      if (/by-nd|by[ -]nd/.test(s2)) return 'CC BY-ND';
+      if (/by-sa|by[ -]sa/.test(s2)) return 'CC BY-SA';
+      if (/licenses\/by|(^|[^a-z])cc[ -]?by/.test(s2)) return 'CC BY';
+      if (/inc-edu/.test(s2)) return en ? 'In copyright (edu)' : '저작권 있음(교육)';
+      if (/inc-ow-eu/.test(s2)) return en ? 'In copyright (orphan)' : '저작권 있음(권리자 불명)';
+      if (/inc-nc/.test(s2)) return en ? 'In copyright (NC)' : '저작권 있음(비상업)';
+      if (/\/inc\//.test(s2)) return en ? 'In copyright' : '저작권 있음';
+      if (/noc-oklr/.test(s2)) return en ? 'No rights (other)' : '권리 없음(법적 제한)';
+      if (/noc-nc/.test(s2)) return en ? 'No rights (NC)' : '권리 없음(비상업)';
+      if (/\/noc\//.test(s2)) return en ? 'No rights' : '권리 없음';
+      if (/\bcne\b/.test(s2)) return en ? 'Not evaluated' : '미평가';
+      if (/^(open|public)/.test(s2)) return en ? 'Free' : '자유 이용';
+      if (/restricted|in copyright/.test(s2)) return en ? 'Restricted' : '제한';
+      return raw(s2, r);
+    }
+    function raw(s2, r) { var t = String(r || '').trim(); return t.length > 24 ? t.slice(0, 22) + '…' : t; }
+    function rightsTop() {
+      var m = {}, order = [];
+      items.forEach(function (it) {
+        var k = rightsShort(it.rights);
+        if (!m[k]) { m[k] = 0; order.push(k); }
+        m[k] += 1;
+      });
+      order.sort(function (a, b) { return m[b] - m[a]; });
+      return order.slice(0, 2).map(function (k) {
+        return esc(k) + (en ? ' (' + m[k] + ')' : ' ' + m[k] + '건');
+      }).join(' · ') || S.lNone;
+    }
+    var qTxt = qs.length ? qs.slice(0, 3).map(function (q) { return '“' + esc(q) + '”'; }).join(' · ') : S.lNone;
+
+    var summary = '<b>' + S.lCountries + '</b> ' + top3(cty) + ' &nbsp;·&nbsp; <b>' + S.lTypes + '</b> ' + top3(typ) +
+      ' &nbsp;·&nbsp; <b>' + S.lRights + '</b> ' + (items.length ? rightsTop() : S.lNone) +
+      '<br><b>' + S.lQueries + '</b> ' + qTxt;
+
+    /* 8곳 열람·복제 계획 — 소장처마다 대상 건수와 계획용 예상액을 함께 */
+    function instAmount(x, n) {
+      if (!n) return '—';
+      if (x.costMode === 'perItem') return x.unit == null ? S.lQuote : krw(x.unit * n) + S.uCostSp;
+      if (x.costMode === 'perOrder') return krw(x.unit || 0) + S.uCostSp;
+      if (x.costMode === 'free') return '0' + S.uCostSp;
+      return S.lQuote;
+    }
+    var instRows = INST.map(function (x) {
+      var v = (en && INST_EN[x.id]) ? INST_EN[x.id] : x;
+      var n = st.counts[x.id] || 0;
+      var tags = (v.tags || []).slice(0, 3).map(function (t) { return esc(t[0]); }).join(' · ');
+      return '<tr' + (n ? ' class="hot"' : '') + '><td><b>' + esc(v.short || v.name) + '</b><br><span class="sm">' +
+        esc(v.name) + '</span></td><td>' + tags + '</td><td>' + esc(v.bk || v.cost) + '</td>' +
+        '<td class="c">' + (n ? n : '—') + '</td><td class="r">' + esc(instAmount(x, n)) + '</td></tr>';
     }).join('');
 
-    var itemRows = table.map(function (it, i) {
-      return '<tr><td class="c">' + (i + 1) + '</td>' +
-        '<td>' + h(String(citeTitle(it)).slice(0, 120)) + '</td>' +
-        '<td>' + h(it.provider || '—') + '</td>' +
-        '<td>' + h(instLabel(it)) + '</td>' +
-        '<td class="c">' + h(countryKo(it.country) || '—') + '</td>' +
-        '<td class="c">' + h(it.year || '—') + '</td>' +
-        '<td class="c">' + h(CITE_TYPE_KO[String(it.type || '').toUpperCase()] || it.type || '—') + '</td>' +
-        '<td>' + h(rightsKo(it.rights)) + '</td></tr>';
-    }).join('');
+    /* 대상 자료 (앞 3건) */
+    var itemRows = items.slice(0, 4).map(function (it, i) {
+      var ttl = String(citeTitle(it));
+      if (ttl.length > 60) ttl = ttl.slice(0, 58) + '…';
+      var lab = String(instLabel(it));
+      if (lab.length > 22) lab = lab.slice(0, 20) + '…';
+      return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(ttl) + '</td><td>' + esc(lab) +
+        '</td><td class="c">' + esc(it.year || '—') + '</td><td>' + esc(rightsShort(it.rights)) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="c">' + S.lNone + '</td></tr>';
 
-    var instRows = st.order.map(function (id) {
-      var x = INST_BY[id], n = st.counts[id];
-      var mine = items.filter(function (it) { return instOf(it) === id; });
-      return '<tr><td>' + h(x.name) + '<br><span class="sm">' + h(x.en) + '</span></td>' +
-        '<td class="c">' + n + '</td><td>' + h(rightsBrief(mine)) + '</td>' +
-        '<td>' + h(x.need) + '</td><td>' + h(x.cost) + '</td>' +
-        '<td>' + h(x.lead) + (x.contact ? '<br>' + h(x.contact) : '') + '</td></tr>';
-    }).join('');
+    var cite = en
+      ? 'Global Archive Research Monitor. (2026). <i>Digital cultural heritage metadata from 47 European countries — measured through the Europeana Search API v2</i>. https://global-archive.archives.ai.kr/ (accessed ' + ymd + ').'
+      : 'Global Archive Research Monitor. (2026). <i>유럽 47개국 디지털 문화유산 메타데이터 — Europeana Search API v2 실측 집계</i>. https://global-archive.archives.ai.kr/ (' + ymd + ' 확인).';
 
-    var instRows2 = '<table class="grid"><thead><tr><th style="width:22%">소장기관</th><th style="width:6%">건수</th>' +
-      '<th style="width:17%">권리 상태(레코드)</th><th style="width:20%">필요 절차</th>' +
-      '<th style="width:17%">비용(공개 단가)</th><th style="width:18%">소요·연락</th></tr></thead><tbody>' +
-      instRows + '</tbody></table>';
+    var H = [];
+    H.push('\ufeff<!DOCTYPE html>');
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="' + (en ? 'en' : 'ko') + '">');
+    H.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    H.push('<meta name="ProgId" content="Word.Document"><meta name="Generator" content="Global Archive Research Monitor">');
+    H.push('<title>' + esc(S.title) + ' — ' + docNo + '</title>');
+    H.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    H.push('<style>');
+    H.push('@page WordSection1{size:210mm 297mm;margin:9mm 11mm 8mm 11mm;mso-page-orientation:portrait;mso-header-margin:6mm;mso-footer-margin:6mm;mso-paper-source:0}');
+    H.push('div.WordSection1{page:WordSection1}');
+    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9pt;line-height:1.42;color:#26241f;margin:0}");
+    H.push('p{margin:0 0 2.6pt}');
+    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:17pt;font-weight:bold;letter-spacing:-.5pt;margin:0 0 1.5pt;line-height:1.2;color:#141310}");
+    H.push('h2{font-size:9.4pt;font-weight:bold;margin:5.5pt 0 2.2pt;padding-bottom:1pt;border-bottom:0.8pt solid #9a5b3c;color:#141310;page-break-after:avoid}');
+    H.push('.kicker{font-family:Consolas,monospace;font-size:6.6pt;letter-spacing:.7pt;color:#9a5b3c;margin:0 0 1pt}');
+    H.push('.sub{font-size:8.4pt;color:#514d46;margin:0 0 3pt}');
+    H.push('.rule{border-top:1pt solid #141310;margin:0 0 3.5pt;height:0;font-size:0;line-height:0}');
+    H.push('.meta{font-family:Consolas,monospace;font-size:6.8pt;color:#514d46;line-height:1.45;margin:0 0 1.6pt}');
+    H.push('.note{font-size:7.7pt;color:#3b3832;line-height:1.45;margin:0 0 1.8pt}');
+    H.push('.cite{font-size:7.6pt;color:#26241f;background:#faf8f5;border:0.5pt solid #e2ded7;padding:2.2pt 3.5pt;line-height:1.38;margin:0 0 1.6pt}');
+    H.push('.sm{font-size:6.6pt;color:#6b665e}');
+    H.push('.foot{font-size:6.4pt;color:#6b665e;margin-top:4pt;padding-top:2pt;border-top:0.5pt solid #cfcac2;line-height:1.4}');
+    H.push('table{border-collapse:collapse;width:100%}');
+    H.push('table.grid{margin:0 0 2pt}');
+    H.push('table.grid th{border:0.5pt solid #a9a29a;background:#f0ece6;padding:1.4pt 3.2pt;font-size:7.4pt;font-weight:bold;color:#141310;text-align:left}');
+    H.push('table.grid td{border:0.5pt solid #cfc9c0;padding:1.2pt 3.2pt;font-size:7.8pt;vertical-align:top;line-height:1.26}');
+    H.push('table.grid td.c{text-align:center;white-space:nowrap}');
+    H.push('table.grid td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}');
+    H.push('table.grid tr.hot td{background:#f6f1e6}');
+    H.push('@media screen{body{padding:9mm 11mm;max-width:210mm;margin:0 auto;box-sizing:border-box;background:#fff;min-height:297mm}}');
+    H.push('</style></head>');
+    H.push('<body lang="' + (en ? 'EN' : 'KO') + '"><div class="WordSection1">');
+    H.push('<p class="kicker">' + esc(S.kicker) + '</p>');
+    H.push('<h1>' + esc(S.title) + '</h1>');
+    H.push('<p class="sub">' + esc(S.sub.split('{n}').join(n1(items.length)).split('{m}').join(n1(st.order.length))
+      .split('{all}').join(n1(INST.length)).split('{from}').join(from).split('{to}').join(to)) + '</p>');
+    H.push('<p class="meta">' + esc(S.docNo) + ' ' + docNo + ' · ' + esc(S.stamp) + ' ' + at + ' (KST, UTC+9) · ' +
+      esc(S.langL) + ' ' + esc(S.langVal) + ' · ' + esc(S.srcL) + ' — ' + esc(pick.src === 'result' ? S.srcResult : S.srcBasket) + ' ' + n1(items.length) + esc(S.uN) + '</p>');
+    H.push('<p class="meta">' + esc(S.basis) + ' ' + esc(S.basisVal.split('{date}').join(at.slice(0, 10))) +
+      ' · ' + (en ? 'built in the browser (Blob · UTF-8 BOM) — 0B sent' : '브라우저 로컬 생성(Blob · UTF-8 BOM) — 외부 전송 0B') + '</p>');
+    H.push('<div class="rule"></div>');
 
-    var chkRows = st.order.map(function (id) {
-      var x = INST_BY[id];
-      return '<tr><td>' + h(x.short) + '</td><td class="c">' + (x.remote ? '○' : '—') + '</td>' +
-        '<td class="c">' + h(x.trip) + '</td><td>' + x.chk.map(function (s) { return '☐ ' + h(s); }).join('<br>') + '</td></tr>';
-    }).join('');
+    /* 핵심 수치 4칸 */
+    function cell(v, u, k, sub) {
+      return '<td style="width:25%;border:0.5pt solid #e2ded7;background:#faf8f5;padding:3pt 4pt 2.4pt;vertical-align:top">' +
+        '<p style="margin:0;font-family:Consolas,monospace;font-size:12pt;font-weight:bold;line-height:1.1;color:#141310">' + v +
+        '<span style="font-size:6.6pt;font-weight:normal;color:#6b665e;margin-left:1.5pt">' + u + '</span></p>' +
+        '<p style="margin:1.2pt 0 0;font-size:6.2pt;color:#514d46">' + esc(k) + (sub ? ' · ' + esc(sub) : '') + '</p></td>';
+    }
+    var costTxt = (en ? krw(st.cost) : krw(st.cost));
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:2pt 0;table-layout:fixed;margin:0 0 3pt"><tr>' +
+      cell(n1(items.length), S.uN, S.sN) + cell(n1(st.order.length), S.uM, S.sM) + cell(n1(freeN), S.uFree, S.sFree) +
+      cell(costTxt, S.uCost, S.sCost, st.quote ? (st.quote === 1 ? S.quoteOne : S.quote.split('{q}').join(st.quote)) : '') + '</tr></table>');
 
-    function dayNum(s) {
-      var m = /(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    H.push('<h2>' + esc(S.s1) + '</h2>');
+    H.push('<p class="note">' + summary + '</p>');
+
+    function dayNum(x) {
+      var m = /(\d{4})-(\d{2})-(\d{2})/.exec(x || '');
       return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : null;
     }
     function fmtDay(n) {
-      if (n == null) return '미정';
+      if (n == null) return S.lNone;
       var d = new Date(n * 86400000);
-      function p(v) { return (v < 10 ? '0' : '') + v; }
-      return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+      function p2(v) { return (v < 10 ? '0' : '') + v; }
+      return (d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate())).slice(5);
     }
     var d0 = dayNum(from), d1 = dayNum(to);
     var span = (d0 != null && d1 != null && d1 > d0) ? (d1 - d0) : 90;
-    function at_(f) { return d0 == null ? '미정' : fmtDay(d0 + Math.round(span * f)); }
-    var phases = [
-      ['1. 대상·권리 확정', 0, 0.10, '대상 목록과 권리 상태를 점검하고 상업·비상업 이용을 구분', '대상 목록(2~3장)'],
-      ['2. 이용자·계정 준비', 0.10, 0.20, '기관 계정·Reader Pass·열람 예약 등 사전 등록', '계정·예약 확인서'],
-      ['3. 복제 주문·견적', 0.20, 0.45, '고해상도 주문과 견적 요청 — 처리 기간이 긴 기관을 먼저', '주문서·견적서'],
-      ['4. 수령·원본 대조', 0.45, 0.70, '원격 수령, 필요한 기관은 출장해 원본 대조', '수령 파일·열람 기록'],
-      ['5. 권리·출처 정리', 0.70, 0.90, '이용허락서·출처 표기 확정, 메타데이터 등록', '권리 대장·메타데이터'],
-      ['6. 활용·보고', 0.90, 1.00, '전시·교육·연구 활용과 결과 보고', '활용 결과 보고서']
-    ];
-    var phaseRows = phases.map(function (p) {
-      return '<tr><td>' + p[0] + '</td><td class="c">' + at_(p[1]) + ' ~ ' + at_(p[2]) + '</td><td>' +
-        p[3] + '</td><td>' + p[4] + '</td></tr>';
-    }).join('');
+    function atF(f) { return d0 == null ? S.lNone : fmtDay(d0 + Math.round(span * f)); }
+    var keyLine = S.keys.split('{k1}').join(atF(0)).split('{k3}').join(atF(0.2))
+      .split('{k4}').join(atF(0.45)).split('{k6}').join(atF(1));
 
-    var budgetRows = st.order.map(function (id) {
-      var x = INST_BY[id], n = st.counts[id];
-      var unit = x.costMode === 'perItem' ? (x.unit == null ? '기관 견적' : (x.unit ? krw(x.unit) + '원' : '무료'))
-        : (x.costMode === 'perOrder' ? '주문당 ' + krw(x.unit) + '원' : '무료');
-      var amt = x.costMode === 'perItem' ? (x.unit == null ? '—' : krw(x.unit * n) + '원')
-        : (x.costMode === 'perOrder' ? krw(x.unit) + '원' : (x.costMode === 'free' ? '0원' : '—'));
-      var note = x.unit == null ? '기관 견적 필요' : (x.costMode === 'free' ? '비상업·연구 조건' : '사용료·부가세 별도');
-      return '<tr><td>' + h(x.short) + '</td><td class="c">' + n + '</td><td class="c">' + unit +
-        '</td><td class="c">' + amt + '</td><td>' + note + '</td></tr>';
-    }).join('') +
-      '<tr><td class="k">합계(추정)</td><td class="c">' + items.length + '</td><td class="c">—</td>' +
-      '<td class="c">' + krw(st.cost) + '원</td><td>' + (st.quote ? '별도 견적 ' + st.quote + '곳' : '견적 대상 없음') + '</td></tr>';
+    H.push('<h2>' + esc(S.s2) + '</h2>');
+    H.push('<table class="grid" style="table-layout:fixed"><colgroup><col style="width:20%"><col style="width:34%"><col style="width:25%"><col style="width:6%"><col style="width:15%"></colgroup>' +
+      '<tr><th>' + esc(S.thHolder) + '</th><th>' + esc(S.thAccess) + '</th><th>' + esc(S.thCost) + '</th><th style="text-align:center">' + esc(S.thN) + '</th><th style="text-align:right">' + esc(S.thAmt) + '</th></tr>' +
+      instRows + '</table>');
+    H.push('<p class="note">' + esc(S.tblNote) + '</p>');
 
-    var bibHtml = items.slice(0, 40).map(function (it, i) {
-      return '<p class="ent">' + (i + 1) + '. ' + h(kciItem(it)) + '</p>';
-    }).join('');
-    var rest = items.length > 40 ? '<p class="note">이하 ' + fmt(items.length - 40) + '건은 지면 관계로 생략했습니다 — 대시보드의 BibTeX·RIS 내보내기를 쓰십시오.</p>' : '';
+    H.push('<h2>' + esc(S.s3) + '</h2>');
+    H.push('<table class="grid" style="table-layout:fixed"><colgroup><col style="width:5%"><col style="width:52%"><col style="width:17%"><col style="width:8%"><col style="width:18%"></colgroup>' +
+      '<tr><th style="text-align:center">' + esc(S.thNo) + '</th><th>' + esc(S.thTitle) + '</th><th>' + esc(S.thHolder) + '</th><th style="text-align:center">' + esc(S.thYear) + '</th><th>' + esc(S.thRights) + '</th></tr>' +
+      itemRows + '</table>');
+    if (items.length > 4) H.push('<p class="note">' + esc(S.moreItems.split('{n}').join(n1(items.length - 4))) + '</p>');
 
-    return '\ufeff<!DOCTYPE html>\n' +
-      '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
-      'xmlns="http://www.w3.org/TR/REC-html40" lang="ko">\n<head>\n<meta charset="utf-8">\n' +
-      '<meta name="ProgId" content="Word.Document">\n' +
-      '<meta name="Generator" content="Global Archive Research Monitor">\n' +
-      '<title>' + h(title) + ' (' + h(ymd) + ')</title>\n' +
-      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
-      '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
-      '<style>\n' +
-      '@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 56.7pt 56.7pt 56.7pt;mso-page-orientation:portrait;' +
-      'mso-header-margin:28.3pt;mso-footer-margin:28.3pt}\n' +
-      'div.WordSection1{page:WordSection1}\n' +
-      'body{font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;font-size:10.5pt;color:#111;line-height:1.6}\n' +
-      'h1{font-size:20pt;text-align:center;letter-spacing:2pt;margin:0 0 4pt;font-weight:700}\n' +
-      '.sub{text-align:center;font-size:9pt;color:#666;letter-spacing:.04em;margin:0 0 14pt}\n' +
-      '.rule{border:0;border-top:1.5pt solid #111;margin:0 0 12pt}\n' +
-      'h2{font-size:12pt;margin:18pt 0 7pt;padding-bottom:3pt;border-bottom:0.75pt solid #999;page-break-after:avoid;mso-pagination:keep-with-next}\n' +
-      'h3{font-size:10.5pt;margin:10pt 0 4pt;page-break-after:avoid}\n' +
-      'table{border-collapse:collapse;width:100%}\n' +
-      'table.meta td{border:0.5pt solid #bbb;padding:3.5pt 6pt;font-size:9.5pt;vertical-align:top}\n' +
-      'table.meta td.k{width:26%;background:#f2f0ea;font-weight:700;color:#333}\n' +
-      'table.grid th{border:0.5pt solid #999;background:#efebe1;padding:3.5pt 4pt;font-size:8.5pt;font-weight:700}\n' +
-      'table.grid td{border:0.5pt solid #bbb;padding:3pt 4pt;font-size:8.5pt;vertical-align:top}\n' +
-      'table.grid td.c{text-align:center;white-space:nowrap}\n' +
-      'table.grid td.k{background:#f2f0ea;font-weight:700}\n' +
-      'table.grid tr{page-break-inside:avoid}\n' +
-      'table.sign th{border:0.75pt solid #666;background:#efebe1;padding:5pt;font-size:9.5pt;font-weight:700}\n' +
-      'table.sign td{border:0.75pt solid #666;height:46pt;text-align:center;vertical-align:middle;font-size:9pt;color:#333}\n' +
-      'table.sign td.lb{height:auto;background:#f7f5ef;font-size:8.5pt;color:#444}\n' +
-      '.sm{font-size:8pt;color:#666}\n' +
-      '.ent{margin:0 0 8pt;font-size:9pt;line-height:1.6;page-break-inside:avoid}\n' +
-      '.note{font-size:9pt;color:#333;line-height:1.65;margin:0 0 5pt}\n' +
-      '.foot{margin-top:22pt;padding-top:6pt;border-top:0.75pt solid #bbb;font-size:8pt;color:#777;text-align:center}\n' +
-      '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
-      '<h1>해외 한국학 아카이브 자료 수집·활용 계획서</h1>\n' +
-      '<p class="sub">' + h(title) + ' · GLOBAL ARCHIVE RESEARCH MONITOR</p>\n' +
-      '<hr class="rule">\n' +
-      '<h2>1. 추진 개요</h2>\n<table class="meta">' + metaHtml + '</table>\n' +
-      '<p class="note"><b>1) 목적</b> — ' + h(purpose) + '</p>\n' +
-      '<p class="note"><b>2) 범위</b> — ' + h(mode) + ' ' + fmt(items.length) + '건, 소장처 ' + st.order.length +
-        '곳(' + st.order.map(function (id) { return h(INST_BY[id].short); }).join('·') + '). Europeana 공개 메타데이터를 기준으로 하며 원문 파일은 포함하지 않습니다.</p>\n' +
-      '<p class="note"><b>3) 기대 효과</b> — 소장처별 권리·비용·소요 기간을 미리 확정해 복제 주문의 재작업과 권리 분쟁을 줄이고, 수집 자료를 기관 기록과 연결해 전시·교육·연구에 재사용합니다.</p>\n' +
-      '<h2>2. 수집 대상 목록 (' + fmt(items.length) + '건)</h2>\n' +
-      '<table class="grid"><thead><tr><th style="width:5%">번호</th><th style="width:34%">제목</th>' +
-      '<th style="width:14%">발행처</th><th style="width:11%">소장기관</th><th style="width:7%">국가</th>' +
-      '<th style="width:6%">연도</th><th style="width:6%">유형</th><th style="width:17%">권리</th></tr></thead><tbody>' +
-      itemRows + '</tbody></table>\n' +
-      (items.length > 80 ? '<p class="note">목록은 앞 80건만 실었습니다. 전체 ' + fmt(items.length) + '건은 대시보드의 CSV·BibTeX·RIS 내보내기로 받으십시오.</p>\n' : '') +
-      '<h2>3. 소장처별 권리·이용허락 요약</h2>\n' + instRows2 + '\n' +
-      '<p class="note">권리 값은 Europeana 레코드의 rights 표기를 그대로 옮긴 것입니다. <b>open·cc0·pdm</b>은 자유 이용(출처 표기 권장), ' +
-      '<b>cc-by</b>는 저작자·출처 표기, <b>cc-by-nc</b>는 비상업 한정, <b>restricted</b>는 소장기관의 서면 허락이 필요합니다. ' +
-      '표기가 없거나 other이면 제공기관에 직접 문의하십시오.</p>\n' +
-      '<h2>4. 출장·원격 열람 체크리스트</h2>\n' +
-      '<table class="grid"><thead><tr><th style="width:20%">소장기관</th><th style="width:8%">원격 열람</th>' +
-      '<th style="width:8%">출장</th><th>확인·준비 사항</th></tr></thead><tbody>' + chkRows + '</tbody></table>\n' +
-      '<p class="note">원격 ○ / 출장 ○(권장) · △(원본 대조 시) · ✕(불필요). 방문 열람은 기관별 사전 예약과 신분 확인이 필요합니다.</p>\n' +
-      '<h2>5. 추진 일정</h2>\n' +
-      '<table class="grid"><thead><tr><th style="width:20%">단계</th><th style="width:24%">기간</th>' +
-      '<th style="width:38%">할 일</th><th style="width:18%">산출물</th></tr></thead><tbody>' + phaseRows + '</tbody></table>\n' +
-      '<p class="note">기간은 입력한 수집 기간(' + h(from) + ' ~ ' + h(to) + ')을 6단계로 나눈 계획값입니다. ' +
-      'British Library 표준 30영업일처럼 처리 기간이 긴 기관은 3단계에서 먼저 주문하십시오.</p>\n' +
-      '<h2>6. 예산 개요 (추정)</h2>\n' +
-      '<table class="grid"><thead><tr><th style="width:22%">소장기관</th><th style="width:8%">건수</th>' +
-      '<th style="width:18%">단가(참고)</th><th style="width:18%">예상액</th><th>비고</th></tr></thead><tbody>' +
-      budgetRows + '</tbody></table>\n' +
-      '<p class="note">예상액은 각 기관이 공개한 단가를 기준으로 한 <b>계획용 추정치</b>입니다. 환율 가정(1 EUR 1,500원 · 1 USD 1,400원 · ' +
-      '1 SEK 140원 · 1 DKK 200원)과 기관 견적에 따라 달라지며, 사용료·부가세·송료·조사 수수료는 포함하지 않았습니다. ' +
-      '주문 전에 기관의 최신 요금표로 확인하십시오.</p>\n' +
-      '<h2>7. 결재란</h2>\n' +
-      '<table class="sign"><thead><tr><th>담당</th><th>팀장</th><th>과장</th><th>기관장</th></tr></thead><tbody>' +
-      '<tr><td class="lb">서명</td><td class="lb">서명</td><td class="lb">서명</td><td class="lb">서명</td></tr>' +
-      '<tr><td></td><td></td><td></td><td></td></tr>' +
-      '<tr><td class="lb">일자</td><td class="lb">일자</td><td class="lb">일자</td><td class="lb">일자</td></tr>' +
-      '</tbody></table>\n' +
-      '<h2>8. 유의사항</h2>\n' +
-      '<p class="note">① 본 계획서의 대상 목록은 Europeana Search API v2가 돌려준 공개 메타데이터이며, 원문과 이미지는 저장하지 않았습니다.</p>\n' +
-      '<p class="note">② 권리 표기는 레코드 값과 소장기관 안내를 요약한 것입니다. 게재·전시 전에 기관의 최신 조건과 이용허락을 다시 확인하십시오.</p>\n' +
-      '<p class="note">③ 복제비는 계획용 추정치이며 확정 견적이 아닙니다. 주문·결제는 기관의 절차와 회계 규정에 따릅니다.</p>\n' +
-      '<p class="note">④ British Library는 2023년 사이버 공격 이후 일부 서비스가 제한 중이고 인쇄가 제공되지 않습니다. 주문 전 현재 서비스 상태를 확인하십시오.</p>\n' +
-      '<p class="note">⑤ 출처 표기는 기관이 요구하는 문구를 그대로 쓰고, Europeana를 경유한 경우 Europeana와 제공기관을 함께 적습니다.</p>\n' +
-      '<p class="note">⑥ 개인정보·민감 자료는 소장기관의 공개 조건과 개인정보 보호 규정을 함께 확인합니다.</p>\n' +
-      '<p class="note">⑦ 이 문서는 브라우저에서 로컬로 생성되었고, 어떤 데이터도 외부로 전송되지 않았습니다.</p>\n' +
-      '<h2>붙임. 선택 항목 서지 (KCI 형식)</h2>\n' +
-      (bibHtml || '<p class="note">선택된 항목이 없습니다.</p>') + rest + '\n' +
-      '<p class="foot">Global Archive Research Monitor · changgi.github.io/global-archive-research-monitor · ' +
-      h(docNo) + ' · — 끝 —</p>\n</div>\n</body>\n</html>';
+    H.push('<h2>' + esc(S.s4) + '</h2>');
+    H.push('<p class="note">' + S.proc + esc(S.procNote.split('{from}').join(from).split('{to}').join(to)) + '</p>');
+    H.push('<p class="note">' + esc(keyLine) + '</p>');
+
+    H.push('<h2>' + esc(S.s5) + '</h2>');
+    H.push('<p class="cite"><b>' + esc(S.citeLabel) + '.</b> ' + cite + '</p>');
+    H.push('<p class="note">' + esc(S.citeNote) + '</p>');
+
+    H.push('<h2>' + esc(S.s6) + '</h2>');
+    H.push('<p class="note">' + S.notes.map(esc).join('<br>') + '</p>');
+    H.push('<p class="foot">' + esc(S.foot.split('{docNo}').join(docNo)) + '</p>');
+    H.push('</div></body></html>');
+
+    var name = S.file + '-' + ymd.replace(/-/g, '') + '-' + items.length + (en ? 'items' : '건') + '.doc';
+    return { html: H.join('\r\n'), name: name, docNo: docNo, count: items.length };
+  }
+
+  function briefDownload() {
+    var built = briefHtml();
+    if (!built.count) { flash(BRF[window.GAR_LANG === 'en' ? 'en' : 'ko'].empty); return null; }
+    download(built.name, built.html, 'application/msword;charset=utf-8',
+      T('요약 브리핑 ', 'Summary brief ') + built.count + T('건', ' records'));
+    return built;
   }
 
   /* ── 📑 통합 연구 보고서 — 비교 + 바구니 (.doc · A4) ───────── */
@@ -5011,7 +5398,7 @@ python scripts/europeana_collect.py \
   function pkgDocWrap(title, sub, body, docNo) {
     return '\ufeff<!DOCTYPE html>\n' +
       '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ' +
-      'xmlns="http://www.w3.org/TR/REC-html40" lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+      'xmlns="http://www.w3.org/TR/REC-html40" lang="' + (window.GAR_LANG === 'en' ? 'en' : 'ko') + '">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="ProgId" content="Word.Document">\n' +
       '<meta name="Generator" content="Global Archive Research Monitor">\n' +
       '<title>' + h(title) + ' — ' + docNo + '</title>\n' +
@@ -5024,17 +5411,25 @@ python scripts/europeana_collect.py \
       ' · — ' + T('끝', 'end') + ' —</p>\n</div>\n</body>\n</html>';
   }
 
-  /* 05 — 8개 소장처 열람·복제 가이드 (한국어 + English) */
+  /* 05 — 8개 소장처 열람·복제 가이드 (한국어 + English · 화면 언어를 앞에) */
   function pkgGuideDoc() {
+    var ENF = window.GAR_LANG === 'en';
     var at = kstNow(), ymd = at.slice(0, 10);
-    var docNo = 'GAR-GD-' + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    var docNo = 'GAR-GD-' + (ENF ? 'EN-' : '') + ymd.replace(/-/g, '') + '-' + at.slice(11, 16).replace(':', '');
+    function bi(a, b) { return ENF ? b + ' / ' + a : a + ' / ' + b; }
+    function pair(a, b) { return ENF ? b + '<br><span class="en2">' + a + '</span>' : a + '<br><span class="en2">' + b + '</span>'; }
+    function binCost(v) {
+      return '<b>' + h(v.cost) + '</b> · ' + h(v.lead);
+    }
     var meta = [
-      ['문서번호 / Document no.', docNo],
-      ['생성 시각 / Generated', at + ' (KST, UTC+9)'],
-      ['소장처 / Institutions', INST.length + '곳 — Europeana 연합 검색 포함 / ' + INST.length + ' places incl. the Europeana aggregator'],
-      ['안내 확인 / Checked', '2026-12 · 기관의 요금·절차는 바뀔 수 있으므로 주문 전에 링크의 최신 안내를 다시 확인하십시오. / Fees and procedures change — re-check the links before ordering.'],
-      ['데이터 출처 / Source', 'Europeana Search API v2 · https://www.europeana.eu'],
-      ['생성 방식 / Built', '브라우저 로컬 (Blob · UTF-8 BOM) — 서버·외부 전송 0B / built locally, 0B sent outside']
+      [bi('문서번호', 'Document no.'), docNo],
+      [bi('생성 시각', 'Generated'), at + ' (KST, UTC+9)'],
+      [bi('소장처', 'Institutions'), bi(INST.length + '곳 — Europeana 연합 검색 포함', INST.length + ' places incl. the Europeana aggregator')],
+      [bi('안내 확인', 'Checked'), bi('2026-12 · 기관의 요금·절차는 바뀔 수 있으므로 주문 전에 링크의 최신 안내를 다시 확인하십시오.',
+        'Fees and procedures change — re-check the links before ordering.')],
+      [bi('데이터 출처', 'Source'), 'Europeana Search API v2 · https://www.europeana.eu'],
+      [bi('생성 방식', 'Built'), bi('브라우저 로컬 (Blob · UTF-8 BOM) — 서버·외부 전송 0B',
+        'built locally, 0B sent outside')]
     ].map(function (r) { return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
 
     var list = INST.map(function (x, i) {
@@ -5045,18 +5440,20 @@ python scripts/europeana_collect.py \
       function chk(arr) {
         return (arr || []).map(function (c) { return '☐ ' + c; }).join('<br>');
       }
-      var links = (x.links || []).map(function (l) {
+      var koRead = x.read, enRead = en.read, koHi = x.hi, enHi = en.hi;
+      var koRt = x.rights, enRt = en.rights;
+      var links = ((ENF && en.links) ? en.links : (x.links || [])).map(function (l) {
         return '<span class="url">' + h(l[0]) + ' — ' + h(l[1]) + '</span>';
       }).join('<br>');
-      return '<h3>' + (i + 1) + '. ' + h(x.name) + ' <span class="sh">' + h(x.short) + '</span></h3>\n' +
+      return '<h3>' + (i + 1) + '. ' + h(ENF ? en.name : x.name) + ' <span class="sh">' + h(ENF ? x.name : x.short) + '</span></h3>\n' +
         '<p class="ent"><b>' + h(x.en) + '</b></p>\n' +
         '<table class="meta">' +
-        row('열람 / Access', x.read, en.read) +
-        row('고해상도 복제 / High resolution', x.hi, en.hi) +
-        row('권리 / Rights', x.rights, en.rights) +
-        row('비용·기간 / Cost · time', '<b>' + h(x.cost) + '</b> · ' + h(x.lead), '<b>' + h(en.cost) + '</b> · ' + h(en.lead)) +
-        (x.contact ? row('연락 / Contact', h(x.contact), '') : '') +
-        row('확인 순서 / Checklist', chk(x.chk), chk(en.chk)) +
+        row(bi('열람', 'Access'), ENF ? enRead : koRead, ENF ? koRead : enRead) +
+        row(bi('고해상도 복제', 'High resolution'), ENF ? enHi : koHi, ENF ? koHi : enHi) +
+        row(bi('권리', 'Rights'), ENF ? enRt : koRt, ENF ? koRt : enRt) +
+        row(bi('비용·기간', 'Cost · time'), ENF ? binCost(en) : binCost(x), ENF ? binCost(x) : binCost(en)) +
+        (x.contact ? row(bi('연락', 'Contact'), h(x.contact), '') : '') +
+        row(bi('확인 순서', 'Checklist'), chk(ENF ? en.chk : x.chk), chk(ENF ? x.chk : en.chk)) +
         '</table>\n<p class="urls">' + T('링크 / Links', 'Links') + '<br>' + links + '</p>\n';
     }).join('');
 
@@ -5068,21 +5465,23 @@ python scripts/europeana_collect.py \
       ['restricted', '제한 — 소장기관의 서면 허락 필요', 'restricted — written permission from the holder'],
       ['other · 미표기 / unlabelled', '조건 확인 — 제공기관에 문의', 'check the terms — ask the data provider']
     ].map(function (r) {
-      return '<tr><td><code>' + h(r[0]) + '</code></td><td>' + h(r[1]) + '<br><span class="en2">' + h(r[2]) + '</span></td></tr>';
+      return '<tr><td><code>' + h(r[0]) + '</code></td><td>' + pair(h(r[1]), h(r[2])) + '</td></tr>';
     }).join('');
 
+    var koIntro = 'Europeana에서 찾은 레코드는 원문이 아니라 서지입니다. 원문을 열거나 고해상도를 받으려면 그 자료를 소장한 기관의 절차를 따라야 하고, 기관마다 열람 경로·주문 방식·권리 조건이 다릅니다. 이 문서는 주요 소장처 8곳의 그 차이를 한자리에 모은 것입니다.';
+    var enIntro = 'A Europeana record is a description, not the object. To open the original or order a high-resolution copy you follow the procedure of the institution that holds it, and each institution differs in access route, ordering and rights. This guide gathers those differences for eight major holders.';
     var body =
-      '<h2>1. 이 문서의 쓰임 / How to use this guide</h2>\n' +
+      '<h2>1. ' + bi('이 문서의 쓰임', 'How to use this guide') + '</h2>\n' +
       '<table class="meta">' + meta + '</table>\n' +
-      '<p class="note">Europeana에서 찾은 레코드는 원문이 아니라 서지입니다. 원문을 열거나 고해상도를 받으려면 그 자료를 소장한 기관의 절차를 따라야 하고, 기관마다 열람 경로·주문 방식·권리 조건이 다릅니다. 이 문서는 주요 소장처 8곳의 그 차이를 한자리에 모은 것입니다.</p>\n' +
-      '<p class="note en2">A Europeana record is a description, not the object. To open the original or order a high-resolution copy you follow the procedure of the institution that holds it, and each institution differs in access route, ordering and rights. This guide gathers those differences for eight major holders.</p>\n' +
-      '<h2>2. 소장처 8곳 / Eight holding institutions</h2>\n' + list +
-      '<h2>3. 권리 표기 빠른 판독 / Reading rights labels</h2>\n' +
+      '<p class="note' + (ENF ? ' en2' : '') + '">' + (ENF ? enIntro : koIntro) + '</p>\n' +
+      '<p class="note en2">' + (ENF ? koIntro : enIntro) + '</p>\n' +
+      '<h2>2. ' + bi('소장처 8곳', 'Eight holding institutions') + '</h2>\n' + list +
+      '<h2>3. ' + bi('권리 표기 빠른 판독', 'Reading rights labels') + '</h2>\n' +
       '<table class="grid"><thead><tr><th style="width:26%">' + T('표기', 'Label') + '</th><th>' +
       T('뜻 · 이용 조건', 'Meaning · terms') + '</th></tr></thead><tbody>' + legend + '</tbody></table>\n' +
       '<p class="note">' + T('권리 표기가 없는 레코드는 자유 이용으로 단정하지 말고 제공기관에 확인하십시오. Europeana는 메타데이터(대체로 CC0)만 보관하고 미디어는 레코드별 조건입니다.',
         'Do not treat a record without a rights statement as free to use — ask the provider. Europeana holds metadata (mostly CC0); media terms are per record.') + '</p>\n' +
-      '<h2>4. 유의사항 / Notes</h2>\n' +
+      '<h2>4. ' + bi('유의사항', 'Notes') + '</h2>\n' +
       '<p class="note">① ' + T('목록에 없는 제공기관은 Europeana 레코드의 권리 배지 → ‘View at’ 링크 → 제공기관의 복제·열람 안내 순서로 확인하십시오.',
         'For a provider not listed here, follow the record’s rights badge → “View at” → the provider’s own reproduction and access guidance.') + '</p>\n' +
       '<p class="note">② ' + T('요금·소요 기간은 2026-12에 확인한 값이며 환율·기관 정책에 따라 달라질 수 있습니다. 주문 전에 링크의 최신 안내를 확인하십시오.',
@@ -5090,8 +5489,8 @@ python scripts/europeana_collect.py \
       '<p class="note">③ ' + T('이 문서는 브라우저에서 로컬로 생성되었고 어떤 데이터도 외부로 전송되지 않았습니다.',
         'This document was generated locally in the browser; no data was sent outside.') + '</p>\n';
 
-    return pkgDocWrap('해외 소장처 8곳 열람·복제 가이드',
-      'ACCESS AND REPRODUCTION GUIDE — EIGHT HOLDING INSTITUTIONS · GLOBAL ARCHIVE RESEARCH PACKAGE · ' + docNo, body, docNo);
+    return pkgDocWrap(ENF ? 'Access and reproduction guide — eight holding institutions' : '해외 소장처 8곳 열람·복제 가이드',
+      (ENF ? '한국어판과 English edition 수록 · ' : '') + 'ACCESS AND REPRODUCTION GUIDE — EIGHT HOLDING INSTITUTIONS · GLOBAL ARCHIVE RESEARCH PACKAGE · ' + docNo, body, docNo);
   }
 
   /* 04 — 한영 통합 보고서: 기존 생성기(intgDocHtml)를 두 언어로 돌려 한 문서에 싣는다. */
@@ -5129,7 +5528,17 @@ python scripts/europeana_collect.py \
     var qs = [];
     bskSel().forEach(function (it) { if (it.q && qs.indexOf(it.q) < 0) qs.push(it.q); });
     var cmpN = cmp ? ((cmp.A.d.items || []).length + (cmp.B.d.items || []).length) : 0;
-    var head = [
+    var ENF = window.GAR_LANG === 'en';
+    var head = ENF ? [
+      '====================================================================',
+      ' 🌍 Global archive research package / 해외 기록 연구 패키지',
+      '====================================================================',
+      'Generated (KST)       : ' + at + '  (UTC+9)',
+      'Interface language    : English',
+      'ZIP                   : stored ZIP, UTF-8 file names (0x0800) · 6 files',
+      'Build                 : assembled in the browser (Blob) — 0B sent outside',
+      ''
+    ] : [
       '====================================================================',
       ' 🌍 해외 기록 연구 패키지 / Global archive research package',
       '====================================================================',
@@ -5207,7 +5616,10 @@ python scripts/europeana_collect.py \
       '  5. Times are KST (UTC+9); counts change as the Europeana index updates.',
       '  6. The ZIP is stored (uncompressed) — the files are small and open immediately.'
     ];
-    return '\ufeff' + head.concat(ko, [''], ['--------------------------------------------------------------------'], [' English'], ['--------------------------------------------------------------------'], en).join('\r\n') + '\r\n';
+    var rule = '--------------------------------------------------------------------';
+    var parts = ENF ? head.concat(en, [''], [rule], [' 한국어 · Korean'], [rule], ko)
+                    : head.concat(ko, [''], [rule], [' English'], [rule], en);
+    return '\ufeff' + parts.join('\r\n') + '\r\n';
   }
 
   function pkgBuild() {
@@ -5291,6 +5703,10 @@ python scripts/europeana_collect.py \
       download('europeana-plan-' + items.length + 'items-' + stamp() + '.doc', plDocHtml(),
         'application/msword;charset=utf-8', T('수집·활용 계획서 ', 'Collection plan ') + items.length + T('건', ' items'));
     });
+    plE.brief.addEventListener('click', function () {
+      if (plE.brief.disabled) return;
+      briefDownload();
+    });
   }
   if (plE.from && !plE.from.value) plE.from.value = kstDay(0);
   if (plE.to && !plE.to.value) plE.to.value = kstDay(90);
@@ -5304,7 +5720,7 @@ python scripts/europeana_collect.py \
   if (first) {
     render({ id: first.id, label: first.label, query: first.query, total: first.total, matched: first.matched,
       country: first.country, language: first.language, type: first.type, year: first.year, items: first.items },
-      { mode: 'snapshot', reason: 'API 확인 중' });
+      { mode: 'snapshot', reason: T('API 확인 중', 'checking API') });
   }
   var chip0 = els.chips.querySelector('.chip[data-q="Korea"]');
   if (chip0) chip0.classList.add('on');
