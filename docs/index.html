@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080b">
 <title>글로벌 아카이브 연구 동향 모니터 — Europeana 6,300만 건</title>
 <meta name="description" content="Europeana Search API 실측 집계로 본 유럽 디지털 문화유산의 국가별·시대별·주제별 동향. 63,361,775건, 47개국. 소장처별 열람·복제 가이드와 수집 계획서(.doc) 생성, 수집기와 재현 방법 포함.">
 <meta property="og:title" content="글로벌 아카이브 연구 동향 모니터">
@@ -10,6 +11,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080b'/%3E%3Crect x='12' y='20' width='8' height='28' fill='%23e0b567'/%3E%3Crect x='28' y='12' width='8' height='36' fill='%234fb8a8'/%3E%3Crect x='44' y='28' width='8' height='20' fill='%23e0555f'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var l='ko';try{var p=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('garLang');if(p==='en'||p==='ko'){l=p;localStorage.setItem('garLang',l);}else if(s==='en'){l='en';}}catch(e){}window.GAR_LANG=l;document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);})();</script>
 <style>
+html,body{touch-action:manipulation}
+
 :root{
   --ink:#07080b; --ink2:#0a0c11; --panel:#0d1016; --panel2:#11151d;
   --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.045);
@@ -1263,9 +1266,10 @@ python scripts/europeana_collect.py \
 })();
 </script>
 
-<script src="data/europeana-latest.js"></script>
-<script src="data/europeana-live-presets.js"></script>
-<script>
+<script src="data/europeana-latest.js" defer></script>
+<script src="data/europeana-live-presets.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){
+
 (function () {
   'use strict';
   var T = window.GAR_T || function (ko) { return ko; };
@@ -1720,9 +1724,11 @@ python scripts/europeana_collect.py \
     if (io) io.observe(e); else e.classList.add('in');
   });
 })();
-</script>
 
-<script>
+});</script>
+
+<script>document.addEventListener("DOMContentLoaded",function(){
+
 /* ── 실시간 Europeana 검색 ──────────────────────────────────────
    같은 오리진의 europeana-live-presets.js(실측 스냅샷)를 먼저 그리고,
    Europeana Search API v2를 브라우저에서 직접 호출해 갱신한다.
@@ -5743,6 +5749,7 @@ python scripts/europeana_collect.py \
     live('Korea', {});
   }
 })();
-</script>
+
+});</script>
 </body>
 </html>
