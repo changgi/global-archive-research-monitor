@@ -9,8 +9,8 @@
 
   :root {
     --bg: #0a0f1a; --surface: #0f172a; --card: #131d35; --border: #1e2d4a;
-    --accent: #3b82f6; --purple: #8b5cf6; --green: #10b981; --yellow: #f59e0b;
-    --red: #ef4444; --pink: #ec4899; --text: #d1d9e6; --dim: #5a6b8a;
+    --accent: #3b82f6; --purple: #a78bfa; --green: #10b981; --yellow: #f59e0b;
+    --red: #ef4444; --pink: #ec4899; --text: #d1d9e6; --dim: #94a3b8;
     --white: #f8fafc;
   }
 
@@ -23,18 +23,18 @@
   .cover { text-align: center; padding: 80px 20px 60px; position: relative; overflow: hidden; }
   .cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 20%, #3b82f620 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, #8b5cf615 0%, transparent 50%); }
   .cover h1 { font-size: 36px; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; position: relative; letter-spacing: -1px; }
-  .cover .subtitle { font-size: 18px; color: var(--purple); margin-top: 8px; position: relative; }
-  .cover .desc { font-size: 14px; color: var(--dim); margin-top: 16px; position: relative; }
-  .cover .meta { font-size: 13px; color: var(--dim); margin-top: 40px; position: relative; }
+  .cover .subtitle { font-size: 18px; color: #a78bfa; margin-top: 8px; position: relative; }
+  .cover .desc { font-size: 15px; color: var(--dim); margin-top: 16px; position: relative; }
+  .cover .meta { font-size: 14px; color: var(--dim); margin-top: 40px; position: relative; }
   .cover .meta strong { color: var(--text); }
 
   /* Section */
   section { margin-top: 48px; }
   h2 { font-size: 22px; font-weight: 700; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-  h3 { font-size: 16px; font-weight: 600; color: var(--purple); margin: 20px 0 10px; }
-  p { margin-bottom: 12px; font-size: 14px; color: var(--text); }
+  h3 { font-size: 17px; font-weight: 600; color: #a78bfa; margin: 20px 0 10px; }
+  p { margin-bottom: 12px; font-size: 16px; color: var(--text); }
   ul { margin: 8px 0 12px 20px; }
-  li { font-size: 14px; margin-bottom: 4px; color: var(--text); }
+  li { font-size: 16px; margin-bottom: 4px; color: var(--text); }
   li strong { color: var(--accent); }
 
   /* Cards */
@@ -42,22 +42,22 @@
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
   .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
   .stat-card .value { font-size: 32px; font-weight: 800; letter-spacing: -2px; }
-  .stat-card .label { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .stat-card .label { font-size: 12px; color: var(--dim); margin-top: 2px; }
   .stat-card.blue .value { color: var(--accent); }
   .stat-card.purple .value { color: var(--purple); }
   .stat-card.green .value { color: var(--green); }
   .stat-card.yellow .value { color: var(--yellow); }
 
   /* Table */
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-  th { background: var(--accent); color: white; padding: 8px 12px; text-align: left; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th { background: #2563eb; color: white; padding: 8px 12px; text-align: left; font-weight: 600; }
   td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
   tr:nth-child(even) td { background: var(--surface); }
   .check { color: var(--green); }
 
   /* Tag */
-  .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin: 1px 2px; }
-  .tag-blue { background: #3b82f618; color: var(--accent); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 1px 2px; }
+  .tag-blue { background: #3b82f618; color: #60a5fa; }
   .tag-purple { background: #8b5cf618; color: var(--purple); }
   .tag-green { background: #10b98118; color: var(--green); }
   .tag-yellow { background: #f59e0b18; color: var(--yellow); }
@@ -65,31 +65,56 @@
 
   /* Flow */
   .flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
-  .flow-step { background: var(--surface); padding: 5px 10px; border-radius: 5px; font-size: 11px; color: var(--dim); }
+  .flow-step { background: var(--surface); padding: 6px 10px; border-radius: 5px; font-size: 12px; color: var(--dim); }
   .flow-arrow { color: var(--accent); font-size: 13px; }
 
   /* Bar Chart */
   .bar-chart { margin: 12px 0; }
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-  .bar-label { width: 80px; text-align: right; font-size: 12px; color: var(--dim); flex-shrink: 0; }
-  .bar-track { flex: 1; background: var(--surface); border-radius: 3px; height: 20px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 10px; color: white; font-weight: 700; transition: width 1s ease; }
+  .bar-label { width: 88px; text-align: right; font-size: 13px; color: var(--dim); flex-shrink: 0; }
+  .bar-track { flex: 1; background: var(--surface); border-radius: 3px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; color: white; font-weight: 700; transition: opacity .25s ease; }
 
   /* Skill Card */
   .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
   .skill-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-  .skill-card .desc { font-size: 12px; color: var(--dim); margin-bottom: 8px; }
+  .skill-card .desc { font-size: 13px; color: var(--dim); margin-bottom: 8px; }
 
   /* Timeline */
   .timeline-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .timeline-icon { font-size: 18px; flex-shrink: 0; }
-  .timeline-text { font-size: 13px; }
-  .timeline-time { font-size: 11px; color: var(--dim); }
+  .timeline-text { font-size: 14px; }
+  .timeline-time { font-size: 12px; color: var(--dim); }
 
   /* Nav */
   .toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 30px 0; }
-  .toc a { display: block; color: var(--accent); text-decoration: none; font-size: 14px; padding: 4px 0; }
+  .toc a { display: flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-size: 15px; padding: 0 4px; border-radius: 6px; transition: color .18s, background-color .18s; }
   .toc a:hover { text-decoration: underline; }
+
+  /* Footer */
+  .site-footer { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 15px; line-height: 1.7; }
+  .site-footer .ft-title { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .site-footer p { margin: 0 0 6px; font-size: 15px; color: var(--dim); }
+  .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--text); text-decoration: none; border-radius: 8px; transition: color .18s, background-color .18s; }
+  .site-footer a:hover { color: #fff; background-color: var(--surface); }
+  .site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .container { padding: 14px; }
+    .cover { padding: 48px 12px 32px; }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+    .stat-card { padding: 12px 8px; min-width: 0; }
+    .stat-card .value { font-size: 26px; letter-spacing: -1px; }
+    table { font-size: 14px; }
+    th, td { padding: 7px 8px; word-break: break-word; }
+    .site-footer { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 
   /* Print */
   @media print {
@@ -209,7 +234,7 @@
       <div class="skill-card" style="border-left: 3px solid var(--accent)">
         <h4 style="color:var(--accent)">🏷️ records-classifier</h4>
         <div class="desc">기록물 자동 분류 및 ISAD(G) 메타데이터 추출</div>
-        <p style="font-size:12px">공공기록물법 8종 분류체계에 따라 자동 분류하고, 보존기간 추천, 키워드 추출, ISAD(G) 메타데이터를 생성합니다.</p>
+        <p style="font-size:15px">공공기록물법 8종 분류체계에 따라 자동 분류하고, 보존기간 추천, 키워드 추출, ISAD(G) 메타데이터를 생성합니다.</p>
         <span class="tag tag-blue">기록물 분류</span>
         <span class="tag tag-blue">메타데이터</span>
         <span class="tag tag-blue">자동 분류</span>
@@ -219,7 +244,7 @@
       <div class="skill-card" style="border-left: 3px solid var(--purple)">
         <h4 style="color:var(--purple)">⚖️ legal-advisor</h4>
         <div class="desc">공공기록물법 기반 법률 자문</div>
-        <p style="font-size:12px">공공기록물법, 시행령, 시행규칙의 관련 조항을 정확히 인용하고 해석을 제공합니다. 12건의 주요 조항 참조 데이터를 내장합니다.</p>
+        <p style="font-size:15px">공공기록물법, 시행령, 시행규칙의 관련 조항을 정확히 인용하고 해석을 제공합니다. 12건의 주요 조항 참조 데이터를 내장합니다.</p>
         <span class="tag tag-purple">법률 자문</span>
         <span class="tag tag-purple">공공기록물법</span>
         <span class="tag tag-purple">법적 근거</span>
@@ -228,7 +253,7 @@
       <div class="skill-card" style="border-left: 3px solid var(--green)">
         <h4 style="color:var(--green)">📅 retention-scheduler</h4>
         <div class="desc">보존기간 산정 및 이관/폐기 스케줄링</div>
-        <p style="font-size:12px">시행령 별표1 기준으로 보존기간을 재평가하고, 이관/폐기 대상을 자동 식별합니다. 일괄 스캔과 개별 평가를 모두 지원합니다.</p>
+        <p style="font-size:15px">시행령 별표1 기준으로 보존기간을 재평가하고, 이관/폐기 대상을 자동 식별합니다. 일괄 스캔과 개별 평가를 모두 지원합니다.</p>
         <span class="tag tag-green">보존기간</span>
         <span class="tag tag-green">이관 대상</span>
         <span class="tag tag-green">폐기 대상</span>
@@ -237,7 +262,7 @@
       <div class="skill-card" style="border-left: 3px solid var(--yellow)">
         <h4 style="color:var(--yellow)">🔍 archive-researcher</h4>
         <div class="desc">NARA/TNA/국가기록원 아카이브 연구</div>
-        <p style="font-size:12px">NARA(미국), TNA(영국), NAK(한국) 등 6개 아카이브 API를 통해 한국 관련 기록물을 병렬 검색하고 결과를 통합합니다.</p>
+        <p style="font-size:15px">NARA(미국), TNA(영국), NAK(한국) 등 6개 아카이브 API를 통해 한국 관련 기록물을 병렬 검색하고 결과를 통합합니다.</p>
         <span class="tag tag-yellow">NARA 검색</span>
         <span class="tag tag-yellow">TNA 검색</span>
         <span class="tag tag-yellow">아카이브 연구</span>
@@ -379,10 +404,25 @@
     </ul>
   </section>
 
-  <div style="text-align:center; margin: 48px 0 24px; color: var(--dim); font-size: 12px;">
-    Records AI Agent Workspace v1.0.0 — 국가기록원 기록관리교육센터<br>
-    Claude Code Project Structure 기반 · 2026년 3월 22일
-  </div>
+  <footer class="site-footer">
+    <div>
+      <div class="ft-title">Records AI Agent Workspace v1.0.0</div>
+      <p>기록물 분류·법률 자문·보존기간·아카이브 연구를 자동화하는 기록관리 AI 에이전트 워크스페이스의 프로젝트 종합 보고서입니다.</p>
+      <p>Claude Code Project Structure 기반 · 2026년 3월 22일</p>
+    </div>
+    <nav aria-label="문서 바로가기">
+      <a href="https://global-archive.archives.ai.kr/">홈</a>
+      <a href="https://global-archive.archives.ai.kr/architecture-visual.html">전체 아키텍처</a>
+      <a href="https://global-archive.archives.ai.kr/records-ai-project-report.html">프로젝트 보고서</a>
+      <a href="https://global-archive.archives.ai.kr/records-ai-project-report-v2.html">보고서 v2</a>
+      <a href="https://github.com/changgi/global-archive-research-monitor">GitHub</a>
+    </nav>
+    <div>
+      <p>출처: 국가기록원 기록관리교육센터</p>
+      <p>© 2026 창기 · v1.0.0 · MIT License</p>
+      <p>최종 갱신 2026-12-06</p>
+    </div>
+  </footer>
 
 </div>
 </body>
