@@ -28,6 +28,8 @@ body{background:var(--ink);color:var(--cream);font-family:var(--font);line-heigh
   -webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ::selection{background:rgba(224,181,103,.3)}
+mark{background:rgba(224,181,103,.28);color:#fff6e3;border-radius:2px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 0 -2px 0 rgba(224,181,103,.55)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
 
 /* nav */
@@ -160,6 +162,17 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .tbl td.n,.tbl th.n{text-align:right;font-family:var(--mono);font-size:12px}
 .tbl tr:hover td{background:rgba(255,255,255,.02)}
 .tbl .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:middle}
+/* 390px — 상위 8개국 표를 국가별 카드로 편다(가로 스크롤 제거) */
+@media(max-width:560px){
+  #profTable{display:block;min-width:0;width:100%}
+  #profTable thead{display:none}
+  #profTable tbody{display:block}
+  #profTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line2)}
+  #profTable td{display:block;padding:0;border:0;text-align:left!important}
+  #profTable td:first-child{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--cream)}
+  #profTable td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--sub2);margin-bottom:1px}
+  #profTable td:first-child::before{display:none}
+}
 
 /* guide */
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1681,10 +1694,10 @@ python scripts/europeana_collect.py \
       eras.map(function (e) { return '<th class="n">' + e + '</th>'; }).join('') +
       '<th class="n">' + T('연도 확인율', 'Year coverage') + '</th></tr></thead>';
     var body = '<tbody>' + profs.map(function (p, i) {
-      return '<tr><td><span class="dot" style="background:' + (i === 0 ? '#e0b567' : '#4fb8a8') + '"></span>' +
-        p.name + '</td><td class="n">' + fmt(p.count) + '</td>' +
-        p.eras.map(function (e) { return '<td class="n">' + fmt(e.count) + '</td>'; }).join('') +
-        '<td class="n">' + p1(p.share) + '%</td></tr>';
+      return '<tr><td data-label="' + T('국가', 'Country') + '"><span class="dot" style="background:' + (i === 0 ? '#e0b567' : '#4fb8a8') + '"></span>' +
+        p.name + '</td><td class="n" data-label="' + T('전체', 'Total') + '">' + fmt(p.count) + '</td>' +
+        p.eras.map(function (e, j) { return '<td class="n" data-label="' + eras[j] + '">' + fmt(e.count) + '</td>'; }).join('') +
+        '<td class="n" data-label="' + T('연도 확인율', 'Year coverage') + '">' + p1(p.share) + '%</td></tr>';
     }).join('') + '</tbody>';
     t.innerHTML = head + body;
   })();
@@ -1803,6 +1816,17 @@ python scripts/europeana_collect.py \
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+  function hlText(s, q) {
+    s = String(s == null ? '' : s);
+    q = String(q == null ? '' : q).trim();
+    if (!q) return esc(s);
+    var toks = q.split(/\s+/).filter(Boolean).map(function (t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    });
+    if (!toks.length) return esc(s);
+    var re = new RegExp('(' + toks.join('|') + ')', 'gi');
+    return s.split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
   }
   function short(n) {
     n = Number(n) || 0;
@@ -2006,9 +2030,9 @@ python scripts/europeana_collect.py \
       var meta = [it.country, it.year].filter(Boolean).join(' · ');
       return '<div style="animation-delay:' + (i * 45) + 'ms"><a href="' + esc(it.link || '#') + '" target="_blank" rel="noopener">' +
         '<span class="ph"><img loading="lazy" alt="" src="' + esc(it.img) + '"><span class="tp">' + esc(it.type || '—') + '</span></span>' +
-        '<span class="bd"><span class="t">' + esc(it.title) + '</span>' +
+        '<span class="bd"><span class="t">' + hlText(it.title, state.q) + '</span>' +
         '<span class="m">' + esc(meta || T('연도 미상', 'year unknown')) + '</span>' +
-        '<span class="p">' + esc(it.provider) + '</span></span></a>' +
+        '<span class="p">' + hlText(it.provider, state.q) + '</span></span></a>' +
         citeBar(it, i, '', state.q) + '</div>';
     }).join('');
     Array.prototype.forEach.call(els.art.querySelectorAll('img'), function (im) {
@@ -2206,7 +2230,11 @@ python scripts/europeana_collect.py \
     }
 
     cards(view.items);
-    els.artCount.textContent = view.items.length + T('건', ' records') + (state.q ? T(' · 질의 “', ' · query “') + state.q + '”' : '');
+    var shownN = view.items.length, totalN = Number(view.total) || 0;
+    els.artCount.textContent = (totalN > shownN
+        ? shownN + T('건 표시 · 전체 ', ' shown · ') + fmt(totalN) + T('건', ' total')
+        : shownN + T('건', ' records')) +
+      (state.q ? T(' · 질의 “', ' · query “') + state.q + '”' : '');
     setExportScope(view, meta.mode);
     gdSyncAll();
 
@@ -5732,6 +5760,23 @@ python scripts/europeana_collect.py \
   }
   var chip0 = els.chips.querySelector('.chip[data-q="Korea"]');
   if (chip0) chip0.classList.add('on');
+
+  function wireScroll(){
+    Array.prototype.forEach.call(document.querySelectorAll('.card, .tblwrap, .pa-scroll'), function (w) {
+      var cs = getComputedStyle(w);
+      if (cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') return;
+      if (w.scrollWidth > w.clientWidth + 2) {
+        if (!w.hasAttribute('tabindex')) w.setAttribute('tabindex', '0');
+        if (!w.hasAttribute('role')) w.setAttribute('role', 'region');
+        if (!w.getAttribute('aria-label')) w.setAttribute('aria-label', T('표 — 초점을 두고 방향키로 좌우 스크롤', 'Table — focus and use the arrow keys to scroll sideways'));
+      }
+    });
+  }
+  wireScroll();
+  window.addEventListener('resize', function () {
+    clearTimeout(wireScroll._t);
+    wireScroll._t = setTimeout(wireScroll, 150);
+  });
 
   var seen = false;
   if ('IntersectionObserver' in window) {
