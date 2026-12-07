@@ -8,6 +8,9 @@
 <meta name="description" content="Europeana Search API 실측 집계로 본 유럽 디지털 문화유산의 국가별·시대별·주제별 동향. 63,361,775건, 47개국. 소장처별 열람·복제 가이드와 수집 계획서(.doc) 생성, 수집기와 재현 방법 포함.">
 <meta property="og:title" content="글로벌 아카이브 연구 동향 모니터">
 <meta property="og:description" content="유럽 47개국 6,300만 건의 디지털 기록 — 국가별·시대별 동향을 실측 데이터로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://global-archive.archives.ai.kr/">
+<link rel="canonical" href="https://global-archive.archives.ai.kr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080b'/%3E%3Crect x='12' y='20' width='8' height='28' fill='%23e0b567'/%3E%3Crect x='28' y='12' width='8' height='36' fill='%234fb8a8'/%3E%3Crect x='44' y='28' width='8' height='20' fill='%23e0555f'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var l='ko';try{var p=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('garLang');if(p==='en'||p==='ko'){l=p;localStorage.setItem('garLang',l);}else if(s==='en'){l='en';}}catch(e){}window.GAR_LANG=l;document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);})();</script>
 <style>
@@ -1219,7 +1222,7 @@ python scripts/europeana_collect.py \
       <span data-en="Data source Europeana · CC0 metadata">데이터 출처 Europeana · CC0 메타데이터</span>
       <span data-en="Licence CC0 · media per record">라이선스 CC0 · 미디어는 레코드별 조건</span>
       <span>© 2026 global-archive-research-monitor</span>
-      <span data-en="v3.7.0 · collected 2026-12-05 00:02 KST · updated 2026-12-06">v3.7.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-06</span>
+      <span data-en="v3.7.0 · collected 2026-12-05 00:02 KST · updated 2026-12-07">v3.7.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-07</span>
     </p>
   </div>
 </div></footer>
@@ -4669,7 +4672,7 @@ python scripts/europeana_collect.py \
         }).join('') +
         '<h2>' + P.s9 + '</h2>\n' +
         (bibHtml || '<p class="note">' + P.empty + '</p>') + rest + '\n' +
-        '<p class="foot">Global Archive Research Monitor · changgi.github.io/global-archive-research-monitor · ' +
+        '<p class="foot">Global Archive Research Monitor · global-archive.archives.ai.kr · ' +
         h(docNo) + ' · — ' + P.foot + ' —</p>\n</div>\n</body>\n</html>';
     }
 
