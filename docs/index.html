@@ -727,6 +727,19 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
   .btn,input,button,select,summary{min-height:44px}
 }
 </style>
+
+<!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
+<meta property="og:image" content="https://global-archive.archives.ai.kr/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글로벌 아카이브 연구 동향 모니터 — Europeana 6,300만 건">
+<meta property="og:site_name" content="송창기 · ARCHIVE">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글로벌 아카이브 연구 동향 모니터">
+<meta name="twitter:description" content="유럽 47개국 6,300만 건의 디지털 기록 — 국가별·시대별 동향을 실측 데이터로.">
+<meta name="twitter:image" content="https://global-archive.archives.ai.kr/og.png">
 </head>
 <body>
 
@@ -5443,20 +5456,7 @@ python scripts/europeana_collect.py \
       '<title>' + h(title) + ' — ' + docNo + '</title>\n' +
       '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
       '<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n' +
-      '<style>\n' + PKG_DOC_CSS + '</style>\n
-<!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
-<meta property="og:image" content="https://global-archive.archives.ai.kr/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="글로벌 아카이브 연구 동향 모니터 — Europeana 6,300만 건">
-<meta property="og:site_name" content="송창기 · ARCHIVE">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="글로벌 아카이브 연구 동향 모니터">
-<meta name="twitter:description" content="유럽 47개국 6,300만 건의 디지털 기록 — 국가별·시대별 동향을 실측 데이터로.">
-<meta name="twitter:image" content="https://global-archive.archives.ai.kr/og.png">
-</head>\n<body>\n<div class="WordSection1">\n' +
+      '<style>\n' + PKG_DOC_CSS + '</style>\n</head>\n<body>\n<div class="WordSection1">\n' +
       '<h1>' + h(title) + '</h1>\n<p class="sub">' + sub + '</p>\n<hr class="rule">\n' +
       body +
       '<p class="foot">Global Archive Research Monitor · global-archive.archives.ai.kr · ' + docNo +
