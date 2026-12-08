@@ -727,6 +727,19 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
   .live-input input,.cmp-field input{min-height:48px}
   .btn,input,button,select,summary{min-height:44px}
 }
+
+/* 🔗 G1 허브 연계 — ?q= 로 넘어온 검색어를 3도구(법령 챗봇·보존기간·NARA)로 잇는다 */
+.xhand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.xhand[hidden]{display:none!important}
+.xhand .xhand-k{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:baseline;font-size:12.5px;color:var(--sub);letter-spacing:-.01em}
+.xhand .xhand-q{font-family:var(--mono);font-size:12px;color:var(--cream)}
+.xhand a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border:1px solid rgba(224,181,103,.45);
+  border-radius:999px;background:rgba(224,181,103,.10);color:var(--gold2);font-size:13px;font-weight:700;text-decoration:none;
+  transition:background-color .18s,border-color .18s,color .18s}
+.xhand a:hover,.xhand a:focus-visible{background:rgba(224,181,103,.2);border-color:var(--gold);color:#fff}
+@media (max-width:640px){.xhand{padding:10px 12px}.xhand a{font-size:12.5px;padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){.xhand a{transition:none}}
 </style>
 
 <!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
@@ -870,6 +883,12 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
           <button type="button" class="exp-btn" id="liveRis" disabled title="RIS 서지 — Zotero·EndNote 호환" data-en-title="RIS reference — Zotero / EndNote compatible">📖 RIS<small>.ris</small></button>
           <button type="button" class="exp-btn" id="liveDoc" disabled title="해외 아카이브 조사 보고서 — A4 Word 공문서" data-en-title="Overseas archive research report — A4 Word document" data-en="📝 Research report<small>.doc · A4</small>">📝 조사 보고서<small>.doc · A4</small></button>
         </div>
+      </div>
+      <div class="xhand" id="liveXhand" hidden>
+        <span class="xhand-k"><span data-en="🔗 Continue with this query">🔗 이 검색어로 이어서 분석</span> <b class="xhand-q" id="liveXq"></b></span>
+        <a id="liveXlaw" href="https://archives-law-chatbot.onrender.com/" target="_blank" rel="noopener" data-en="⚖️ Law &amp; statute chatbot ↗">⚖️ 법령·조문 챗봇 ↗</a>
+        <a id="liveXbm" href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener" data-en="⏱️ Retention check ↗">⏱️ 보존기간 판정 ↗</a>
+        <a id="liveXnara" href="https://nara-ai-project.archives.ai.kr/" target="_blank" rel="noopener" data-en="🏛️ NARA case search ↗">🏛️ NARA 사례 검색 ↗</a>
       </div>
       <p class="note live-foot" id="liveFoot"></p>
     </div>
@@ -3106,9 +3125,31 @@ python scripts/europeana_collect.py \
     return 'europeana-' + fileSlug(last ? last.q : '') +
       (last && last.type ? '-' + last.type.toLowerCase() : '') + '-' + stamp() + '.' + ext;
   }
+  /* ── 🔗 G1 허브 연계 ───────────────────────────────────────────────────────
+     계약: ?q=<검색어> — 3도구(법령 챗봇 · 보존기간 판정기 · NARA-AI)도 같은 ?q= 를 받는다.
+     검색어는 textContent 로만 쓰고 href 는 encodeURIComponent 로 만든다. */
+  var XH = { law: 'https://archives-law-chatbot.onrender.com/',
+             bm: 'https://archive-bm-tools-web.archives.ai.kr/promo/',
+             nara: 'https://nara-ai-project.archives.ai.kr/' };
+  var xhEl = document.getElementById('liveXhand');
+  var xhQ = document.getElementById('liveXq');
+  function xhHref(base, q) { return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'q=' + encodeURIComponent(q); }
+  function syncHandoff(q) {
+    if (!xhEl) return;
+    q = String(q == null ? '' : q).trim();
+    xhEl.hidden = !q;
+    if (!q) return;
+    if (xhQ) xhQ.textContent = '\u201c' + q + '\u201d';
+    [['liveXlaw', 'law'], ['liveXbm', 'bm'], ['liveXnara', 'nara']].forEach(function (p) {
+      var a = document.getElementById(p[0]);
+      if (a) a.setAttribute('href', xhHref(XH[p[1]], q));
+    });
+  }
+
   function setExportScope(view, mode) {
     var n = (view && view.items) ? view.items.length : 0;
     last = { q: state.q, type: state.type, d: view, mode: mode };
+    syncHandoff(state.q);
     if (els.expScope) {
       els.expScope.textContent = n
         ? T('대표 ', 'Featured ') + n + T('건 · ', ' records · ') + (state.type || T('전체 유형', 'all types')) + (state.q ? ' · “' + state.q + '”' : '')
@@ -3136,6 +3177,7 @@ python scripts/europeana_collect.py \
     opt = opt || {};
     q = String(q || '').trim();
     if (!q) return;
+    syncHandoff(q);   /* 결과가 0건이거나 API가 답하지 않아도 이 검색어로 3도구에 이어 물을 수 있게 */
     if (busy) return;
     var ck = q.toLowerCase() + '|' + (state.type || '*');
     var hit = cache[ck];
@@ -5769,13 +5811,23 @@ python scripts/europeana_collect.py \
   buildChips();
   refreshKeyState();
 
-  var first = snapshot('Korea');
+  /* 🔗 ?q= — 다른 기록관리 도구에서 넘어온 검색어로 바로 검색한다 (없으면 기본 Korea) */
+  var INITQ = 'Korea';
+  try {
+    var inQ = (new URLSearchParams(location.search).get('q') || '')
+      .replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    if (inQ) { INITQ = inQ; state.q = inQ; if (els.input) els.input.value = inQ; syncHandoff(inQ); }
+  } catch (e) { /* 잘못된 URL·옛 브라우저: 기본 화면 */ }
+
+  var first = snapshot(INITQ);
   if (first) {
     render({ id: first.id, label: first.label, query: first.query, total: first.total, matched: first.matched,
       country: first.country, language: first.language, type: first.type, year: first.year, items: first.items },
       { mode: 'snapshot', reason: T('API 확인 중', 'checking API') });
   }
-  var chip0 = els.chips.querySelector('.chip[data-q="Korea"]');
+  var chip0 = Array.prototype.filter.call(els.chips.querySelectorAll('.chip[data-q]'), function (c) {
+    return c.getAttribute('data-q') === INITQ;
+  })[0];
   if (chip0) chip0.classList.add('on');
 
   function wireScroll(){
@@ -5802,16 +5854,17 @@ python scripts/europeana_collect.py \
         if (e.isIntersecting && !seen) {
           seen = true;
           io.disconnect();
-          live('Korea', {});
+          live(INITQ, {});
         }
       });
     }, { rootMargin: '160px' });
     io.observe(root);
   } else {
-    live('Korea', {});
+    live(INITQ, {});
   }
 })();
 
 });</script>
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
 </body>
 </html>
