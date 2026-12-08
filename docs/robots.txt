@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://global-archive.archives.ai.kr/sitemap.xml
