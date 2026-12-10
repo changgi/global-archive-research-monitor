@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a12">
 <title>기록관리 AI 에이전트 워크스페이스 — 프로젝트 보고서</title>
+<meta name="description" content="기록관리 AI 워크스페이스의 구조·기능·검증 결과를 정리한 프로젝트 보고서.">
+<link rel="canonical" href="https://global-archive.archives.ai.kr/records-ai-project-report.html">
+<meta property="og:title" content="기록관리 AI 에이전트 워크스페이스 — 프로젝트 보고서">
+<meta property="og:description" content="기록관리 AI 워크스페이스의 구조·기능·검증 결과를 정리한 프로젝트 보고서.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://global-archive.archives.ai.kr/records-ai-project-report.html">
+<meta property="og:image" content="https://global-archive.archives.ai.kr/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="기록관리 AI 에이전트 워크스페이스 — 프로젝트 보고서">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
 
@@ -40,9 +53,9 @@
   li strong { color: var(--accent); }
 
   /* Cards */
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius:3px; padding: 16px; margin-bottom: 12px; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius:3px; padding: 14px; text-align: center; }
   .stat-card .value { font-size: 32px; font-weight: 800; letter-spacing: -2px; }
   .stat-card .label { font-size: 12px; color: var(--dim); margin-top: 2px; }
   .stat-card.blue .value { color: var(--accent); }
@@ -58,7 +71,7 @@
   .check { color: var(--green); }
 
   /* Tag */
-  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 1px 2px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius:3px; margin: 1px 2px; }
   .tag-blue { background: #3b82f618; color: #60a5fa; }
   .tag-purple { background: #8b5cf618; color: var(--purple); }
   .tag-green { background: #10b98118; color: var(--green); }
@@ -67,18 +80,18 @@
 
   /* Flow */
   .flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
-  .flow-step { background: var(--surface); padding: 6px 10px; border-radius: 5px; font-size: 12px; color: var(--dim); }
+  .flow-step { background: var(--surface); padding: 6px 10px; border-radius:3px; font-size: 12px; color: var(--dim); }
   .flow-arrow { color: var(--accent); font-size: 13px; }
 
   /* Bar Chart */
   .bar-chart { margin: 12px 0; }
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
   .bar-label { width: 88px; text-align: right; font-size: 13px; color: var(--dim); flex-shrink: 0; }
-  .bar-track { flex: 1; background: var(--surface); border-radius: 3px; height: 22px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; color: white; font-weight: 700; transition: opacity .25s ease; }
+  .bar-track { flex: 1; background: var(--surface); border-radius:2px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius:2px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; color: white; font-weight: 700; transition: opacity .25s ease; }
 
   /* Skill Card */
-  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius:3px; padding: 16px; }
   .skill-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
   .skill-card .desc { font-size: 13px; color: var(--dim); margin-bottom: 8px; }
 
@@ -89,8 +102,8 @@
   .timeline-time { font-size: 12px; color: var(--dim); }
 
   /* Nav */
-  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 30px 0; }
-  .toc a { display: flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-size: 15px; padding: 0 4px; border-radius: 6px; transition: color .18s, background-color .18s; }
+  .toc { background: var(--card); border: 1px solid var(--border); border-radius:3px; padding: 16px; margin: 30px 0; }
+  .toc a { display: flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-size: 15px; padding: 0 4px; border-radius:3px; transition: color .18s, background-color .18s; }
   .toc a:hover { text-decoration: underline; }
 
   /* Footer */
@@ -98,7 +111,7 @@
   .site-footer .ft-title { font-weight: 700; color: var(--text); margin-bottom: 6px; }
   .site-footer p { margin: 0 0 6px; font-size: 15px; color: var(--dim); }
   .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--text); text-decoration: none; border-radius: 8px; transition: color .18s, background-color .18s; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--text); text-decoration: none; border-radius:3px; transition: color .18s, background-color .18s; }
   .site-footer a:hover { color: #fff; background-color: var(--surface); }
   .site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -155,7 +168,7 @@ html,body{touch-action:manipulation}
 
   <!-- TOC -->
   <div class="toc">
-    <strong style="color:var(--text)">📑 목차</strong>
+    <strong style="color:var(--text)">목차</strong>
     <a href="#sec1">1. 프로젝트 개요</a>
     <a href="#sec2">2. 아키텍처</a>
     <a href="#sec3">3. AI 스킬 상세</a>
@@ -168,7 +181,7 @@ html,body{touch-action:manipulation}
 
   <!-- 1. 개요 -->
   <section id="sec1">
-    <h2>📋 1. 프로젝트 개요</h2>
+    <h2>1. 프로젝트 개요</h2>
     <p>본 프로젝트는 Anthropic의 <strong>Claude Code Project Structure</strong>를 기반으로, 국가기록원 기록관리교육센터의 업무를 AI로 지원하는 에이전트 워크스페이스를 구현한 것입니다. Skills, Hooks, MCP, Agents, Plugins의 5대 확장 아키텍처를 모두 활용하여, 기록물 분류, 법률 자문, 보존기간 산정, 아카이브 연구의 4대 핵심 기능을 자동화합니다.</p>
 
     <div class="card-grid">
@@ -194,7 +207,7 @@ html,body{touch-action:manipulation}
 
   <!-- 2. 아키텍처 -->
   <section id="sec2">
-    <h2>🏗️ 2. 아키텍처</h2>
+    <h2>2. 아키텍처</h2>
     <p>Claude Code Project Structure의 6대 확장 타입을 모두 활용한 레이어드 아키텍처입니다.</p>
 
     <h3>핵심 구성요소</h3>
@@ -234,11 +247,11 @@ html,body{touch-action:manipulation}
 
   <!-- 3. 스킬 -->
   <section id="sec3">
-    <h2>🧩 3. AI 스킬 상세</h2>
+    <h2>3. AI 스킬 상세</h2>
 
     <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
       <div class="skill-card" style="border-left: 3px solid var(--accent)">
-        <h4 style="color:var(--accent)">🏷️ records-classifier</h4>
+        <h4 style="color:var(--accent)">records-classifier</h4>
         <div class="desc">기록물 자동 분류 및 ISAD(G) 메타데이터 추출</div>
         <p style="font-size:15px">공공기록물법 8종 분류체계에 따라 자동 분류하고, 보존기간 추천, 키워드 추출, ISAD(G) 메타데이터를 생성합니다.</p>
         <span class="tag tag-blue">기록물 분류</span>
@@ -248,7 +261,7 @@ html,body{touch-action:manipulation}
       </div>
 
       <div class="skill-card" style="border-left: 3px solid var(--purple)">
-        <h4 style="color:var(--purple)">⚖️ legal-advisor</h4>
+        <h4 style="color:var(--purple)">legal-advisor</h4>
         <div class="desc">공공기록물법 기반 법률 자문</div>
         <p style="font-size:15px">공공기록물법, 시행령, 시행규칙의 관련 조항을 정확히 인용하고 해석을 제공합니다. 12건의 주요 조항 참조 데이터를 내장합니다.</p>
         <span class="tag tag-purple">법률 자문</span>
@@ -257,7 +270,7 @@ html,body{touch-action:manipulation}
       </div>
 
       <div class="skill-card" style="border-left: 3px solid var(--green)">
-        <h4 style="color:var(--green)">📅 retention-scheduler</h4>
+        <h4 style="color:var(--green)">retention-scheduler</h4>
         <div class="desc">보존기간 산정 및 이관/폐기 스케줄링</div>
         <p style="font-size:15px">시행령 별표1 기준으로 보존기간을 재평가하고, 이관/폐기 대상을 자동 식별합니다. 일괄 스캔과 개별 평가를 모두 지원합니다.</p>
         <span class="tag tag-green">보존기간</span>
@@ -266,7 +279,7 @@ html,body{touch-action:manipulation}
       </div>
 
       <div class="skill-card" style="border-left: 3px solid var(--yellow)">
-        <h4 style="color:var(--yellow)">🔍 archive-researcher</h4>
+        <h4 style="color:var(--yellow)">archive-researcher</h4>
         <div class="desc">NARA/TNA/국가기록원 아카이브 연구</div>
         <p style="font-size:15px">NARA(미국), TNA(영국), NAK(한국) 등 6개 아카이브 API를 통해 한국 관련 기록물을 병렬 검색하고 결과를 통합합니다.</p>
         <span class="tag tag-yellow">NARA 검색</span>
@@ -278,7 +291,7 @@ html,body{touch-action:manipulation}
 
   <!-- 4. 서비스 -->
   <section id="sec4">
-    <h2>⚙️ 4. 서비스 레이어</h2>
+    <h2>4. 서비스 레이어</h2>
     <table>
       <tr><th>서비스</th><th>파일</th><th>역할</th></tr>
       <tr><td>Database</td><td>database.ts</td><td>SQLite + FTS5 CRUD, 전문검색, 통계</td></tr>
@@ -295,50 +308,50 @@ html,body{touch-action:manipulation}
     <h3>플러그인</h3>
     <table>
       <tr><th>플러그인</th><th>용도</th><th>Hook</th></tr>
-      <tr><td>🔔 notification</td><td>Slack/이메일 알림 발송</td><td>PostToolUse, Notification</td></tr>
-      <tr><td>📦 batch-processor</td><td>CSV 기반 대량 기록물 일괄 분류</td><td>—</td></tr>
-      <tr><td>📋 audit-export</td><td>감사 로그 JSON/CSV/HTML 내보내기</td><td>—</td></tr>
+      <tr><td>notification</td><td>Slack/이메일 알림 발송</td><td>PostToolUse, Notification</td></tr>
+      <tr><td>batch-processor</td><td>CSV 기반 대량 기록물 일괄 분류</td><td>—</td></tr>
+      <tr><td>audit-export</td><td>감사 로그 JSON/CSV/HTML 내보내기</td><td>—</td></tr>
     </table>
   </section>
 
   <!-- 5. 검증 -->
   <section id="sec5">
-    <h2>✅ 5. 실행 검증 결과</h2>
+    <h2>✓ 5. 실행 검증 결과</h2>
     <p>모든 핵심 기능은 <code>npm install → DB 시드 → 서버 기동 → 통합 테스트</code>의 전체 플로우로 검증되었습니다.</p>
 
     <h3>통합 테스트 결과</h3>
     <table>
       <tr><th>테스트</th><th>결과</th><th>비고</th></tr>
-      <tr><td>DB 초기화 + 시드</td><td class="check">✅ 성공</td><td>10건 기록물, 12건 법률 참조</td></tr>
-      <tr><td>서버 기동</td><td class="check">✅ ~1초</td><td>전체 서비스 초기화 완료</td></tr>
-      <tr><td>스킬 로딩</td><td class="check">✅ 4종</td><td>27 triggers 등록</td></tr>
-      <tr><td>벡터 인덱싱</td><td class="check">✅ 성공</td><td>10 docs, 127 unique terms</td></tr>
-      <tr><td>스케줄러 시작</td><td class="check">✅ 성공</td><td>2 active tasks</td></tr>
-      <tr><td>기록물 생성 → 인덱싱 → 검색</td><td class="check">✅ 성공</td><td>score 0.576 (1위 정확)</td></tr>
-      <tr><td>유사 기록물 추천</td><td class="check">✅ 성공</td><td>score 0.574 (가장 유사)</td></tr>
-      <tr><td>스킬 매칭 정확도</td><td class="check">✅ 10/11</td><td>90.9% 정확, 무관 입력 정확 거부</td></tr>
-      <tr><td>Graceful Shutdown</td><td class="check">✅ 성공</td><td>스케줄러→벡터→DB 순차 해제</td></tr>
+      <tr><td>DB 초기화 + 시드</td><td class="check">✓ 성공</td><td>10건 기록물, 12건 법률 참조</td></tr>
+      <tr><td>서버 기동</td><td class="check">✓ ~1초</td><td>전체 서비스 초기화 완료</td></tr>
+      <tr><td>스킬 로딩</td><td class="check">✓ 4종</td><td>27 triggers 등록</td></tr>
+      <tr><td>벡터 인덱싱</td><td class="check">✓ 성공</td><td>10 docs, 127 unique terms</td></tr>
+      <tr><td>스케줄러 시작</td><td class="check">✓ 성공</td><td>2 active tasks</td></tr>
+      <tr><td>기록물 생성 → 인덱싱 → 검색</td><td class="check">✓ 성공</td><td>score 0.576 (1위 정확)</td></tr>
+      <tr><td>유사 기록물 추천</td><td class="check">✓ 성공</td><td>score 0.574 (가장 유사)</td></tr>
+      <tr><td>스킬 매칭 정확도</td><td class="check">✓ 10/11</td><td>90.9% 정확, 무관 입력 정확 거부</td></tr>
+      <tr><td>Graceful Shutdown</td><td class="check">✓ 성공</td><td>스케줄러→벡터→DB 순차 해제</td></tr>
     </table>
 
     <h3>스킬 매칭 정확도 상세</h3>
     <table>
       <tr><th>입력</th><th>매칭 스킬</th><th>결과</th></tr>
-      <tr><td>이 기록물을 분류해주세요</td><td>records-classifier</td><td class="check">✅</td></tr>
-      <tr><td>기록물 분류가 필요합니다</td><td>records-classifier</td><td class="check">✅</td></tr>
-      <tr><td>공공기록물법 관련 법률 자문</td><td>legal-advisor</td><td class="check">✅</td></tr>
-      <tr><td>보존기간 산정이 필요합니다</td><td>retention-scheduler</td><td class="check">✅</td></tr>
-      <tr><td>이관 대상 기록물 확인</td><td>retention-scheduler</td><td class="check">✅</td></tr>
-      <tr><td>TNA 검색 결과를 보여주세요</td><td>archive-researcher</td><td class="check">✅</td></tr>
-      <tr><td>아카이브 연구 검색</td><td>archive-researcher</td><td class="check">✅</td></tr>
-      <tr><td>메타데이터 추출</td><td>records-classifier</td><td class="check">✅</td></tr>
-      <tr><td>폐기 대상 기록물</td><td>retention-scheduler</td><td class="check">✅</td></tr>
-      <tr><td>NARA에서 한국전쟁 기록을 검색</td><td>archive-researcher</td><td class="check">✅</td></tr>
-      <tr><td>오늘 날씨가 좋네요</td><td>(매칭 없음)</td><td class="check">✅ 정확한 미매칭</td></tr>
+      <tr><td>이 기록물을 분류해주세요</td><td>records-classifier</td><td class="check">✓</td></tr>
+      <tr><td>기록물 분류가 필요합니다</td><td>records-classifier</td><td class="check">✓</td></tr>
+      <tr><td>공공기록물법 관련 법률 자문</td><td>legal-advisor</td><td class="check">✓</td></tr>
+      <tr><td>보존기간 산정이 필요합니다</td><td>retention-scheduler</td><td class="check">✓</td></tr>
+      <tr><td>이관 대상 기록물 확인</td><td>retention-scheduler</td><td class="check">✓</td></tr>
+      <tr><td>TNA 검색 결과를 보여주세요</td><td>archive-researcher</td><td class="check">✓</td></tr>
+      <tr><td>아카이브 연구 검색</td><td>archive-researcher</td><td class="check">✓</td></tr>
+      <tr><td>메타데이터 추출</td><td>records-classifier</td><td class="check">✓</td></tr>
+      <tr><td>폐기 대상 기록물</td><td>retention-scheduler</td><td class="check">✓</td></tr>
+      <tr><td>NARA에서 한국전쟁 기록을 검색</td><td>archive-researcher</td><td class="check">✓</td></tr>
+      <tr><td>오늘 날씨가 좋네요</td><td>(매칭 없음)</td><td class="check">✓ 정확한 미매칭</td></tr>
     </table>
 
     <h3>시맨틱 검색 결과 — "AI 교육과정 역량강화"</h3>
     <div class="bar-chart">
-      <div class="bar-row"><div class="bar-label">⭐ 결과보고서</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#3b82f644,var(--accent))">0.576</div></div></div>
+      <div class="bar-row"><div class="bar-label">결과보고서</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#3b82f644,var(--accent))">0.576</div></div></div>
       <div class="bar-row"><div class="bar-label">교육교재</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:linear-gradient(90deg,#8b5cf644,var(--purple))">0.542</div></div></div>
       <div class="bar-row"><div class="bar-label">만족도조사</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:linear-gradient(90deg,#10b98144,var(--green))">0.089</div></div></div>
     </div>
@@ -346,7 +359,7 @@ html,body{touch-action:manipulation}
 
   <!-- 6. 활용 -->
   <section id="sec6">
-    <h2>🎯 6. 교육센터 활용 방안</h2>
+    <h2>6. 교육센터 활용 방안</h2>
 
     <div class="card">
       <h3>주요 활용 시나리오</h3>
@@ -378,7 +391,7 @@ html,body{touch-action:manipulation}
 
   <!-- 7. 통계 -->
   <section id="sec7">
-    <h2>📊 7. 프로젝트 통계</h2>
+    <h2>7. 프로젝트 통계</h2>
     <div class="card-grid" style="grid-template-columns: repeat(5, 1fr);">
       <div class="stat-card blue"><div class="value">8</div><div class="label">Services</div></div>
       <div class="stat-card purple"><div class="value">4</div><div class="label">Skills</div></div>
@@ -397,7 +410,7 @@ html,body{touch-action:manipulation}
 
   <!-- 8. 향후 -->
   <section id="sec8">
-    <h2>🚀 8. 향후 확장 계획</h2>
+    <h2>8. 향후 확장 계획</h2>
     <ul>
       <li>실제 <strong>국가기록원 OpenAPI</strong> 연동 및 NARA Catalog API v2 정식 통합</li>
       <li><strong>RAG(Retrieval-Augmented Generation)</strong> 기반 법률 자문 고도화</li>

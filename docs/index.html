@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://global-archive.archives.ai.kr/">
 <link rel="canonical" href="https://global-archive.archives.ai.kr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080b'/%3E%3Crect x='12' y='20' width='8' height='28' fill='%23e0b567'/%3E%3Crect x='28' y='12' width='8' height='36' fill='%234fb8a8'/%3E%3Crect x='44' y='28' width='8' height='20' fill='%23e0555f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
 <script>document.documentElement.classList.add('js');</script>
 <script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. 영어면 번역이 끝날 때까지 본문을 감춰 국문 깜빡임을 남기지 않는다. */
@@ -39,7 +40,7 @@ mark{background:rgba(224,181,103,.28);color:#fff6e3;border-radius:2px;padding:0 
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:60;background:rgba(7,8,11,.88);backdrop-filter:blur(12px);
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,8,11,.97);
   border-bottom:1px solid var(--line2)}
 .nav-in{display:flex;align-items:center;gap:18px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:900;letter-spacing:.16em;
@@ -71,12 +72,10 @@ mark{background:rgba(224,181,103,.28);color:#fff6e3;border-radius:2px;padding:0 
 /* hero */
 .hero{padding:clamp(44px,6vw,84px) 0 clamp(30px,4vw,48px);border-bottom:1px solid var(--line2);
   position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:-30% 30% 30% -10%;pointer-events:none;
-  background:radial-gradient(circle at 30% 45%, rgba(79,184,168,.12), transparent 60%)}
+.hero::before{content:none}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
   letter-spacing:.2em;color:var(--teal);text-transform:uppercase}
-.eyebrow::before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%;
-  box-shadow:0 0 0 3px rgba(79,184,168,.18)}
+.eyebrow::before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%}
 h1{font-size:clamp(30px,4.4vw,56px);line-height:1.16;letter-spacing:-.035em;font-weight:900;
   margin-top:16px;word-break:keep-all;max-width:880px}
 h1 .g{color:var(--gold)}
@@ -305,8 +304,9 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
 .live-retry{color:var(--gold);border-bottom:1px solid rgba(224,181,103,.4);cursor:pointer}
 /* ── 분포 요약 바 ─────────────────────────────────────────── */
 .live-sum{margin-top:18px;padding:13px 15px 14px;border:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(224,181,103,.05),rgba(255,255,255,0) 62%),#0a0c11;min-width:0}
+  background:#0a0c11;min-width:0}
 .ls-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.ls-head .t b{margin-left:6px}
 .ls-head .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sub2);
   text-transform:uppercase;font-weight:800;white-space:nowrap}
 .ls-head .t b{font-family:var(--font);font-size:11.5px;letter-spacing:0;text-transform:none;
@@ -471,7 +471,7 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
 .cmp-row{display:flex;flex-direction:column;min-width:0}
 .cmp-row .cite{padding:5px 2px 0}
 
-/* ── 🧺 해외 기록 연구 바구니 ─────────────────────────────── */
+/* ── 해외 기록 연구 바구니 ─────────────────────────────── */
 .bsk-card{position:relative;overflow:hidden;margin-top:18px;padding:clamp(16px,2.4vw,26px)}
 .bsk-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
 .bsk-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
@@ -510,7 +510,7 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold2);background:rgba(2
 @media(max-width:640px){.intg-go{margin-left:0;width:100%}.intg-scope{flex:1 1 100%}}
 .intg-locked{opacity:.55}
 @media(max-width:760px){.intg-seg button{min-height:44px;padding:9px 14px}}
-/* 📦 research package (.zip) */
+/* research package (.zip) */
 .pkg-bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;
   padding-top:12px;border-top:1px dashed var(--line)}
 .pkg-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
@@ -575,7 +575,7 @@ a.bsk-t:hover{color:var(--gold)}
 .gd-inst{border:1px solid var(--line2);background:#0a0c11;padding:14px 15px 15px;
   display:flex;flex-direction:column;gap:9px;min-width:0}
 .gd-inst.hot{border-color:rgba(224,181,103,.5);
-  background:linear-gradient(180deg,rgba(224,181,103,.06),rgba(255,255,255,0) 55%),#0a0c11}
+  background:#0a0c11}
 .gd-inst[hidden]{display:none}
 .gd-top{display:flex;align-items:flex-start;gap:6px 10px;flex-wrap:wrap}
 .gd-nm{font-size:15.5px;font-weight:900;color:var(--cream);line-height:1.42;word-break:keep-all;
@@ -670,8 +670,8 @@ a.bsk-t:hover{color:var(--gold)}
 
 /* footer */
 footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.018) 100%)}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px 36px;align-items:start}
+  background:transparent}
+.foot{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:28px 32px;align-items:start}
 .foot h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--sub2);font-weight:800;margin-bottom:10px}
 .foot p{margin:0;color:var(--sub);font-size:13px;line-height:1.72;word-break:keep-all;max-width:44ch}
@@ -730,14 +730,14 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
   .btn,input,button,select,summary{min-height:44px}
 }
 
-/* 🔗 G1 허브 연계 — ?q= 로 넘어온 검색어를 3도구(법령 챗봇·보존기간·NARA)로 잇는다 */
+/* G1 허브 연계 — ?q= 로 넘어온 검색어를 3도구(법령 챗봇·보존기간·NARA)로 잇는다 */
 .xhand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:12px 14px;
-  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.03)}
 .xhand[hidden]{display:none!important}
 .xhand .xhand-k{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:baseline;font-size:12.5px;color:var(--sub);letter-spacing:-.01em}
 .xhand .xhand-q{font-family:var(--mono);font-size:12px;color:var(--cream)}
 .xhand a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px;border:1px solid rgba(224,181,103,.45);
-  border-radius:999px;background:rgba(224,181,103,.10);color:var(--gold2);font-size:13px;font-weight:700;text-decoration:none;
+  border-radius:3px;background:rgba(224,181,103,.10);color:var(--gold2);font-size:13px;font-weight:700;text-decoration:none;
   transition:background-color .18s,border-color .18s,color .18s}
 .xhand a:hover,.xhand a:focus-visible{background:rgba(224,181,103,.2);border-color:var(--gold);color:#fff}
 @media (max-width:640px){.xhand{padding:10px 12px}.xhand a{font-size:12.5px;padding:7px 12px}}
@@ -787,7 +787,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
       <span data-en="Key <b id=&quot;pv-key&quot;>—</b>">키 <b id="pv-key">—</b></span>
       <span id="pv-src">Europeana Search API v2</span>
     </div>
-    <a class="hero-live" href="#live" data-en="🔍 Try a live keyword search on Europeana <span aria-hidden=&quot;true&quot;>→</span>">🔍 Europeana 실시간 키워드 검색 체험 <span aria-hidden="true">→</span></a>
+    <a class="hero-live" href="#live" data-en="Try a live keyword search on Europeana <span aria-hidden=&quot;true&quot;>→</span>">Europeana 실시간 키워드 검색 체험 <span aria-hidden="true">→</span></a>
    </div>
    <aside class="heroviz" aria-hidden="true">
      <div class="hv-label" data-en="Period distribution · 1500s → 2020s">시대 분포 · 1500s → 2020s</div>
@@ -805,19 +805,19 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
     <div class="head rv">
       <span class="num">01</span>
       <h2 data-en="Live keyword search — <span class=&quot;g&quot;>ask Europeana right now</span>">실시간 키워드 검색 — <span class="g">지금 Europeana에 물어보기</span></h2>
-      <p data-en="Type a keyword and this browser calls the Europeana Search API v2 directly. Counts, holding countries, periods, media types and featured objects update within seconds; if the API does not answer, the same query falls back to a measured snapshot built into the page. The <b>distribution summary</b> above the results shows the lay of the land — countries, languages, periods and types — and the media-type chips narrow the query to TEXT, IMAGE, VIDEO or SOUND only. What you see can be downloaded as <b>CSV (UTF-8 BOM)</b>, <b>BibTeX</b>, <b>RIS</b> or an <b>overseas archive research report (.doc)</b>. On a featured record, <b>📋 Cite</b> copies its reference in <b>KCI</b>, <b>BibTeX</b> or <b>RIS</b>. In <b>⚖️ Two keywords side by side</b> below, two names for one subject — <b>Joseon</b> and <b>Corea</b>, say — are measured with the same ruler and can be exported as a <b>comparison CSV (UTF-8 BOM)</b> or a <b>comparison report (.doc)</b>. Records you want to cite go into the <b>overseas records research basket</b> (below ⚖️) with <b>🧺 Add</b>, and only the <b>selected</b> ones are downloaded together as <b>.bib</b>, <b>.ris</b> or a <b>bibliography report (.doc)</b> — the basket lives only in this browser and sends <b>0B</b> outside. Everything gathered — the comparison, the basket, the bilingual report and the eight holding guides — also comes as one <b>📦 research package (six files, .zip)</b>.">키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
+      <p data-en="Type a keyword and this browser calls the Europeana Search API v2 directly. Counts, holding countries, periods, media types and featured objects update within seconds; if the API does not answer, the same query falls back to a measured snapshot built into the page. The <b>distribution summary</b> above the results shows the lay of the land — countries, languages, periods and types — and the media-type chips narrow the query to TEXT, IMAGE, VIDEO or SOUND only. What you see can be downloaded as <b>CSV (UTF-8 BOM)</b>, <b>BibTeX</b>, <b>RIS</b> or an <b>overseas archive research report (.doc)</b>. On a featured record, <b>Cite</b> copies its reference in <b>KCI</b>, <b>BibTeX</b> or <b>RIS</b>. In <b>Two keywords side by side</b> below, two names for one subject — <b>Joseon</b> and <b>Corea</b>, say — are measured with the same ruler and can be exported as a <b>comparison CSV (UTF-8 BOM)</b> or a <b>comparison report (.doc)</b>. Records you want to cite go into the <b>overseas records research basket</b> (below ) with <b>Add</b>, and only the <b>selected</b> ones are downloaded together as <b>.bib</b>, <b>.ris</b> or a <b>bibliography report (.doc)</b> — the basket lives only in this browser and sends <b>0B</b> outside. Everything gathered — the comparison, the basket, the bilingual report and the eight holding guides — also comes as one <b>research package (six files, .zip)</b>.">키워드를 넣으면 이 브라우저가 Europeana Search API v2를 직접 호출합니다.
         건수·소장국·시대·유형과 대표 유물이 몇 초 만에 갱신되고, API가 응답하지 않으면
         같은 질의의 내장 실측 스냅샷으로 자동 전환됩니다. 결과 위의 <b>분포 요약 바</b>에서 국가·언어·연대·유형의
         지형을 한눈에 보고, 자료유형 칩으로 TEXT·IMAGE·VIDEO·SOUND만 골라 볼 수 있습니다.
         보고 있는 결과는 <b>CSV(UTF-8 BOM)</b>·<b>BibTeX</b>·<b>RIS</b>와 <b>해외 아카이브 조사 보고서(.doc)</b>로
-        바로 내려받습니다. 대표 유물 카드의 <b>📋 인용</b>을 누르면 그 자료의 서지를 <b>KCI</b>·<b>BibTeX</b>·<b>RIS</b> 중
-        고른 형식으로 클립보드에 바로 복사합니다. 아래 <b>⚖️ 두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
+        바로 내려받습니다. 대표 유물 카드의 <b>인용</b>을 누르면 그 자료의 서지를 <b>KCI</b>·<b>BibTeX</b>·<b>RIS</b> 중
+        고른 형식으로 클립보드에 바로 복사합니다. 아래 <b>두 검색어 나란히 비교</b>에서는 <b>Joseon</b>과 <b>Corea</b>처럼
         한 대상을 부르던 두 이름을 나란히 놓고 소장국·언어·연대·유형을 비교한 뒤
         <b>비교표 CSV(UTF-8 BOM)</b>나 <b>비교 조사 보고서(.doc)</b>로 묶을 수 있습니다.
-        인용할 기록은 카드의 <b>🧺 담기</b>로 <b>해외 기록 연구 바구니</b>(아래 ⚖️ 비교 다음)에 쌓아 두고,
+        인용할 기록은 카드의 <b>담기</b>로 <b>해외 기록 연구 바구니</b>(아래 비교 다음)에 쌓아 두고,
         검색을 넘어 모은 것 중 <b>선택한 것만</b> <b>.bib</b>·<b>.ris</b>·<b>서지 보고서(.doc)</b>로 한 번에 내려받습니다 —
         바구니는 이 브라우저 안에만 저장되고 외부로 나가는 바이트는 <b>0B</b>입니다.
-        비교·바구니·한영 보고서·소장처 가이드를 한 폴더로 받으려면 <b>📦 연구 패키지(.zip)</b>를 누르세요.</p>
+        비교·바구니·한영 보고서·소장처 가이드를 한 폴더로 받으려면 <b>연구 패키지(.zip)</b>를 누르세요.</p>
     </div>
 
     <div class="card rv live-card" id="liveRoot">
@@ -873,7 +873,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 
       <div class="live-art-head">
         <h4 data-en="Featured records <em id=&quot;liveArtCount&quot;></em>">대표 유물 <em id="liveArtCount"></em></h4>
-        <a class="bsk-jump" id="bskJump" href="#bskRoot" title="검색과 비교를 오가며 담은 기록 보기" data-en-title="See the records collected across searches and comparisons" data-en="🧺 Basket <b id=&quot;bskJumpN&quot;>0</b>">🧺 바구니 <b id="bskJumpN">0</b></a>
+        <a class="bsk-jump" id="bskJump" href="#bskRoot" title="검색과 비교를 오가며 담은 기록 보기" data-en-title="See the records collected across searches and comparisons" data-en="Basket <b id=&quot;bskJumpN&quot;>0</b>">바구니 <b id="bskJumpN">0</b></a>
         <a id="liveSearchLink" href="https://www.europeana.eu/en/search" target="_blank" rel="noopener">Europeana에서 더 보기 ↗</a>
       </div>
       <div class="art" id="liveArt"></div>
@@ -882,22 +882,22 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <div class="le-btns">
           <button type="button" class="exp-btn" id="liveCsv" disabled>CSV<small>UTF-8 BOM</small></button>
           <button type="button" class="exp-btn" id="liveBib" disabled>BibTeX<small>.bib</small></button>
-          <button type="button" class="exp-btn" id="liveRis" disabled title="RIS 서지 — Zotero·EndNote 호환" data-en-title="RIS reference — Zotero / EndNote compatible">📖 RIS<small>.ris</small></button>
-          <button type="button" class="exp-btn" id="liveDoc" disabled title="해외 아카이브 조사 보고서 — A4 Word 공문서" data-en-title="Overseas archive research report — A4 Word document" data-en="📝 Research report<small>.doc · A4</small>">📝 조사 보고서<small>.doc · A4</small></button>
+          <button type="button" class="exp-btn" id="liveRis" disabled title="RIS 서지 — Zotero·EndNote 호환" data-en-title="RIS reference — Zotero / EndNote compatible">RIS<small>.ris</small></button>
+          <button type="button" class="exp-btn" id="liveDoc" disabled title="해외 아카이브 조사 보고서 — A4 Word 공문서" data-en-title="Overseas archive research report — A4 Word document" data-en="Research report<small>.doc · A4</small>">조사 보고서<small>.doc · A4</small></button>
         </div>
       </div>
       <div class="xhand" id="liveXhand" hidden>
-        <span class="xhand-k"><span data-en="🔗 Continue with this query">🔗 이 검색어로 이어서 분석</span> <b class="xhand-q" id="liveXq"></b></span>
-        <a id="liveXlaw" href="https://archives-law-chatbot.onrender.com/" target="_blank" rel="noopener" data-en="⚖️ Law &amp; statute chatbot ↗">⚖️ 법령·조문 챗봇 ↗</a>
-        <a id="liveXbm" href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener" data-en="⏱️ Retention check ↗">⏱️ 보존기간 판정 ↗</a>
-        <a id="liveXnara" href="https://nara-ai-project.archives.ai.kr/" target="_blank" rel="noopener" data-en="🏛️ NARA case search ↗">🏛️ NARA 사례 검색 ↗</a>
+        <span class="xhand-k"><span data-en="Continue with this query">이 검색어로 이어서 분석</span> <b class="xhand-q" id="liveXq"></b></span>
+        <a id="liveXlaw" href="https://archives-law-chatbot.onrender.com/" target="_blank" rel="noopener" data-en="Law &amp; statute chatbot ↗">법령·조문 챗봇 ↗</a>
+        <a id="liveXbm" href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener" data-en="Retention check ↗">보존기간 판정 ↗</a>
+        <a id="liveXnara" href="https://nara-ai-project.archives.ai.kr/" target="_blank" rel="noopener" data-en="NARA case search ↗">NARA 사례 검색 ↗</a>
       </div>
       <p class="note live-foot" id="liveFoot"></p>
     </div>
 
     <div class="card rv cmp-card" id="cmpRoot" aria-labelledby="cmpTitle">
       <div class="cmp-head">
-        <span class="cmp-tag" data-en="⚖️ Comparison mode">⚖️ 비교 모드</span>
+        <span class="cmp-tag" data-en="Comparison mode">비교 모드</span>
         <h3 id="cmpTitle" data-en="Two keywords side by side">두 검색어 나란히 비교</h3>
         <p data-en="The same ruler applied to two keywords — records, top holding country, main language, core period and media type in A/B columns. Example: <b>Joseon</b> vs <b>Corea</b>, two names for Joseon. Both queries go straight to the Europeana Search API v2, and if the API does not answer, a measured snapshot of the same query stands in.">같은 자로 두 키워드를 재어 봅니다 — 건수·최대 소장국·주 언어·핵심 연대·자료 유형을 A/B로 나란히.
           예: <b>Joseon</b> vs <b>Corea</b>(조선을 부르던 두 이름). 두 질의 모두 Europeana Search API v2에
@@ -930,9 +930,9 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
           <span class="le-lab" data-en="Export <em id=&quot;cmpScope&quot;>—</em>">내보내기 <em id="cmpScope">—</em></span>
           <div class="le-btns">
             <button type="button" class="exp-btn" id="cmpCsv" disabled
-              title="비교 요약과 소장국·언어·연대·유형 비교표를 엑셀에서 바로 여는 CSV(UTF-8 BOM)로 내려받기" data-en-title="Download the summary and the country / language / period / type tables as CSV (UTF-8 BOM) that opens directly in Excel" data-en="📥 Comparison CSV<small>UTF-8 BOM</small>">📥 비교표 CSV<small>UTF-8 BOM</small></button>
+              title="비교 요약과 소장국·언어·연대·유형 비교표를 엑셀에서 바로 여는 CSV(UTF-8 BOM)로 내려받기" data-en-title="Download the summary and the country / language / period / type tables as CSV (UTF-8 BOM) that opens directly in Excel" data-en="Comparison CSV<small>UTF-8 BOM</small>">비교표 CSV<small>UTF-8 BOM</small></button>
             <button type="button" class="exp-btn" id="cmpDoc" disabled
-              title="두 키워드 비교 조사 보고서 — A4 Word 공문서" data-en-title="Two-keyword comparison research report — A4 Word document" data-en="📝 Comparison report<small>.doc · A4</small>">📝 비교 조사 보고서<small>.doc · A4</small></button>
+              title="두 키워드 비교 조사 보고서 — A4 Word 공문서" data-en-title="Two-keyword comparison research report — A4 Word document" data-en="Comparison report<small>.doc · A4</small>">비교 조사 보고서<small>.doc · A4</small></button>
           </div>
         </div>
         <p class="note live-foot" id="cmpFoot"></p>
@@ -941,7 +941,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 
     <div class="card rv bsk-card" id="bskRoot" aria-labelledby="bskTitle">
       <div class="bsk-head">
-        <span class="bsk-tag" data-en="🧺 Research basket">🧺 연구 바구니</span>
+        <span class="bsk-tag" data-en="Research basket">연구 바구니</span>
         <h3 id="bskTitle" data-en="Overseas records research basket <em id=&quot;bskCount&quot;>0</em>">해외 기록 연구 바구니 <em id="bskCount">0건</em></h3>
         <p data-en="Records picked up across searches and comparisons, gathered in one place. The basket accumulates over several searches; use <b>select all / clear</b> and download the chosen items together as <b>.bib</b>, <b>.ris</b> or a <b>bibliography report (.doc)</b>. What is stored is Europeana's public metadata, not the objects themselves, and it stays in this browser's localStorage — <b>0B</b> sent outside.">검색·비교를 오가며 담은 기록을 한곳에 모았습니다. 여러 검색에 걸쳐 누적되고,
           <b>전체 선택/해제</b>로 골라 <b>.bib</b>·<b>.ris</b>·<b>서지 보고서(.doc)</b>로 일괄 내려받습니다.
@@ -958,24 +958,24 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <span class="le-lab" data-en="Export selected <em id=&quot;bskScope&quot;>nothing to export</em>">일괄 내보내기 <em id="bskScope">내보낼 항목 없음</em></span>
         <div class="le-btns">
           <button type="button" class="exp-btn" id="bskBib" disabled title="선택한 항목을 BibTeX .bib로 내려받기" data-en-title="Download the selected items as a BibTeX .bib file">BibTeX<small>.bib</small></button>
-          <button type="button" class="exp-btn" id="bskRis" disabled title="선택한 항목을 RIS .ris로 내려받기 — Zotero·EndNote 호환" data-en-title="Download the selected items as RIS .ris — Zotero / EndNote compatible">📖 RIS<small>.ris</small></button>
-          <button type="button" class="exp-btn" id="bskDoc" disabled title="선택한 항목의 서지 보고서 — A4 Word 공문서" data-en-title="Bibliography report for the selected items — A4 Word document" data-en="📝 Bibliography report<small>.doc · A4</small>">📝 서지 보고서<small>.doc · A4</small></button>
+          <button type="button" class="exp-btn" id="bskRis" disabled title="선택한 항목을 RIS .ris로 내려받기 — Zotero·EndNote 호환" data-en-title="Download the selected items as RIS .ris — Zotero / EndNote compatible">RIS<small>.ris</small></button>
+          <button type="button" class="exp-btn" id="bskDoc" disabled title="선택한 항목의 서지 보고서 — A4 Word 공문서" data-en-title="Bibliography report for the selected items — A4 Word document" data-en="Bibliography report<small>.doc · A4</small>">서지 보고서<small>.doc · A4</small></button>
           <button type="button" class="exp-btn" id="bskPkg" data-pkg disabled
             title="바구니 선택과 비교 결과를 6개 파일 ZIP 하나로 — 이 브라우저에서 조립, 외부 전송 0B"
             data-en-title="Selected basket items and the comparison as one six-file ZIP — built in this browser, 0B sent outside"
-            data-en="📦 Package<small>.zip · 6 files</small>">📦 패키지<small>.zip · 6 files</small></button>
+            data-en="Package<small>.zip · 6 files</small>">패키지<small>.zip · 6 files</small></button>
         </div>
         <span class="bsk-zero" title="바구니 기능은 어떠한 외부 요청도 보내지 않습니다" data-en-title="The basket sends no external requests" data-en="0B sent outside">외부 전송 0B</span>
       </div>
       <ul class="bsk-list" id="bskList"></ul>
-      <p class="bsk-empty" id="bskEmpty" data-en="Nothing in the basket yet. Press <b>🧺 Add</b> on a <b>featured record</b> in the live search, or on a featured item in the <b>⚖️ two-keyword comparison</b>, and it will collect here.">아직 담은 기록이 없습니다. 실시간 검색의 <b>대표 유물</b> 카드나
-        <b>⚖️ 두 검색어 비교</b>의 대표 자료에서 <b>🧺 담기</b>를 누르면 여기에 쌓입니다.</p>
+      <p class="bsk-empty" id="bskEmpty" data-en="Nothing in the basket yet. Press <b>Add</b> on a <b>featured record</b> in the live search, or on a featured item in the <b>two-keyword comparison</b>, and it will collect here.">아직 담은 기록이 없습니다. 실시간 검색의 <b>대표 유물</b> 카드나
+        <b>두 검색어 비교</b>의 대표 자료에서 <b>담기</b>를 누르면 여기에 쌓입니다.</p>
       <p class="note live-foot" id="bskFoot"></p>
     </div>
 
     <div class="card rv intg-card" id="intgRoot" aria-labelledby="intgTitle">
       <div class="bsk-head">
-        <span class="bsk-tag" data-en="📑 Consolidated report">📑 통합 보고서</span>
+        <span class="bsk-tag" data-en="Consolidated report">통합 보고서</span>
         <h3 id="intgTitle" data-en="One document from the comparison and the basket">비교와 바구니를 한 문서로</h3>
         <p data-en="Bundles the two-keyword comparison on screen (summary, country / language / period / type tables, featured items) and the records selected in the basket into a single A4 Word research report. The report language is chosen separately from the interface, so a Korean page can hand an English report to an overseas partner.">지금 화면의 두 키워드 비교(요약·소장국·언어·연대·유형 비교표·대표 자료)와 연구 바구니의 선택 항목을 한 편의 A4 Word 연구 보고서로 묶습니다. 보고서 언어는 화면 언어와 별도로 고를 수 있어, 한국어 화면에서도 해외 공동연구자에게 건넬 영문 보고서를 만들 수 있습니다.</p>
       </div>
@@ -985,15 +985,15 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
           <button type="button" class="on" data-intg-lang="ko" aria-pressed="true" data-en="Korean">한국어</button><button type="button" data-intg-lang="en" aria-pressed="false">English</button>
         </div>
         <span class="intg-scope" id="intgScope" aria-live="polite"></span>
-        <button type="button" class="exp-btn intg-go" id="intgDoc" disabled>📄 <span id="intgGoLab" data-en="Download consolidated report">통합 보고서 내려받기</span><small>.doc · A4 · UTF-8 BOM</small></button>
+        <button type="button" class="exp-btn intg-go" id="intgDoc" disabled><span id="intgGoLab" data-en="Download consolidated report">통합 보고서 내려받기</span><small>.doc · A4 · UTF-8 BOM</small></button>
       </div>
       <div class="pkg-bar">
-        <span class="pkg-tag" data-en="📦 Research package">📦 연구 패키지</span>
+        <span class="pkg-tag" data-en="Research package">연구 패키지</span>
         <span class="pkg-scope" id="pkgScope" aria-live="polite">—</span>
         <button type="button" class="exp-btn pkg-go" id="pkgZip" data-pkg disabled
           title="비교표·서지·통합 보고서·소장처 가이드를 6개 파일 ZIP 하나로 (무압축 · 외부 전송 0B)"
           data-en-title="Comparison table, bibliography, consolidated report and holding guides as one six-file ZIP (stored · 0B sent outside)"
-          data-en="📦 Download package<small>6 files · .zip</small>">📦 패키지 내려받기<small>6 files · .zip</small></button>
+          data-en="Download package<small>6 files · .zip</small>">패키지 내려받기<small>6 files · .zip</small></button>
       </div>
       <p class="pkg-man" data-en="<b>00</b> read-me · <b>01</b> comparison CSV · <b>02</b> BibTeX · <b>03</b> RIS · <b>04</b> report (KO + EN) · <b>05</b> eight holding guides — stored ZIP · UTF-8 names (0x0800) · built in this browser"><b>00</b> 안내 · <b>01</b> 비교표 CSV · <b>02</b> BibTeX · <b>03</b> RIS · <b>04</b> 한영 통합 보고서 · <b>05</b> 소장처 가이드 8곳 — 무압축 ZIP · 파일명 UTF-8(0x0800) · 이 브라우저에서 조립</p>
       <p class="note live-foot" id="intgFoot"></p>
@@ -1013,7 +1013,7 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 
     <div class="card rv gd-card">
       <div class="gd-head">
-        <span class="gd-tag" data-en="🏛 Holding guides">🏛 소장처 가이드</span>
+        <span class="gd-tag" data-en="Holding guides">소장처 가이드</span>
         <h3 data-en="Reading the original · high-resolution reproduction · rights check <em id=&quot;gdCountLab&quot;>8 places</em>">원문 열람 · 고해상도 복제 · 권리 확인 <em id="gdCountLab">8곳</em></h3>
         <p data-en="The <b>basket</b> number on a card is how many items from that holder are in your basket; the <b>search</b> number is how many appear in the results on screen. Links go straight to each institution's official guidance.">카드의 <b>바구니</b> 숫자는 지금 담아 둔 항목 수, <b>검색</b> 숫자는 지금 보고 있는 결과의
           건수입니다. 링크는 각 기관의 공식 안내 페이지로 바로 갑니다.</p>
@@ -1042,11 +1042,11 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
 
     <div class="card rv pl-card" id="planRoot" aria-labelledby="plTitleH">
       <div class="pl-head">
-        <span class="pl-tag" data-en="📝 Collection plan">📝 수집·활용 계획서</span>
+        <span class="pl-tag" data-en="Collection plan">수집·활용 계획서</span>
         <h3 id="plTitleH" data-en="Overseas Korean-studies archive collection and use plan <em>.doc · A4</em>">해외 한국학 아카이브 자료 수집·활용 계획서 <em>.doc · A4</em></h3>
-        <p data-en="Take the items picked in the basket (or the current search results) and add your research purpose and dates; the page builds a Word plan with a target list, rights by institution, a travel / remote-access checklist, a schedule, a budget and a sign-off block. For a one-page brief to attach to a report or send to a colleague, press <b>📋 Summary brief</b> — the eight institutions, their access and cost terms, your selected records and the key dates on a single A4 page.">바구니에서 고른 항목(또는 지금 검색 결과)과 연구 목적·기간을 넣으면, 수집 대상 목록·기관별
+        <p data-en="Take the items picked in the basket (or the current search results) and add your research purpose and dates; the page builds a Word plan with a target list, rights by institution, a travel / remote-access checklist, a schedule, a budget and a sign-off block. For a one-page brief to attach to a report or send to a colleague, press <b>Summary brief</b> — the eight institutions, their access and cost terms, your selected records and the key dates on a single A4 page.">바구니에서 고른 항목(또는 지금 검색 결과)과 연구 목적·기간을 넣으면, 수집 대상 목록·기관별
           권리·출장/원격 체크리스트·추진 일정·예산·결재란을 갖춘 Word 문서를 만듭니다. 보고에 붙이거나
-          동료에게 보낼 <b>📋 요약 브리핑</b>은 소장처 8곳의 열람·비용 조건과 선택한 기록, 주요 기일을 A4 한 장에 담습니다.</p>
+          동료에게 보낼 <b>요약 브리핑</b>은 소장처 8곳의 열람·비용 조건과 선택한 기록, 주요 기일을 A4 한 장에 담습니다.</p>
       </div>
       <form class="pl-form" id="plForm">
         <label class="pl-f wide"><span data-en="Plan title">계획 제목</span>
@@ -1066,8 +1066,8 @@ footer{padding:48px 0 64px;font-size:13px;color:var(--sub);border-top:1px solid 
         <div class="live-export pl-export">
           <span class="le-lab" data-en="Export <em id=&quot;plScopeLab&quot;>no target</em>">내보내기 <em id="plScopeLab">대상 없음</em></span>
           <div class="le-btns">
-            <button type="button" class="exp-btn pl-go" id="plDoc" disabled data-en="📄 Download plan (.doc)<small>A4 · UTF-8 BOM</small>">📄 계획서 .doc 내려받기<small>A4 · UTF-8 BOM</small></button>
-            <button type="button" class="exp-btn pl-brief" id="plBrief" disabled title="대상 자료와 소장처 8곳의 열람·복제 조건을 A4 한 장으로 정리합니다 — 브라우저 안에서만 생성(외부 전송 0B)" data-en-title="Summarises the selected records and the access and reproduction terms of the eight holding institutions on one A4 page — built in the browser (0B sent)" data-en="📋 Summary brief<small>A4 · 1 page</small>">📋 요약 브리핑<small>A4 · 1쪽</small></button>
+            <button type="button" class="exp-btn pl-go" id="plDoc" disabled data-en="Download plan (.doc)<small>A4 · UTF-8 BOM</small>">계획서 .doc 내려받기<small>A4 · UTF-8 BOM</small></button>
+            <button type="button" class="exp-btn pl-brief" id="plBrief" disabled title="대상 자료와 소장처 8곳의 열람·복제 조건을 A4 한 장으로 정리합니다 — 브라우저 안에서만 생성(외부 전송 0B)" data-en-title="Summarises the selected records and the access and reproduction terms of the eight holding institutions on one A4 page — built in the browser (0B sent)" data-en="Summary brief<small>A4 · 1 page</small>">요약 브리핑<small>A4 · 1쪽</small></button>
           </div>
           <span class="bsk-zero" title="계획서는 브라우저 안에서만 만들어지고 어디로도 전송되지 않습니다" data-en-title="The plan is built entirely in the browser and sent nowhere" data-en="0B sent outside">외부 전송 0B</span>
         </div>
@@ -1256,9 +1256,19 @@ python scripts/europeana_collect.py \
     <p class="meta">
       <span data-en="Data source Europeana · CC0 metadata">데이터 출처 Europeana · CC0 메타데이터</span>
       <span data-en="Licence CC0 · media per record">라이선스 CC0 · 미디어는 레코드별 조건</span>
-      <span>© 2026 global-archive-research-monitor</span>
-      <span data-en="v3.7.0 · collected 2026-12-05 00:02 KST · updated 2026-12-07">v3.7.0 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-07</span>
+      <span>© 2026 송창기 · Global Archive Monitor</span>
+      <span data-en="v3.7.1 · collected 2026-12-05 00:02 KST · updated 2026-12-11">v3.7.1 · 수집 2026-12-05 00:02 KST · 최종 갱신 2026-12-11</span>
     </p>
+  </div>
+  <div>
+    <h5 data-en="Recordkeeping tools">기록관리 도구</h5>
+    <nav>
+      <a href="https://archive-tools.archives.ai.kr/" target="_blank" rel="noopener" data-en="archive-tools · lacuna estimation">archive-tools · 고문서 빈칸 추정 ↗</a>
+      <a href="https://korea.archives.ai.kr/?lang=en" target="_blank" rel="noopener" data-en="korea-archive-mcp · 43-channel status board">korea-archive-mcp · 43채널 상태판 ↗</a>
+      <a href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener" data-en="archive-bm-tools · retention periods">archive-bm-tools · 보존기간 판정 ↗</a>
+      <a href="https://changgi.archives.ai.kr/architecture.html?lang=en" target="_blank" rel="noopener" data-en="Three-harness structure plate">세 하네스 구조 도판 ↗</a>
+      <a href="https://changgi.archives.ai.kr/hub/?lang=en" target="_blank" rel="noopener" data-en="Portfolio exhibition, 218 works">포트폴리오 218점 전시장 ↗</a>
+    </nav>
   </div>
 </div></footer>
 
@@ -2082,7 +2092,7 @@ python scripts/europeana_collect.py \
 
   /* ── 인용 1클릭 복사: 카드마다 KCI · BibTeX · RIS ───────────── */
   function citeBar(it, i, side, q) {
-    return '<div class="cite"><span class="cl">' + T('📋 인용', '📋 Cite') + '</span>' +
+    return '<div class="cite"><span class="cl">' + T('인용', 'Cite') + '</span>' +
       [['kci', 'KCI'], ['bibtex', 'BibTeX'], ['ris', 'RIS']].map(function (f) {
         return '<button type="button" data-cite="' + f[0] + '" data-i="' + i + '"' +
           (side ? ' data-side="' + side + '"' : '') +
@@ -2092,7 +2102,7 @@ python scripts/europeana_collect.py \
       '<button type="button" class="bsk-add" data-basket="1" data-i="' + i + '"' +
       (side ? ' data-side="' + side + '"' : '') + (q ? ' data-q="' + esc(q) + '"' : '') +
       ' title="' + T('해외 기록 연구 바구니에 담기 — ', 'Add to the overseas records research basket — ') + esc(it.title) + '"' +
-      ' aria-label="' + esc(it.title) + T(' — 바구니에 담기', ' — add to basket') + '">' + T('🧺 담기', '🧺 Add') + '</button></div>';
+      ' aria-label="' + esc(it.title) + T(' — 바구니에 담기', ' — add to basket') + '">' + T('담기', 'Add') + '</button></div>';
   }
 
   var state = { q: 'Korea', type: '' };
@@ -2538,7 +2548,7 @@ python scripts/europeana_collect.py \
     return items[parseInt(b.getAttribute('data-i'), 10)];
   });
 
-  /* ── 🧺 해외 기록 연구 바구니 ──────────────────────────────
+  /* ── 해외 기록 연구 바구니 ──────────────────────────────
      여러 검색·비교에 걸쳐 담은 서지를 localStorage에 누적하고,
      선택한 항목만 .bib / .ris / .doc로 일괄 내보낸다. 외부 전송 0B. */
   var BSK_STORE = 'garBasketV1';
@@ -2627,8 +2637,8 @@ python scripts/europeana_collect.py \
           T('건 — 이 브라우저의 localStorage에만 저장되고, 내보내기 파일은 Blob으로 로컬에서 만들어집니다(서버·외부 전송 0B). 인용 전에 항목별 권리(Rights)를 확인하십시오.',
             ' — stored only in this browser\'s localStorage; export files are built locally as Blobs (0B sent to a server). Check the rights of each item before citing it.') +
           (bskStoreOk ? '' : T(' ⚠ 저장이 막힌 브라우저라 이 탭을 닫으면 바구니가 비워집니다.', ' ⚠ Storage is blocked in this browser, so the basket empties when this tab closes.'))
-        : T('검색 결과의 🧺 담기를 누르면 검색을 바꿔도 여기에 남습니다. 담긴 내용은 원문이 아니라 Europeana 공개 메타데이터이며 외부로 전송되지 않습니다.',
-            'Press 🧺 Add on a search result and it stays here even when you change the query. What is kept is Europeana public metadata, not the object, and nothing is sent outside.');
+        : T('검색 결과의 담기를 누르면 검색을 바꿔도 여기에 남습니다. 담긴 내용은 원문이 아니라 Europeana 공개 메타데이터이며 외부로 전송되지 않습니다.',
+            'Press Add on a search result and it stays here even when you change the query. What is kept is Europeana public metadata, not the object, and nothing is sent outside.');
     }
     gdSyncAll();
     intgSync();
@@ -2662,7 +2672,7 @@ python scripts/europeana_collect.py \
     if (!b) return;
     if (!b.getAttribute('data-t')) b.setAttribute('data-t', b.textContent);
     if (on) b.classList.add('ok'); else b.classList.remove('ok');
-    b.textContent = on ? T('✓ 담김', '✓ Added') : (b.getAttribute('data-t') || T('🧺 담기', '🧺 Add'));
+    b.textContent = on ? T('✓ 담김', '✓ Added') : (b.getAttribute('data-t') || T('담기', 'Add'));
   }
   function bskMarkBox(box, get) {
     if (!box || !get) return;
@@ -2699,7 +2709,7 @@ python scripts/europeana_collect.py \
     bskSave();
     bskRender();
     bskMarkBtn(btn, true);
-    flash(T('🧺 바구니에 담았습니다 — ', '🧺 Added to the basket — ') + bsk.length + T('건', ' items'));
+    flash(T('바구니에 담았습니다 — ', 'Added to the basket — ') + bsk.length + T('건', ' items'));
   }
   bindBasket(els.art, function (b) {
     var items = (last && last.d && last.d.items) ? last.d.items : [];
@@ -2708,7 +2718,7 @@ python scripts/europeana_collect.py \
 
   /* 선택·해제·비우기 */
   if (bskB.all) bskB.all.addEventListener('click', function () {
-    if (!bsk.length) { flash(T('바구니가 비어 있습니다 — 결과 카드에서 🧺 담기를 눌러 주세요', 'The basket is empty — press 🧺 Add on a result card')); return; }
+    if (!bsk.length) { flash(T('바구니가 비어 있습니다 — 결과 카드에서 담기를 눌러 주세요', 'The basket is empty — press Add on a result card')); return; }
     bsk.forEach(function (x) { x.sel = true; });
     bskSave(); bskRender(); flash(T('전체 ', 'Selected all ') + bsk.length + T('건을 선택했습니다', ' items'));
   });
@@ -3127,7 +3137,7 @@ python scripts/europeana_collect.py \
     return 'europeana-' + fileSlug(last ? last.q : '') +
       (last && last.type ? '-' + last.type.toLowerCase() : '') + '-' + stamp() + '.' + ext;
   }
-  /* ── 🔗 G1 허브 연계 ───────────────────────────────────────────────────────
+  /* ── G1 허브 연계 ───────────────────────────────────────────────────────
      계약: ?q=<검색어> — 3도구(법령 챗봇 · 보존기간 판정기 · NARA-AI)도 같은 ?q= 를 받는다.
      검색어는 textContent 로만 쓰고 href 는 encodeURIComponent 로 만든다. */
   var XH = { law: 'https://archives-law-chatbot.onrender.com/',
@@ -4420,8 +4430,8 @@ python scripts/europeana_collect.py \
     if (!plE.preview) return;
     if (!items.length) {
       plE.preview.innerHTML = '<p class="empty">' +
-        T('담긴 항목이 없습니다. 실시간 검색의 <b>🧺 담기</b>로 항목을 고르면 이곳에 소장처별 권리·예상 비용과 일정이 정리됩니다.',
-          'No items selected. Choose items with <b>🧺 Add</b> in the live search and their rights, estimated cost and turnaround by holder will be summarised here.') + '</p>';
+        T('담긴 항목이 없습니다. 실시간 검색의 <b>담기</b>로 항목을 고르면 이곳에 소장처별 권리·예상 비용과 일정이 정리됩니다.',
+          'No items selected. Choose items with <b>Add</b> in the live search and their rights, estimated cost and turnaround by holder will be summarised here.') + '</p>';
       return;
     }
     var freeN = items.filter(function (it) { var x = INST_BY[instOf(it)]; return x && x.free; }).length;
@@ -4734,7 +4744,7 @@ python scripts/europeana_collect.py \
         h(docNo) + ' · — ' + P.foot + ' —</p>\n</div>\n</body>\n</html>';
     }
 
-  /* ── 📋 A4 1장 해외 기록 조사 요약 브리핑 (.doc · Word 호환) ─────────
+  /* ── A4 1장 해외 기록 조사 요약 브리핑 (.doc · Word 호환) ─────────
      대상 기록(연구 바구니 선택 또는 현재 검색 결과)과 소장처 8곳의
      열람·복제 조건을 A4 한 장으로 압축한다. Word·한글에서 열리도록
      HTML-doc + UTF-8 BOM으로 만들고, Chromium A4 인쇄에서 KO/EN 모두
@@ -5025,7 +5035,7 @@ python scripts/europeana_collect.py \
     return built;
   }
 
-  /* ── 📑 통합 연구 보고서 — 비교 + 바구니 (.doc · A4) ───────── */
+  /* ── 통합 연구 보고서 — 비교 + 바구니 (.doc · A4) ───────── */
   /* 비교 모듈의 지역 함수는 블록 스코프라, 통합 보고서용 사본을 둔다. */
   function intgRatio(a, b) { if (!a || !b) return null; return a >= b ? a / b : b / a; }
   function intgRatioLabel(a, b, en) {
@@ -5335,7 +5345,7 @@ python scripts/europeana_collect.py \
       '</div>\n</body>\n</html>';
   }
 
-  /* ── 📦 해외 기록 연구 패키지 (.zip) ────────────────────────
+  /* ── 해외 기록 연구 패키지 (.zip) ────────────────────────
      바구니 선택과 화면의 비교 결과를 6개 파일로 묶어 한 번에 내려받는다.
      ZIP은 브라우저 안에서 직접 조립한다 — 무압축(store, method 0)이고
      파일명은 UTF-8(general purpose flag 0x0800)이라 Windows·macOS에서 한글 이름이 깨지지 않는다.
@@ -5628,7 +5638,7 @@ python scripts/europeana_collect.py \
     var ENF = window.GAR_LANG === 'en';
     var head = ENF ? [
       '====================================================================',
-      ' 🌍 Global archive research package / 해외 기록 연구 패키지',
+      ' Global archive research package / 해외 기록 연구 패키지',
       '====================================================================',
       'Generated (KST)       : ' + at + '  (UTC+9)',
       'Interface language    : English',
@@ -5637,7 +5647,7 @@ python scripts/europeana_collect.py \
       ''
     ] : [
       '====================================================================',
-      ' 🌍 해외 기록 연구 패키지 / Global archive research package',
+      ' 해외 기록 연구 패키지 / Global archive research package',
       '====================================================================',
       '생성 시각 (KST)       : ' + at + '  (UTC+9)',
       '화면 언어 (Interface) : ' + (window.GAR_LANG === 'en' ? 'English' : '한국어 (Korean)'),
@@ -5813,7 +5823,7 @@ python scripts/europeana_collect.py \
   buildChips();
   refreshKeyState();
 
-  /* 🔗 ?q= — 다른 기록관리 도구에서 넘어온 검색어로 바로 검색한다 (없으면 기본 Korea) */
+  /* ?q= — 다른 기록관리 도구에서 넘어온 검색어로 바로 검색한다 (없으면 기본 Korea) */
   var INITQ = 'Korea';
   try {
     var inQ = (new URLSearchParams(location.search).get('q') || '')
@@ -5867,6 +5877,6 @@ python scripts/europeana_collect.py \
 })();
 
 });</script>
-<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
+<script src="assets/hub-nav.js" data-group="g1" defer></script>
 </body>
 </html>
