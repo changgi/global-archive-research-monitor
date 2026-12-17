@@ -18,6 +18,8 @@
  *   3개월: 2000 노트 → 10000 사실 → 800 핫패스 (참조 속도 50배↑)
  */
 
+import { randomUUID } from 'crypto';
+
 import fs from 'fs';
 import path from 'path';
 import { logger } from '../src/utils/logger.js';
@@ -176,7 +178,7 @@ export function extractFactsFromNote(noteContent: string, noteId: string, layer:
 function createFact(source: string, layer: string, type: Fact['type'],
   subject: string, predicate: string, object: string, confidence: number, tags: string[]): Fact {
   return {
-    id: `fact-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: `fact-${Date.now()}-${randomUUID().slice(0, 8)}`,
     source, layer, type, subject, predicate, object, confidence,
     hitCount: 0,
     lastHit: '',

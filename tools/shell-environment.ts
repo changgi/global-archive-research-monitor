@@ -17,7 +17,8 @@
  * - 타임아웃 + 리소스 제한
  */
 
-import { execSync, exec } from 'child_process';
+import { execFileSync } from 'child_process';
+import { randomUUID } from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { logger } from '../src/utils/logger.js';
@@ -76,7 +77,8 @@ const containers = new Map<string, Container>();
  * 컨테이너 생성 — OpenAI의 container_auto / container_reference 패턴
  */
 export function createContainer(config: ContainerConfig): Container {
-  const id = `cntr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  // 컨테이너 이름은 docker 명령의 인자로도 쓰이므로, 예측 가능한 Math.random() 대신 임의 UUID를 쓴다.
+  const id = `cntr_${Date.now().toString(36)}_${randomUUID().replace(/-/g, '').slice(0, 8)}`;
 
   const container: Container = {
     id,
@@ -97,25 +99,26 @@ export function createContainer(config: ContainerConfig): Container {
 
   // Docker 컨테이너 시작 시도
   try {
+    // 인자는 셸 문자열이 아니라 배열로 넘긴다 — 이름·경로에 따옴표나 $()가 들어와도
+    // 셸이 다시 해석하지 않는다.
     const skillMounts = (config.skills || [])
-      .map(s => `-v "${path.resolve(`skills/${s}`)}:/mnt/skills/${s}:ro"`)
-      .join(' ');
+      .flatMap(s => ['-v', `${path.resolve(`skills/${s}`)}:/mnt/skills/${s}:ro`]);
 
-    const dockerCmd = [
-      'docker run -d',
-      `--name ${id}`,
+    const dockerArgs = [
+      'run', '-d',
+      '--name', id,
       `--memory=${container.config.memoryLimit}`,
       `--cpus=${container.config.cpuLimit}`,
       '--network=none', // 기본은 네트워크 차단
-      `-v "${path.resolve('data')}:/mnt/data"`,
-      skillMounts,
-      '-w /mnt/data',
+      '-v', `${path.resolve('data')}:/mnt/data`,
+      ...skillMounts,
+      '-w', '/mnt/data',
       'node:20-slim',
-      'tail -f /dev/null', // 컨테이너 유지
-    ].filter(Boolean).join(' ');
+      'tail', '-f', '/dev/null', // 컨테이너 유지
+    ];
 
     try {
-      execSync(dockerCmd, { encoding: 'utf-8', timeout: 15000 });
+      execFileSync('docker', dockerArgs, { encoding: 'utf-8', timeout: 15000 });
       logger.info(`Container created (Docker): ${id}`, { name: config.name });
     } catch {
       // Docker 미설치 시 로컬 폴백
@@ -187,14 +190,14 @@ export function executeInContainer(
     // Docker 컨테이너 사용 시도
     let stdout: string;
     try {
-      stdout = execSync(`docker exec ${container.id} sh -c "${command.replace(/"/g, '\\"')}"`, {
+      stdout = execFileSync('docker', ['exec', container.id, 'sh', '-c', command], {
         encoding: 'utf-8',
         timeout: options?.timeout || container.config.timeout || 30000,
         maxBuffer: 5 * 1024 * 1024,
       });
     } catch {
       // Docker 없으면 로컬 실행 (샌드박스 폴백)
-      stdout = execSync(command, {
+      stdout = execFileSync('sh', ['-c', command], {
         encoding: 'utf-8',
         timeout: options?.timeout || container.config.timeout || 30000,
         cwd: options?.cwd || process.cwd(),
@@ -230,7 +233,7 @@ export function executeInContainer(
  * 컨테이너 삭제
  */
 export function destroyContainer(containerId: string): boolean {
-  try { execSync(`docker rm -f ${containerId} 2>/dev/null`); } catch { /* ignore */ }
+  try { execFileSync('docker', ['rm', '-f', containerId], { stdio: 'ignore' }); } catch { /* ignore */ }
   return containers.delete(containerId);
 }
 
@@ -250,7 +253,7 @@ export function uploadToContainer(containerId: string, localPath: string, contai
 
   const dest = containerPath || `/mnt/data/${path.basename(localPath)}`;
   try {
-    execSync(`docker cp "${localPath}" ${containerId}:${dest}`);
+    execFileSync('docker', ['cp', String(localPath), `${containerId}:${dest}`]);
     return true;
   } catch {
     // Docker 없으면 로컬 복사
@@ -267,7 +270,7 @@ export function uploadToContainer(containerId: string, localPath: string, contai
  */
 export function downloadFromContainer(containerId: string, containerPath: string, localPath: string): boolean {
   try {
-    execSync(`docker cp ${containerId}:${containerPath} "${localPath}"`);
+    execFileSync('docker', ['cp', `${containerId}:${containerPath}`, String(localPath)]);
     return true;
   } catch {
     return false;

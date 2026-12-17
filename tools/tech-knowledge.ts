@@ -12,6 +12,8 @@
  *   축적된 비교 → 다음 비교 시 즉시 참조 (핫패스)
  */
 
+import { randomUUID } from 'crypto';
+
 import fs from 'fs';
 import path from 'path';
 import { logger } from '../src/utils/logger.js';
@@ -108,7 +110,7 @@ export function registerTechKnowledge(tech: {
   }
 
   const entry: TechKnowledge = {
-    id: `tk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: `tk-${Date.now()}-${randomUUID().slice(0, 8)}`,
     name: tech.name,
     version: tech.version,
     category: tech.category,

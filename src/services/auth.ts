@@ -11,6 +11,9 @@ import { logger } from '../utils/logger.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-in-production';
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+if (IS_PRODUCTION && (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'dev-secret-change-in-production')) {
+  logger.warn('JWT_SECRET 이 설정되지 않아 기본값으로 동작합니다 — 프로덕션에서는 반드시 설정하세요.');
+}
 
 interface JWTPayload {
   sub: string;      // 사용자 ID
@@ -120,29 +123,67 @@ export function requireRole(...roles: string[]) {
   };
 }
 
-/** 인증 API 라우트 (토큰 발급용) */
+/**
+ * 인증 API 라우트 (토큰 발급용)
+ *
+ * 이전에는 admin/manager/viewer 시험용 계정과 추측 가능한 비밀번호가 코드에 하드코딩돼 있었다
+ * (2026-12-08 감사에서 제거). 계정은 환경변수 AUTH_USERS 하나로 받는다:
+ *
+ *   AUTH_USERS='[{"username":"admin","password":"<긴 비밀번호>","name":"관리자","role":"admin","dept":"기록관리교육센터"}]'
+ *
+ * 설정이 없으면 기본 계정을 만들지 않고 503 으로 닫한다(추측 가능한 비밀번호를 남기지 않는다).
+ */
 export function handleLogin(req: Request, res: Response): void {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
 
-  // 간이 인증 (프로덕션에서는 DB 조회 + bcrypt 사용)
-  const users: Record<string, { password: string; name: string; role: any; dept: string }> = {
-    admin: { password: 'admin123', name: '관리자', role: 'admin', dept: '기록관리교육센터' },
-    manager: { password: 'mgr123', name: '교육운영팀', role: 'manager', dept: '기록관리교육센터' },
-    viewer: { password: 'view123', name: '열람자', role: 'viewer', dept: '기록관리교육센터' },
-  };
+  const users = loadUsers();
+  if (!users) {
+    res.status(503).json({ error: '계정이 설정되지 않았습니다. AUTH_USERS 환경변수를 설정하세요.' });
+    return;
+  }
 
-  const user = users[username];
-  if (!user || user.password !== password) {
+  const user = users[String(username)];
+  if (!user || !safeCompare(String(password || ''), user.password)) {
     res.status(401).json({ error: '잘못된 사용자명 또는 비밀번호' });
     return;
   }
 
   const token = generateToken({
-    id: username,
+    id: String(username),
     name: user.name,
     role: user.role,
     dept: user.dept,
   });
 
   res.json({ token, user: { id: username, name: user.name, role: user.role, dept: user.dept } });
+}
+
+type AuthUser = { password: string; name: string; role: 'admin' | 'manager' | 'viewer'; dept: string };
+
+/** AUTH_USERS 환경변수를 읽어 사용자 맵을 만든다. 없으면 null */
+function loadUsers(): Record<string, AuthUser> | null {
+  const raw = process.env.AUTH_USERS;
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    const out: Record<string, AuthUser> = {};
+    for (const u of parsed) {
+      if (!u || typeof u.username !== 'string' || typeof u.password !== 'string' || u.password.length < 8) continue;
+      const role = ['admin', 'manager', 'viewer'].includes(u.role) ? u.role : 'viewer';
+      out[u.username] = { password: u.password, name: u.name || u.username, role, dept: u.dept || '' };
+    }
+    return Object.keys(out).length > 0 ? out : null;
+  } catch {
+    logger.error('AUTH_USERS 파싱 실패 — JSON 배열 형식이어야 합니다');
+    return null;
+  }
+}
+
+/** 길이를 흘리지 않는 문자열 비교 */
+function safeCompare(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }

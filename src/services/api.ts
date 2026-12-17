@@ -2,7 +2,8 @@
  * API Router — REST endpoints for the Records AI Workspace
  */
 
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request, type Response, type NextFunction } from 'express';
+import crypto from 'crypto';
 import { getDatabase } from './database.js';
 import { getSkillEngine } from './skill-engine.js';
 import { getAIService } from './ai.js';
@@ -10,6 +11,35 @@ import { logger } from '../utils/logger.js';
 import { nanoid } from 'nanoid';
 
 export const apiRouter = Router();
+
+/**
+ * 셸·컨테이너 도구 접근 가드
+ *
+ * /shell/execute 는 넘긴 문자열을 그대로 실행한다. 이 라우터는 api/index.ts(공개 서버리스
+ * 진입점)에 인증 미들웨어 없이 마운트되므로, 관리자 역할도 없고 SHELL_TOOL_TOKEN 도 맞지
+ * 않는 요청은 닫는다. 토큰을 설정하지 않으면 이 엔드포인트는 꺼진 상태로 남는다.
+ */
+function requireShellToolAccess(req: Request, res: Response, next: NextFunction): void {
+  const user = (req as any).user;
+  if (user?.role === 'admin') { next(); return; }
+
+  const expected = (process.env.SHELL_TOOL_TOKEN || '').trim();
+  if (!expected) {
+    res.status(403).json({ error: '셸 도구가 비활성화되어 있습니다.' });
+    return;
+  }
+
+  const given = String(req.headers['x-shell-token'] || '').trim()
+    || String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+    (req as any).user = { sub: 'shell-tool', role: 'admin' };
+    next();
+    return;
+  }
+  res.status(401).json({ error: '셸 도구 토큰이 올바르지 않습니다.' });
+}
 
 // ─── Records CRUD ───────────────────────────────────────────
 
@@ -410,7 +440,7 @@ apiRouter.get('/convert/formats', async (_: Request, res: Response) => {
 // ─── Shell Environment (OpenAI Shell Tool 패턴) ────────
 
 /** 컨테이너 생성 */
-apiRouter.post('/containers', async (req: Request, res: Response) => {
+apiRouter.post('/containers', requireShellToolAccess, async (req: Request, res: Response) => {
   try {
     const { createContainer } = await import('../../tools/shell-environment.js');
     const container = createContainer(req.body);
@@ -421,13 +451,13 @@ apiRouter.post('/containers', async (req: Request, res: Response) => {
 });
 
 /** 컨테이너 목록 */
-apiRouter.get('/containers', async (_: Request, res: Response) => {
+apiRouter.get('/containers', requireShellToolAccess, async (_: Request, res: Response) => {
   const { listContainers } = await import('../../tools/shell-environment.js');
   res.json({ containers: listContainers() });
 });
 
 /** 컨테이너에서 명령 실행 */
-apiRouter.post('/shell/execute', async (req: Request, res: Response) => {
+apiRouter.post('/shell/execute', requireShellToolAccess, async (req: Request, res: Response) => {
   try {
     const { executeInContainer } = await import('../../tools/shell-environment.js');
     const { containerId, command, timeout } = req.body;
@@ -439,7 +469,7 @@ apiRouter.post('/shell/execute', async (req: Request, res: Response) => {
 });
 
 /** 컨테이너 삭제 */
-apiRouter.delete('/containers/:id', async (req: Request, res: Response) => {
+apiRouter.delete('/containers/:id', requireShellToolAccess, async (req: Request, res: Response) => {
   const { destroyContainer } = await import('../../tools/shell-environment.js');
   const ok = destroyContainer(req.params.id);
   res.json({ deleted: ok });
@@ -932,7 +962,7 @@ apiRouter.post('/hub/evolution/track', async (req, res) => {
 });
 
 // ─── Shell Environment API (container 관련) ────
-apiRouter.post('/hub/shell/upload', async (req, res) => {
+apiRouter.post('/hub/shell/upload', requireShellToolAccess, async (req, res) => {
   try {
     const { uploadToContainer } = await import('../../tools/shell-environment.js');
     const result = await uploadToContainer(req.body.containerId, req.body.localPath, req.body.containerPath);
@@ -940,7 +970,7 @@ apiRouter.post('/hub/shell/upload', async (req, res) => {
   } catch (err: any) { res.status(500).json({ error: err.message }); }
 });
 
-apiRouter.post('/hub/shell/download', async (req, res) => {
+apiRouter.post('/hub/shell/download', requireShellToolAccess, async (req, res) => {
   try {
     const { downloadFromContainer } = await import('../../tools/shell-environment.js');
     const result = await downloadFromContainer(req.body.containerId, req.body.containerPath, req.body.localPath);
@@ -948,7 +978,7 @@ apiRouter.post('/hub/shell/download', async (req, res) => {
   } catch (err: any) { res.status(500).json({ error: err.message }); }
 });
 
-apiRouter.post('/hub/shell/create-container', async (req, res) => {
+apiRouter.post('/hub/shell/create-container', requireShellToolAccess, async (req, res) => {
   try {
     const { createRecordsContainer } = await import('../../tools/shell-environment.js');
     const result = createRecordsContainer();

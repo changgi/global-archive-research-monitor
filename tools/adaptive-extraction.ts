@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { logger } from '../src/utils/logger.js';
 import { accumulateToOntology } from './ontology-accumulator.js';
+import { randomUUID } from 'crypto';
 
 // ─── 타입 ─────────────────────────────────────────────────
 
@@ -474,7 +475,7 @@ export function adaptiveExtract(text: string, sourceId: string, sourceName: stri
 
   // 9. 결과 저장
   const result: ExtractionResult = {
-    id: `ext-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+    id: `ext-${Date.now()}-${randomUUID().slice(0, 8)}`,
     sourceId,
     sourceName,
     contentType,

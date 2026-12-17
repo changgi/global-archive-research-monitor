@@ -11,6 +11,8 @@
  *   - 기술 어댑터 패턴으로 교체 가능한 플러그인 구조
  */
 
+import { randomUUID } from 'crypto';
+
 import { logger } from '../src/utils/logger.js';
 import fs from 'fs';
 import path from 'path';
@@ -97,7 +99,7 @@ export function observe(event: {
   const anomalies = detectAnomalies(event);
 
   const obs: Observation = {
-    id: `obs-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: `obs-${Date.now()}-${randomUUID().slice(0, 8)}`,
     ...event,
     
     patterns,
@@ -179,7 +181,7 @@ function promotePattern(skill: string, pattern: string) {
     }
   } else {
     instincts.push({
-      id: `inst-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `inst-${Date.now()}-${randomUUID().slice(0, 8)}`,
       pattern,
       skill,
       observationCount: 1,
@@ -283,7 +285,7 @@ const techRegistry: TechEntry[] = loadJSON(TECH_REGISTRY_FILE, []);
 export function registerTech(entry: Omit<TechEntry, 'id' | 'registeredAt' | 'status'>): TechEntry {
   const tech: TechEntry = {
     ...entry,
-    id: `tech-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: `tech-${Date.now()}-${randomUUID().slice(0, 8)}`,
     status: 'candidate',
     registeredAt: new Date().toISOString(),
   };
@@ -689,7 +691,7 @@ function planImprovements(state: ReturnType<typeof observeSystemState>): Improve
   for (const issue of state.issues) {
     const [engine, detail] = issue.split(': ');
     plans.push({
-      id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `plan-${Date.now()}-${randomUUID().slice(0, 8)}`,
       target: engine,
       description: `Fix: ${detail}`,
       expectedImpact: 0.5 + Math.random() * 0.3,

@@ -18,6 +18,8 @@
  *     → Ontology (10레이어 노트로 영구 저장)
  */
 
+import { randomUUID } from 'crypto';
+
 import fs from 'fs';
 import path from 'path';
 import { logger } from '../src/utils/logger.js';
@@ -115,7 +117,7 @@ export function ingest(source: {
     const summary = text.length > 200 ? text.substring(0, 197) + '...' : text;
 
     const chunk: ContentChunk = {
-      id: `chunk-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+      id: `chunk-${Date.now()}-${i}-${randomUUID().slice(0, 8)}`,
       sourceType: source.type,
       sourceId: source.id,
       sourceName: source.name,

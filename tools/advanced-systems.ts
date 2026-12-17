@@ -7,6 +7,8 @@
  * 4. ClawRouter (4.8K⭐) → 스마트 LLM 라우팅 (15차원 분석, 92% 비용 절감)
  */
 
+import { randomUUID } from 'crypto';
+
 // ━━━ 1. Review Readiness Dashboard (gstack 패턴) ━━━━━━━━━━━
 
 export interface ReviewEntry {
@@ -238,7 +240,7 @@ export function spawnTeam(teamConfig: {
   // Shared Task List 생성
   for (const task of teamConfig.tasks) {
     sharedTaskList.push({
-      id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `task-${Date.now()}-${randomUUID().slice(0, 8)}`,
       description: task.description,
       status: 'pending',
       priority: task.priority,
