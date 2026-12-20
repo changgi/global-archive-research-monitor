@@ -116,3 +116,19 @@ jobs:
           sleep 10
           curl -f http://localhost:3200/health || exit 1
           docker stop test-app
+
+  # ─── Gates ─────────────────────────────────────────────────
+  gates:
+    name: Gates (self-test · doc sync)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: 보안 가드 게이트 (평문 Node · 의존성 0)
+        run: node tests/security-gate.mjs
+      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
+        run: python3 scripts/gate_selftest.py
+      - name: 문서–코드 수치 동기화
+        run: python3 scripts/verify_doc_sync.py --gate
