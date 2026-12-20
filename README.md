@@ -69,7 +69,7 @@ https://records-ai-workspace-changgis-projects-22902153.vercel.app
 
 ## 📊 시스템 규모
 
-- **872 파일 · 64,571 줄 · 210 API**
+- **872 파일 · 64,571 줄 · 273 API**
 - **tsc 0 에러 · 110 테스트 100%**
 - **Supabase 11 테이블 (서울 리전)**
 - **Vercel 자동 배포 (GitHub push → 즉시 반영)**
@@ -156,3 +156,11 @@ npm run dev
 - **OpenGridWorks**: 크라우드소싱 → 수집 → 시각화 파이프라인
 - **TurboQuant** (ICLR 2026): 우선순위 기반 토큰 할당 압축 (2~5x)
 - **컨텍스트 엔지니어링**: 프롬프트 엔지니어링의 상위 개념, 4단계 AI 코딩 진화
+
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/ci.yml` — push·PR `main` 마다 `gates` 잡이 게이트를 돌립니다(평문 Node · 의존성 0).
+
+- 보안 가드 게이트 — `node tests/security-gate.mjs`: 16검사 — 셸·컨테이너 라우트 가드 5 · `requireShellToolAccess` 3(`SHELL_TOOL_TOKEN` 미설정 403 · `timingSafeEqual`) · `shell-environment` 5(`execFileSync` 인자 배열 · `shell:true` 금지 · `randomUUID`) · `auth.ts` 3(하드코딩 계정 금지 · `AUTH_USERS` · 503)
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `/shell/execute` 가드 제거 · `SHELL_TOOL_TOKEN` 미설정 403 제거 · 하드코딩 기본 계정 복원 3)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README 수치 3가지를 저장소 실물과 대조 — vitest 시험 **110개** · API 라우트 **273개** · 프롬프트 기법 **21가지**

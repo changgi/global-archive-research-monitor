@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "tests-count",
+      "project": "global-archive-research-monitor",
+      "label": "vitest 시험 수 (tests/**/*.test.ts, tests/e2e 제외)",
+      "value": "110",
+      "as_of": "2026-12-20",
+      "source": "README 「110 테스트 100%」 ↔ vitest.config.ts include(tests/**/*.test.ts, tests/e2e 제외) 아래 unit 80 + integration 30 = 110",
+      "stale": [
+        "100 테스트",
+        "108 테스트",
+        "112 테스트",
+        "105 테스트"
+      ],
+      "severity": "fail",
+      "why": "시험을 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;fs=[p for p in pathlib.Path('tests').rglob('*.test.ts') if 'e2e' not in p.parts];print(sum(sum(1 for l in p.read_text(encoding='utf-8').splitlines() if l.lstrip().startswith(('it(','test('))) for p in fs))\""
+      }
+    },
+    {
+      "id": "api-routes",
+      "project": "global-archive-research-monitor",
+      "label": "API 라우트 수 (src/services/api.ts apiRouter.*)",
+      "value": "273",
+      "as_of": "2026-12-20",
+      "source": "README 「210 API」 ↔ src/services/api.ts 의 apiRouter.(get|post|patch|delete|put)( 호출 = 273",
+      "stale": [
+        "210 API",
+        "200 API",
+        "250 API"
+      ],
+      "severity": "fail",
+      "why": "라우트가 늘었는데 README 의 API 수가 옛 값(210)으로 남아 있었다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "src/services/api.ts",
+        "pattern": "(?m)^apiRouter\\.(?:get|post|patch|delete|put)\\("
+      }
+    },
+    {
+      "id": "prompt-techniques",
+      "project": "global-archive-research-monitor",
+      "label": "프롬프트 기법 수 (config/prompt-engineering.ts PROMPT_TECHNIQUES_COUNT)",
+      "value": "21",
+      "as_of": "2026-12-20",
+      "source": "README 「21가지 프롬프트 기법」 ↔ config/prompt-engineering.ts PROMPT_TECHNIQUES_COUNT = 21",
+      "stale": [
+        "20가지",
+        "22가지"
+      ],
+      "severity": "fail",
+      "why": "기법 수 상수를 바꾸면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import re,pathlib;print(re.search(r'PROMPT_TECHNIQUES_COUNT\\s*=\\s*(\\d+)', pathlib.Path('config/prompt-engineering.ts').read_text(encoding='utf-8')).group(1))\""
+      }
+    }
+  ]
+}
