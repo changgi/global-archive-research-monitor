@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-20",
-  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20).",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20 — 파일·줄 수 2사실 추가, scripts/repo_size.py).",
   "scan": [
     "README.md"
   ],
@@ -72,6 +72,48 @@
       "probe": {
         "kind": "command",
         "command": "{py} -c \"import re,pathlib;print(re.search(r'PROMPT_TECHNIQUES_COUNT\\s*=\\s*(\\d+)', pathlib.Path('config/prompt-engineering.ts').read_text(encoding='utf-8')).group(1))\""
+      }
+    },
+    {
+      "id": "repo-files",
+      "project": "global-archive-research-monitor",
+      "label": "저장소 규모 — 추적 파일 수 (git ls-files, scripts/repo_size.py)",
+      "value": "399",
+      "as_of": "2026-12-20",
+      "source": "README 「시스템 규모」 ↔ scripts/repo_size.py --json 의 files (git ls-files 추적 파일 수)",
+      "stale": [
+        "872 파일",
+        "961 파일",
+        "393 파일",
+        "395 파일"
+      ],
+      "severity": "fail",
+      "why": "파일을 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} scripts/repo_size.py --json",
+        "field": "files"
+      }
+    },
+    {
+      "id": "repo-lines",
+      "project": "global-archive-research-monitor",
+      "label": "저장소 규모 — 추적 텍스트 파일 전체 줄 수 (UTF-8, scripts/repo_size.py)",
+      "value": "69,960",
+      "as_of": "2026-12-20",
+      "source": "README 「시스템 규모」 ↔ scripts/repo_size.py --json 의 lines (UTF-8 로 읽히는 추적 파일의 splitlines() 합 — records-ai-workspace 와 같은 정의)",
+      "stale": [
+        "64,571 줄",
+        "89,503 줄",
+        "62,778 줄",
+        "69,858 줄"
+      ],
+      "severity": "fail",
+      "why": "파일을 고치면서 README 줄 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} scripts/repo_size.py --json",
+        "field": "lines"
       }
     }
   ]
