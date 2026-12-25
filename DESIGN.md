@@ -251,3 +251,32 @@ Records AI는 "디지털 아카이브" — 어둡고 깊은 배경 위에 지식
 
 **채팅 버블:**
 "Build chat bubbles. User: #1e1e2e bg, right-aligned, 14px radius. AI: #12121e bg with #1e293b border, left-aligned. Font: Noto Sans KR 13px #e2e8f0."
+
+## 10. 접근성 (Accessibility)
+
+워크스페이스 앱(위 1~9장)과 Europeana 모니터 대시보드(`docs/index.html`) 두 면 모두 WCAG AA 를 기준으로 한다.
+
+- **명도 대비**: 본문 텍스트 4.5:1 이상. 대시보드 실측 450검사 전부 통과 — 보조 회색은 `--sub #a6aeba`·`--sub2 #8f99a9`, 코드 주석 `#8b95a6`, 배경 `--ink #07080b`. 앱은 `--text #e2e8f0` / `--text2 #94a3b8` / `--text3 #64748b` 를 카드 배경 `#12121e` 위에서 쓴다.
+- **키보드 초점**: 대시보드는 `:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }`, 앱 입력은 `:focus` 에서 브랜드 테두리와 `box-shadow 0 0 0 3px rgba(129,140,248,0.15)` 링을 쓴다. 언어 토글은 `aria-pressed` 로 현재 언어를 알린다.
+- **터치 타겟**: 390px 폭에서 모든 링크·버튼·칩·입력이 최소 44×44px (`touch-action: manipulation`).
+- **모션**: `transform`·`opacity` 만 0.3초 이하로 쓰고, `@media (prefers-reduced-motion: reduce)` 에서 애니메이션·트랜지션을 전부 끈다(156 → 0).
+- **언어**: `<html lang>` 을 첫 페인트 전에 `ko`/`en` 으로 확정하고, 화면 낭독기·검색엔진이 같은 내용을 읽도록 KO/EN 문장을 대응시킨다. 대시보드의 접근성 속성은 `aria-label` 34곳 · `aria-live` 7 · `aria-pressed` 10 · `aria-labelledby` 7 · `aria-hidden` 4 · `role` 10곳이다.
+- **타이포**: 본문 16px · `line-height 1.68`, H1 `clamp(30px, 4.4vw, 56px)`. 10~12px 은 라벨·표 머리·각주에만.
+- **실측 기준**: 디자인 17선 자동 감사(`design_17_audit.py`, Playwright Chromium, 1920×1080·390×844) 7항목 합계 **100.0 / 100 (A+)** — 가로 넘침 0 · 콘솔 오류 0 · 타이포 위계 15/15 · 푸터 15/15 · 60fps·reduced-motion 15/15 · 터치 타겟 10/10 · 명도 대비 10/10.
+
+## 11. 모니터 대시보드 토큰 (`docs/index.html`)
+
+대시보드는 외부 라이브러리·CDN 없이 인라인 CSS·SVG 로 그린다. 토큰은 `:root` 에 있다.
+
+| 토큰 | 값 | 역할 |
+|---|---|---|
+| `--ink` · `--ink2` · `--panel` · `--panel2` | `#07080b` · `#0a0c11` · `#0d1016` · `#11151d` | 배경·패널 |
+| `--gold` · `--gold2` | `#e0b567` · `#f2d49b` | 주 강조·링크·초점 링 |
+| `--teal` · `--crimson` · `--violet` | `#4fb8a8` · `#e0555f` · `#8d7bd8` | 보조 축·경고·분류 |
+| `--cream` · `--sub` · `--sub2` | `#f2ede1` · `#a6aeba` · `#8f99a9` | 본문·보조·각주 |
+| `--font` · `--mono` | Noto Sans KR 스택 · SFMono/Consolas 스택 | 본문·숫자·라벨 |
+| `--max` | 1200px | 본문 폭 |
+
+- **간격**: 8px 배수의 여백, 섹션 `clamp(44px, 6vw, 84px)` 세로 패딩, 브레이크포인트 360~980px 18종(360·380·420·430·470·520·560·600·620·640·720·760·820·860·880·900·920·980).
+- **컴포넌트**: KPI 4칸 그리드, `.chip` 필터, `.tbl` 표(560px 이하에서 `data-label` 카드형), `.steps3` 절차 카드, `.code pre` 코드 블록, 언어 토글(`.lang-tog`), 바구니·인용 버튼.
+- **모서리·테두리**: 1px `--line`/`--line2` 헤어라인, 모서리 8~14px, 그림자 대신 헤어라인(워크스페이스 앱의 Vercel ring-shadow 와 같은 결).

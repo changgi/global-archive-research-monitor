@@ -1,0 +1,73 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "global-archive-research-monitor",
+  "stack": "other",
+  "build": [
+    "npm ci --no-audit --no-fund",
+    "npm run build"
+  ],
+  "launch": {
+    "command": "PORT=3200 HOST=127.0.0.1 ENABLE_SCHEDULER=false node dist/src/index.js",
+    "port": 3200,
+    "health_url": "http://127.0.0.1:3200/health",
+    "ready_timeout_s": 60
+  },
+  "checks": [
+    {
+      "name": "health-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3200/health",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "health-status-ok",
+      "command": "curl -s http://127.0.0.1:3200/health",
+      "expect": { "exit_code": 0, "contains": "\"status\":\"ok\"" }
+    },
+    {
+      "name": "openapi-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3200/api/docs/openapi.json",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "records-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" \"http://127.0.0.1:3200/api/records?limit=1\"",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "expect": { "exit_code": 0 }
+    },
+    {
+      "name": "unit-tests-110",
+      "command": "npm test -- --api.host 127.0.0.1",
+      "expect": { "exit_code": 0, "contains": "110 passed" }
+    },
+    {
+      "name": "security-gate-16",
+      "command": "node tests/security-gate.mjs",
+      "expect": { "exit_code": 0, "contains": "통과 16 · 실패 0" }
+    },
+    {
+      "name": "gate-selftest-4",
+      "command": "python3 scripts/gate_selftest.py",
+      "expect": { "exit_code": 0, "contains": "통과 4 · 실패 0 · 건너뜀 0" }
+    },
+    {
+      "name": "doc-sync-5",
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "expect": { "exit_code": 0, "contains": "판정: 통과" }
+    },
+    {
+      "name": "europeana-snapshot-total",
+      "command": "python3 -c \"import json; d=json.load(open('docs/data/europeana-latest.json', encoding='utf-8')); print('total', d['totalResults'])\"",
+      "expect": { "exit_code": 0, "contains": "total 63361775" }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 5000,
+    "ci_p90_minutes": 5
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
