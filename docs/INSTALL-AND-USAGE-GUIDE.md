@@ -470,7 +470,7 @@ docker-compose up -d
 
 ```bash
 npm run build
-pm2 start dist/index.js --name records-ai
+pm2 start dist/src/index.js --name records-ai
 pm2 save
 ```
 

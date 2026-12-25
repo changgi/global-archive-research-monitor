@@ -18,7 +18,7 @@ description: "global-archive-research-monitor 변경이 실제로 동작하는�
 
 ## 이 저장소의 레시피 메모 (2026-12-25 실측)
 
-- **빌드**: `npm ci --no-audit --no-fund` → `npm run build`(`tsc && node scripts/build.cjs`). `tsc` 의 `rootDir` 가 `.` 라서 산출물은 `dist/src/index.js` 다 — `npm run start`(`node dist/index.js`)가 아니라 `node dist/src/index.js` 로 띄운다.
+- **빌드**: `npm ci --no-audit --no-fund` → `npm run build`(`tsc && node scripts/build.cjs`). `tsc` 의 `rootDir` 가 `.` 라서 산출물은 `dist/src/index.js` 다 — `npm run start`(`node dist/src/index.js`)도 같은 파일을 띄운다.
 - **실행**: `PORT=3200 HOST=127.0.0.1 ENABLE_SCHEDULER=false node dist/src/index.js` · `health_url` `http://127.0.0.1:3200/health` · `ready_timeout_s` 60.
   `ENABLE_SCHEDULER=false` 는 검증 중 예약 작업(외부 호출)을 끄기 위한 것이다. 기본 `HOST` 는 `127.0.0.1`, 기본 포트는 3200 이다.
 - **확인 10가지**: `/health` 200 과 `"status":"ok"` · `/api/docs/openapi.json` 200 · `/api/records?limit=1` 200 · `npm run typecheck` · `npm test -- --api.host 127.0.0.1`(110 passed) · `node tests/security-gate.mjs`(통과 16 · 실패 0) · `python3 scripts/gate_selftest.py`(통과 4 · 실패 0 · 건너뜀 0) · `python3 scripts/verify_doc_sync.py --gate`(판정: 통과) · `docs/data/europeana-latest.json` `totalResults` 63361775.
