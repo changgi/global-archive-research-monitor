@@ -1,7 +1,7 @@
 name: overnight-classify
 description: 야간 자동 분류 — 미분류 기록물을 자동으로 분류
 trigger: cron 22:00
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - skill: records-classifier
     action: classify-unprocessed
     params: { limit: 100 }

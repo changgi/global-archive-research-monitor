@@ -98,7 +98,7 @@ export class VectorSearchService {
     this.documents.set(record.id, { record, tokens });
     this.corpus = Array.from(this.documents.values()).map((d) => d.tokens);
 
-    logger.debug(`Indexed record: ${record.id} (${tokens.length} tokens)`);
+    logger.debug(`Indexed record: ${record.id} (${tokens.length} tokens)`);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001 — 레코드 ID·토큰 수만 로그 — 개인정보 값 없음
   }
 
   /** 일괄 인덱싱 */

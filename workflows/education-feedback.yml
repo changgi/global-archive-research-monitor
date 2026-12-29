@@ -1,7 +1,7 @@
 name: education-feedback
 description: 교육 피드백 수집 → 분석 → 보고
 trigger: on-course-end
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - skill: training-evaluator
     action: collect-feedback
   - skill: training-evaluator

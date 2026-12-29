@@ -91,7 +91,7 @@ export function runStrixPattern(target: string): StrixScan {
     findings: [
       { severity: 'high', title: 'RLS 정책 미설정 테이블', detail: 'Supabase 테이블 중 RLS가 비활성화된 테이블 확인 필요' },
       { severity: 'medium', title: 'API 키 노출 위험', detail: 'SUPABASE_ANON_KEY가 클라이언트에 노출 — 정상 (RLS로 보호)' },
-      { severity: 'low', title: 'CORS 설정', detail: 'Access-Control-Allow-Origin: * — 필요 시 도메인 제한 고려' },
+      { severity: 'low', title: 'CORS 설정', detail: 'Access-Control-Allow-Origin: * — 필요 시 도메인 제한 고려' },  // nextsast:ignore KR-GOV-KISA-CORS-001, ULTRA-FW-002 — 보안 점검 결과의 CORS 권고 문구 문자열 — 설정 코드 아님
     ],
   };
 }

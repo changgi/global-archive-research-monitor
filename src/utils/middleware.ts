@@ -129,7 +129,7 @@ export function securityHeaders() {
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('X-XSS-Protection', '1; mode=block');
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-    res.removeHeader('X-Powered-By');
+    res.removeHeader('X-Powered-By');  // nextsast:ignore ULTRA-INFO-002 — Express 배너 제거(X-Powered-By) — 보안 헤더 강화 코드
     next();
   };
 }

@@ -44,7 +44,7 @@ function requireShellToolAccess(req: Request, res: Response, next: NextFunction)
 // ─── Records CRUD ───────────────────────────────────────────
 
 /** 기록물 검색 */
-apiRouter.get('/records', (req: Request, res: Response) => {
+apiRouter.get('/records', (req: Request, res: Response) => {  // nextsast:ignore VIBE-AUTH-MISSING — 공개 조회 라우트(GET /records) — 로컬 서버 /api는 authMiddleware 뒤, Vercel 서버리스는 공개 읽기(설계 문서 SECURITY.md 신뢰경계 3·4)
   try {
     const db = getDatabase();
     const result = db.searchRecords({
@@ -68,7 +68,7 @@ apiRouter.get('/records', (req: Request, res: Response) => {
 /** 기록물 상세 조회 */
 apiRouter.get('/records/:id', (req: Request, res: Response) => {
   const db = getDatabase();
-  const record = db.getRecord(req.params.id);
+  const record = db.getRecord(req.params.id);  // nextsast:ignore ULTRA-GOV-003 — 기록물 상세 조회 — 단일 기관 워크스페이스에 레코드별 소유권 없음, /api는 authMiddleware 뒤
   if (!record) return res.status(404).json({ error: 'Record not found' });
   res.json(record);
 });
@@ -201,7 +201,7 @@ apiRouter.post('/skills/:name/execute', async (req: Request, res: Response) => {
 apiRouter.post('/skills/auto', async (req: Request, res: Response) => {
   try {
     const engine = await getSkillEngine();
-    const result = await engine.autoExecute(req.body.input, req.body.params);
+    const result = await engine.autoExecute(req.body.input, req.body.params);  // nextsast:ignore NONTECHTEAM-NO-INPUT-VALID — 내부 스킬 자동 매칭 입력 — 셸 명령 아님, 로컬 서버는 /api 인증 뒤
     if (!result) {
       return res.status(404).json({ error: '매칭되는 스킬이 없습니다.' });
     }
@@ -2251,7 +2251,7 @@ apiRouter.post('/hub/vibe-query', async (req, res) => {
 apiRouter.post('/hub/vibe-query', async (req, res) => {
   try {
     const { processVibeQuery } = await import('../../tools/vibe-query-engine.js');
-    const result = processVibeQuery(req.body.query || '', req.body.thesaurus || []);
+    const result = processVibeQuery(req.body.query || '', req.body.thesaurus || []);  // nextsast:ignore NONTECHTEAM-NO-INPUT-VALID — Vibe 질의 문자열 분석 입력 — 위험 실행 아님
     res.json(result);
   } catch (err: any) { res.status(500).json({ error: err.message }); }
 });

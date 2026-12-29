@@ -79,7 +79,7 @@ const ENV_DEFAULTS: Record<Env, Partial<AppConfig>> = {
     scheduler: { enabled: true, retentionScanInterval: 24 * 3600000, vectorReindexInterval: 1 * 3600000 },
   },
   test: {
-    logging: { level: 'error', auditEnabled: false, requestLogging: false },
+    logging: { level: 'error', auditEnabled: false, requestLogging: false },  // nextsast:ignore PREDICT-CC-AUDIT-DISABLE — test 프로파일 설정 — 테스트용 감사 로그 끔
     security: {
       jwtEnabled: false, jwtSecret: 'test-secret', jwtExpiresIn: 3600,
       rateLimitEnabled: false, rateLimitWindow: 60000, rateLimitMax: 10000,
@@ -140,7 +140,7 @@ export function loadConfig(): AppConfig {
   // 프로덕션 보안 검증
   if (env === 'production') {
     if (!appConfig.security.jwtSecret || appConfig.security.jwtSecret === 'dev-secret') {
-      console.error('⚠️  WARNING: JWT_SECRET이 설정되지 않았습니다. 프로덕션에서는 반드시 설정하세요.');
+      console.error('⚠️  WARNING: JWT_SECRET이 설정되지 않았습니다. 프로덕션에서는 반드시 설정하세요.');  // nextsast:ignore KR-GOV-KISA-6-01-DEBUG-001 — JWT_SECRET 미설정 경고 문구 — 비밀 값 없음
     }
     if (!process.env.ANTHROPIC_API_KEY) {
       console.error('⚠️  WARNING: ANTHROPIC_API_KEY가 설정되지 않았습니다.');

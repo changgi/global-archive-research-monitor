@@ -694,7 +694,7 @@ function planImprovements(state: ReturnType<typeof observeSystemState>): Improve
       id: `plan-${Date.now()}-${randomUUID().slice(0, 8)}`,
       target: engine,
       description: `Fix: ${detail}`,
-      expectedImpact: 0.5 + Math.random() * 0.3,
+      expectedImpact: 0.5 + Math.random() * 0.3,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 시뮬레이션 예상 효과 추정(Math.random) — 보안 난수 아님
       status: 'planned',
     });
   }

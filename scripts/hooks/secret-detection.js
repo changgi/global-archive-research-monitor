@@ -32,7 +32,7 @@ try {
 
       for (const { name, pattern } of SECRET_PATTERNS) {
         if (pattern.test(content)) {
-          console.error(`🚨 SECRET DETECTED in ${file}: ${name}`);
+          console.error(`🚨 SECRET DETECTED in ${file}: ${name}`);  // nextsast:ignore KR-GOV-KISA-6-01-DEBUG-001 — 차단 안내문·파일 이름만 출력 — 비밀 값 없음
           found = true;
         }
       }
@@ -42,15 +42,15 @@ try {
   }
 
   if (found) {
-    console.error('\n❌ Commit blocked: Remove secrets before committing.');
+    console.error('\n❌ Commit blocked: Remove secrets before committing.');  // nextsast:ignore KR-GOV-KISA-6-01-DEBUG-001 — 차단 안내문·파일 이름만 출력 — 비밀 값 없음
     console.error('   Use .env files and environment variables instead.');
     process.exit(1);
   }
 
-  console.log('✅ No secrets detected');
+  console.log('✅ No secrets detected');  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001, ULTRA-PII-KR-006 — '비밀 없음/점검 생략' 안내문 — 비밀 값 없음
   process.exit(0);
 } catch {
   // git이 없거나 저장소가 아닌 경우
-  console.log('⚠️ Secret detection skipped (not a git repository)');
+  console.log('⚠️ Secret detection skipped (not a git repository)');  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001 — '비밀 없음/점검 생략' 안내문 — 비밀 값 없음
   process.exit(0);
 }

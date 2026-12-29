@@ -1,7 +1,7 @@
 name: research-to-report
 description: 연구 → 보고서 자동 생성
 trigger: manual
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - skill: archive-researcher
     action: search
   - skill: auto-research

@@ -6,7 +6,7 @@ const supabase = process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
   : null;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Origin', '*');  // nextsast:ignore ULTRA-FW-002 — 공개 서버리스 API의 CORS 허용(쿠키·자격증명 없음) — 설계 문서 신뢰경계 4
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');

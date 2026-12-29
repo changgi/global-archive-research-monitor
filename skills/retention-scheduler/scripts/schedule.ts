@@ -39,7 +39,7 @@ export async function execute(input: SchedulerInput): Promise<SkillResult<Schedu
     let records: any[] = [];
 
     if (input.recordId) {
-      const record = db.getRecord(input.recordId);
+      const record = db.getRecord(input.recordId);  // nextsast:ignore ULTRA-GOV-003 — 스킬 입력 레코드 ID로 조회 — 레코드별 소유권 없는 단일 기관 워크스페이스, 인증은 라우트 계층
       if (!record) throw new Error(`기록물을 찾을 수 없습니다: ${input.recordId}`);
       records = [record];
     } else {

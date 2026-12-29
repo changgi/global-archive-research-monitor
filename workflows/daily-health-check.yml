@@ -1,7 +1,7 @@
 name: daily-health-check
 description: 시스템 일일 건강 점검
 trigger: cron 07:00
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - skill: ontology-map
     action: health-score
   - skill: retention-scheduler

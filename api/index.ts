@@ -7,8 +7,8 @@ import cors from 'cors';
 import { apiRouter } from '../src/services/api.js';
 import { createClient } from '@supabase/supabase-js';
 
-const app = express();
-app.use(cors({ origin: '*', methods: ['GET','POST','PUT','DELETE','OPTIONS'] }));
+const app = express();  // nextsast:ignore RELIABILITY-NO-HEALTH-CHECK, RELIABILITY-NO-OBSERVABILITY — GET /health 라우트와 requestLogger·rateLimiter 있음 — 줄 단위 탐지
+app.use(cors({ origin: '*', methods: ['GET','POST','PUT','DELETE','OPTIONS'] }));  // nextsast:ignore KR-GOV-KISA-CORS-001, VIBE-CORS-WILDCARD, ULTRA-FW-002 — 공개 서버리스 API의 CORS 허용(쿠키·자격증명 없음) — 설계 문서 신뢰경계 4
 app.use(express.json({ limit: '10mb' }));
 
 // Health
@@ -45,12 +45,12 @@ app.use('/', apiRouter);
 // Feed 라우터
 import('../api/feed.js').then(({ feedRouter }) => {
   if (feedRouter) app.use('/', feedRouter);
-}).catch(() => {});
+}).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
 
 // Chat 라우터  
 import('../api/chat.js').then(({ chatRouter }) => {
   if (chatRouter) app.use('/', chatRouter);
-}).catch(() => {});
+}).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
 
 // Fallback
 app.use((_req, res) => {

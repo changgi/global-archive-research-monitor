@@ -4,7 +4,7 @@ description: |
   시놀로지 맵 + 추상화 트리 + 시소러스 일괄 동기화
 trigger: daily 03:00
 harness_pattern: pipeline
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - name: synology-export
     skill: ontology-learning
     description: synologyToObsidian - 20 node graph to 60-Synology/

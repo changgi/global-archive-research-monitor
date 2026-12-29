@@ -3,7 +3,7 @@ description: |
   71개 외부 기술이 유기적으로 협력하는 통합 연구 워크플로우
   Feynman → AI Scientist → Korean DBs → xMemory → Memory Decay
 trigger: manual
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - name: discover-needs
     skill: pm-product-discovery
     description: PM Skills /discover로 연구 수요 발견

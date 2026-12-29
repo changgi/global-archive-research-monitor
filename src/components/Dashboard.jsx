@@ -214,10 +214,10 @@ function ClassifyTab() {
     if (!title || !desc) return;
     setLoading(true); setResult(null);
     await delay(1800);
-    const cls = ["일반문서", "전자기록물", "간행물", "시청각기록물"][Math.floor(Math.random() * 4)];
-    const ret = ["영구", "준영구", "30년", "10년", "5년"][Math.floor(Math.random() * 5)];
+    const cls = ["일반문서", "전자기록물", "간행물", "시청각기록물"][Math.floor(Math.random() * 4)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 데모·시뮬레이션 표본 데이터(Math.random) — 보안 난수 아님
+    const ret = ["영구", "준영구", "30년", "10년", "5년"][Math.floor(Math.random() * 5)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 데모·시뮬레이션 표본 데이터(Math.random) — 보안 난수 아님
     setResult({
-      classification: cls, confidence: 0.85 + Math.random() * 0.14,
+      classification: cls, confidence: 0.85 + Math.random() * 0.14,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 데모·시뮬레이션 표본 데이터(Math.random) — 보안 난수 아님
       retention: ret,
       keywords: title.split(/\s+/).filter(t => t.length > 1).concat(desc.split(/\s+/).filter(t => t.length > 2).slice(0, 3)),
       reasoning: `"${title}"의 제목과 설명을 분석하여 공공기록물법 시행령 별표1의 보존기간별 책정 기준을 적용하였습니다. 업무 성격, 법적 가치, 역사적 중요도를 종합적으로 판단한 결과입니다.`,
@@ -324,10 +324,10 @@ function ResearchTab() {
     await delay(2200);
     const active = Object.entries(src).filter(([, v]) => v).map(([k]) => k);
     setResults(active.map(s => ({
-      source: s, total: 10 + Math.floor(Math.random() * 70),
+      source: s, total: 10 + Math.floor(Math.random() * 70),  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 데모·시뮬레이션 표본 데이터(Math.random) — 보안 난수 아님
       records: Array.from({ length: 5 }, (_, i) => ({
         title: `${q} — ${s} Record #${i + 1}`,
-        date: `${1940 + Math.floor(Math.random() * 20)}`,
+        date: `${1940 + Math.floor(Math.random() * 20)}`,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 데모·시뮬레이션 표본 데이터(Math.random) — 보안 난수 아님
         rg: s === "NARA" ? `RG ${[242, 331, 338, 407, 554][i % 5]}` : null,
         url: s === "NARA" ? `https://catalog.archives.gov/id/${100000 + i}` : s === "TNA" ? `https://discovery.nationalarchives.gov.uk/details/r/D${i}` : `https://archives.go.kr/id/${i}`,
       }))

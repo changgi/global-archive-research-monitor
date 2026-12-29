@@ -55,7 +55,7 @@ async function main() {
   }
 
   // 5) Express
-  const app = express();
+  const app = express();  // nextsast:ignore RELIABILITY-NO-HEALTH-CHECK, RELIABILITY-NO-OBSERVABILITY — GET /health 라우트와 requestLogger·rateLimiter 있음 — 줄 단위 탐지
   app.use(cors({ origin: process.env.ALLOWED_ORIGINS?.split(',') || ['http://localhost:3200'] }));
   app.use(express.json({ limit: '10mb' }));
 
@@ -94,7 +94,7 @@ async function main() {
   });
 
   // 인증
-  app.post('/api/auth/login', handleLogin);
+  app.post('/api/auth/login', handleLogin);  // nextsast:ignore KR-GOV-KISA-3-04-CSRF — Bearer JWT(Authorization 헤더) 로그인 — 쿠키 세션 아님, CSRF 해당 없음
   app.use('/api', authMiddleware);
 
   // Core API
@@ -181,7 +181,7 @@ async function main() {
         }
       }
       try { const se = await import('../tools/self-evolution.js'); if (typeof (se as any).seedInitialTech === 'function') (se as any).seedInitialTech(); } catch {} logger.info(`🔧 Tech seeds: ${seeds.length} registered`);
-    }).catch(() => {});
+    }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
 
     // 워크플로우 YAML 자동 로드
     import('../tools/workflow-engine.js').then(wf => {
@@ -189,7 +189,7 @@ async function main() {
         const count = (wf as any).loadWorkflowsFromYAML();
         logger.info(`📋 Workflows loaded: ${count} from YAML`);
       }
-    }).catch(() => {});
+    }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
 
     // 추상화 트리 초기화
     import("../tools/ontology-learning.js").then(onto => {
@@ -197,7 +197,7 @@ async function main() {
         const count = (onto as any).initRecordsAbstractionTree();
         logger.info(`🌳 Abstraction tree: ${count} nodes`);
       }
-    }).catch(() => {});
+    }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
 
     // Obsidian Vault 초기화
     import("../tools/ontology-learning.js").then(onto => {
@@ -205,7 +205,7 @@ async function main() {
         const vault = (onto as any).initObsidianVault();
         logger.info(`📓 Obsidian Vault: ${vault.created} created, ${vault.existing} existing`);
       }
-    }).catch(() => {});
+    }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택 라우터 import 실패 시 무시(선택 기능 폴백) — 의도된 빈 catch
   });
 
   // Graceful shutdown

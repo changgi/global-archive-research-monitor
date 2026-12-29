@@ -96,7 +96,7 @@ export async function runSmartAgent(
   
   // Phase 1: 컨텍스트 압축
   const compressed = compressContextLayers(config.contextLayers, config.maxTokens);
-  logger.info(`Context: ${compressed.layers.length} layers, ${compressed.totalTokens} tokens, ${compressed.compressionRatio.toFixed(1)}x compression`);
+  logger.info(`Context: ${compressed.layers.length} layers, ${compressed.totalTokens} tokens, ${compressed.compressionRatio.toFixed(1)}x compression`);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001 — 컨텍스트 레이어 수·토큰 수만 로그 — 개인정보 값 없음
   
   // Phase 2: 에이전트 루프 (간소화 — API 키 없이도 작동)
   const contextStr = compressed.layers.map(l => `[${l.name}] ${l.compressed}`).join('\n');

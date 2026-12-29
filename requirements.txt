@@ -1,6 +1,6 @@
 # ═══════════════════════════════════════════════════════════════
 # Records AI Agent Workspace — Python 의존성
-# 설치: pip install -r requirements.txt
+# 설치: pip install -r requirements.txt  # nextsast:ignore KR-GOV-KISA-6-01-SBOM — 설치 안내 주석 줄을 매치 — Node 주 의존성은 package-lock.json 으로 고정
 # Windows: pip install -r requirements.txt
 # Linux:   pip install -r requirements.txt --break-system-packages
 # venv:    python -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt

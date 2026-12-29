@@ -127,7 +127,7 @@ export class DatabaseService {
       JSON.stringify(record.metadata)
     );
 
-    return this.getRecord(record.id)!;
+    return this.getRecord(record.id)!;  // nextsast:ignore ULTRA-GOV-003 — 내부 CRUD 반환값(this.getRecord) — 접근 통제는 라우트 계층
   }
 
   /** 기록물 조회 */

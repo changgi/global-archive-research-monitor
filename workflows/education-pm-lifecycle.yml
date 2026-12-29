@@ -2,7 +2,7 @@ name: education-pm-lifecycle
 description: |
   PM Skills로 교육과정을 제품으로 관리하는 전체 라이프사이클
 trigger: quarterly
-steps:
+steps:  # nextsast:ignore CI-AI-SECRET-SCAN-SKIP — 스킬 파이프라인 정의(trigger: cron, steps: - skill) — GitHub Actions 워크플로 아님
   - name: discover
     skill: pm-product-discovery
     description: 수강생 니즈 발견 (기회 솔루션 트리)
