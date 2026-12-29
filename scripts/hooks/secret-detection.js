@@ -51,6 +51,6 @@ try {
   process.exit(0);
 } catch {
   // git이 없거나 저장소가 아닌 경우
-  console.log('⚠️ Secret detection skipped (not a git repository)');  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001 — '비밀 없음/점검 생략' 안내문 — 비밀 값 없음
+  console.log('⚠️ Secret detection skipped (not a git repository)');  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001, ULTRA-PII-KR-006 — '비밀 없음/점검 생략' 안내문 — 비밀 값 없음
   process.exit(0);
 }

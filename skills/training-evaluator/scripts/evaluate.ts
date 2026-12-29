@@ -218,10 +218,10 @@ function generateSampleData(courseId: string): SurveyResponse[] {
     courseId,
     scores: {
       content: 3.5 + Math.random() * 1.5,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
-      instructor: 3.8 + Math.random() * 1.2,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
-      facility: 3.0 + Math.random() * 1.5,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
-      operation: 3.5 + Math.random() * 1.3,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
-      overall: 3.5 + Math.random() * 1.4,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
+      instructor: 3.8 + Math.random() * 1.2,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
+      facility: 3.0 + Math.random() * 1.5,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
+      operation: 3.5 + Math.random() * 1.3,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
+      overall: 3.5 + Math.random() * 1.4,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 목업 평가 점수 생성(Math.random) — 보안 난수 아님
     },
     comments: i % 5 === 0 ? '실무에 도움이 되는 교육이었습니다.' : undefined,
     date: '2026-03-15',

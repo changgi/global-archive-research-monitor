@@ -98,7 +98,7 @@ apiRouter.post('/records', (req: Request, res: Response) => {
 apiRouter.patch('/records/:id', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    const existing = db.getRecord(req.params.id);
+    const existing = db.getRecord(req.params.id);  // nextsast:ignore ULTRA-GOV-003 — 기록물 ID로 DB 헬퍼 조회 — 레코드별 소유권 없는 단일 기관 워크스페이스, 접근 통제는 라우트 인증(authMiddleware) 계층
     if (!existing) return res.status(404).json({ error: 'Record not found' });
 
     const updates = req.body;
@@ -144,7 +144,7 @@ apiRouter.patch('/records/:id', (req: Request, res: Response) => {
       details: `기록물 수정: ${setClauses.length - 1}개 필드 변경`,
     });
 
-    res.json(db.getRecord(req.params.id));
+    res.json(db.getRecord(req.params.id));  // nextsast:ignore ULTRA-GOV-003 — 기록물 ID로 DB 헬퍼 조회 — 레코드별 소유권 없는 단일 기관 워크스페이스, 접근 통제는 라우트 인증(authMiddleware) 계층
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
@@ -154,7 +154,7 @@ apiRouter.patch('/records/:id', (req: Request, res: Response) => {
 apiRouter.delete('/records/:id', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    const existing = db.getRecord(req.params.id);
+    const existing = db.getRecord(req.params.id);  // nextsast:ignore ULTRA-GOV-003 — 기록물 ID로 DB 헬퍼 조회 — 레코드별 소유권 없는 단일 기관 워크스페이스, 접근 통제는 라우트 인증(authMiddleware) 계층
     if (!existing) return res.status(404).json({ error: 'Record not found' });
 
     db['db'].prepare('DELETE FROM records WHERE id = ?').run(req.params.id);

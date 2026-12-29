@@ -131,7 +131,7 @@ export class DatabaseService {
   }
 
   /** 기록물 조회 */
-  getRecord(id: string): RecordEntry | null {
+  getRecord(id: string): RecordEntry | null {  // nextsast:ignore ULTRA-GOV-003 — 내부 DB 헬퍼 정의·호출(getRecord(id)) — 레코드별 소유권 없음, 접근 통제는 라우트 계층
     const row = this.db.prepare('SELECT * FROM records WHERE id = ?').get(id) as any;
     return row ? this.mapRowToRecord(row) : null;
   }
