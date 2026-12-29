@@ -100,10 +100,11 @@
       "id": "repo-lines",
       "project": "global-archive-research-monitor",
       "label": "저장소 규모 — 추적 텍스트 파일 전체 줄 수 (UTF-8, scripts/repo_size.py)",
-      "value": "70,231",
-      "as_of": "2026-12-25",
+      "value": "70,239",
+      "as_of": "2026-12-29",
       "source": "README 「시스템 규모」 ↔ scripts/repo_size.py --json 의 lines (UTF-8 로 읽히는 추적 파일의 splitlines() 합 — records-ai-workspace 와 같은 정의)",
       "stale": [
+        "70,231 줄",
         "64,571 줄",
         "89,503 줄",
         "62,778 줄",
